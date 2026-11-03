@@ -11,8 +11,13 @@ choices={}
 for mode in ['current','temporal']:
     options=[(k,v) for k,v in d.items() if k.startswith(mode+'_tau_')]
     if not options:raise ValueError('No thresholds for '+mode)
-    best=min(options,key=lambda kv:(kv[1]['illustrative_cost'],-kv[1]['success_rate']))
-    choices[mode]={'threshold':float(best[0].rsplit('_',1)[1]),'validation_cost':best[1]['illustrative_cost']}
+    candidates=[('no_intervention',d['no_intervention'])]+options
+    best=min(candidates,key=lambda kv:(kv[1]['illustrative_cost'],-kv[1]['success_rate']))
+    threshold=None if best[0]=='no_intervention' else float(best[0].rsplit('_',1)[1])
+    choices[mode]={'policy':best[0], 'threshold':threshold,
+                   'validation_cost':best[1]['illustrative_cost'],
+                   'validation_success_rate':best[1]['success_rate']}
 print('Validation selected:',choices)
-thresholds=sorted(set(x['threshold'] for x in choices.values()))
-Path(a.out).write_text(json.dumps({'selected':choices,'thresholds':thresholds,'note':'Report matching model-specific selections; test evaluation also contains cross-combinations.'},indent=2))
+thresholds=sorted(set(x['threshold'] for x in choices.values() if x['threshold'] is not None))
+Path(a.out).write_text(json.dumps({'selected':choices,'thresholds':thresholds,
+    'note':'Threshold selection compares each model with no intervention using validation rollouts only. Test candidates are reported separately.'},indent=2))

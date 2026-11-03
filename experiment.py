@@ -18,7 +18,9 @@ import numpy as np
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
+from sklearn.metrics import (roc_auc_score, average_precision_score,
+                             brier_score_loss, f1_score,
+                             precision_recall_curve)
 import joblib
 
 OBS_NAMES = ["cube_to_goal_x", "cube_to_goal_y", "tcp_to_cube_x", "tcp_to_cube_y", "tcp_to_cube_z", "goal_distance", "tcp_distance"]
@@ -82,7 +84,9 @@ class PushController:
         else:
             target = np.array([goal[0] + 0.01, cube[1], cube[2] + 0.015])
         delta = np.clip((target - tcp) * 10.0, -1., 1.)
-        return np.array([*delta, 1.0], dtype=np.float32)
+        # The Panda gripper's normalized +1 command opens the fingers. Close
+        # them so the finger pads can push the cube instead of straddling it.
+        return np.array([*delta, -1.0], dtype=np.float32)
 
 
 def env_factory():
@@ -181,9 +185,41 @@ def dataset(records, mode, window=WINDOW):
     return np.asarray(X), np.asarray(y), np.asarray(episode_ids)
 
 
-def metrics(y, p):
+def calibration_error(y, p, bins=10):
+    """Equal-width expected calibration error on [0, 1]."""
+    edges = np.linspace(0.0, 1.0, bins + 1)
+    ece = 0.0
+    for i in range(bins):
+        mask = ((p >= edges[i]) & (p < edges[i + 1]))
+        if i == bins - 1:
+            mask |= p == 1.0
+        if np.any(mask):
+            ece += np.mean(mask) * abs(float(np.mean(p[mask])) - float(np.mean(y[mask])))
+    return float(ece)
+
+
+def select_f1_threshold(y, p):
+    """Select a probability cutoff on validation windows only."""
+    precision, recall, thresholds = precision_recall_curve(y, p)
+    if len(thresholds) == 0:
+        raise ValueError('Cannot select an F1 threshold without validation examples.')
+    denom = precision[:-1] + recall[:-1]
+    f1 = np.divide(2 * precision[:-1] * recall[:-1], denom,
+                   out=np.zeros_like(denom), where=denom > 0)
+    best = np.flatnonzero(np.isclose(f1, f1.max()))
+    # Prefer the more conservative cutoff when F1 ties.
+    idx = best[np.argmax(thresholds[best])]
+    return float(thresholds[idx])
+
+
+def metrics(y, p, threshold):
     d = {'n_windows': len(y), 'failure_fraction': float(np.mean(y)),
-         'brier': float(brier_score_loss(y, p))}
+         'positive_windows': int(np.sum(y)),
+         'negative_windows': int(len(y) - np.sum(y)),
+         'brier': float(brier_score_loss(y, p)),
+         'ece_10_equal_width': calibration_error(y, p, bins=10),
+         'f1': float(f1_score(y, p >= threshold, zero_division=0)),
+         'f1_threshold_from_validation': float(threshold)}
     if len(np.unique(y)) == 2:
         d['auroc'] = float(roc_auc_score(y, p))
         d['auprc'] = float(average_precision_score(y, p))
@@ -191,6 +227,75 @@ def metrics(y, p):
         d['auroc'] = None
         d['auprc'] = None
     return d
+
+
+def episode_bootstrap_ci(records, model, mode, threshold, window=WINDOW,
+                         n_boot=500, seed=2026):
+    """Percentile intervals from resampling whole held-out episodes."""
+    groups = []
+    for rec in records:
+        X, y, _ = dataset([rec], mode, window)
+        if len(y):
+            p = model.predict_proba(X)[:, list(model.classes_).index(1)]
+            groups.append((y, p))
+    rng = np.random.default_rng(seed)
+    values = {k: [] for k in ('auroc', 'auprc', 'brier', 'f1', 'ece_10_equal_width')}
+    for _ in range(n_boot):
+        chosen = rng.integers(0, len(groups), size=len(groups))
+        y = np.concatenate([groups[i][0] for i in chosen])
+        p = np.concatenate([groups[i][1] for i in chosen])
+        if len(np.unique(y)) < 2:
+            continue
+        m = metrics(y, p, threshold)
+        for k in values:
+            values[k].append(m[k])
+    return {k: {'lower_95': float(np.quantile(v, 0.025)),
+                'upper_95': float(np.quantile(v, 0.975)),
+                'valid_resamples': len(v)}
+            for k, v in values.items() if v}
+
+
+def early_warning_summary(records, model, mode, threshold, window=WINDOW):
+    """Measure earliest validation-cutoff alert before a failed episode's timeout.
+
+    Scores are available only for steps window-1 through step 29. For failed
+    episodes in this task, the observed failure event is timeout at step 50.
+    This is lead time to episode timeout, not a future-H-step forecast metric.
+    """
+    missed, detected, false_alerts, lead_steps = [], [], [], []
+    for rec in records:
+        X, _, _ = dataset([rec], mode, window)
+        if not len(X):
+            continue
+        p = model.predict_proba(X)[:, list(model.classes_).index(1)]
+        alarm = np.flatnonzero(p >= threshold)
+        alert_step = None if len(alarm) == 0 else (window - 1 + int(alarm[0]))
+        if rec['success']:
+            false_alerts.append(alert_step is not None)
+        elif alert_step is None:
+            missed.append(int(rec['seed']))
+        else:
+            detected.append(int(rec['seed']))
+            lead_steps.append(int(rec['steps']) - alert_step)
+    return {
+        'threshold_from_validation_f1': float(threshold),
+        'failure_episodes': len(detected) + len(missed),
+        'detected_failure_episodes': len(detected),
+        'missed_failure_seeds': missed,
+        'detected_failure_seeds': detected,
+        'detection_fraction': (len(detected) / (len(detected) + len(missed))
+                              if detected or missed else None),
+        'lead_time_to_timeout_steps': lead_steps,
+        'lead_time_to_timeout_seconds': [x * 0.05 for x in lead_steps],
+        'mean_lead_time_steps': float(np.mean(lead_steps)) if lead_steps else None,
+        'median_lead_time_steps': float(np.median(lead_steps)) if lead_steps else None,
+        'false_alert_success_episodes': int(sum(false_alerts)),
+        'successful_episodes': len(false_alerts),
+        'false_alert_episode_rate': (float(np.mean(false_alerts))
+                                     if false_alerts else None),
+        'scored_steps': [window - 1, 29],
+        'failure_event': 'non-success at 50-step timeout',
+    }
 
 
 def train(train_file, val_file, test_file, out, window=WINDOW):
@@ -210,18 +315,51 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
             raise ValueError('Training labels contain only one class. Adjust perturbation or policy.')
         model = Pipeline([
             ('scale', StandardScaler()),
+            # Keep all windows from each trajectory on one side of the
+            # train/validation/test boundary; do not split training windows
+            # internally for early stopping.
             ('mlp', MLPClassifier(hidden_layer_sizes=(32, 16), max_iter=300,
-                                  early_stopping=True, random_state=42))])
+                                  early_stopping=False, random_state=42))])
         model.fit(trX, trY)
+        val_proba = model.predict_proba(vaX)[:, list(model.classes_).index(1)]
+        threshold = select_f1_threshold(vaY, val_proba)
         proba = model.predict_proba(teX)[:, list(model.classes_).index(1)]
-        results[mode] = {'test': metrics(teY, proba), 'train_windows': len(trY),
-                         'val_windows': len(vaY)}
+        results[mode] = {'test': metrics(teY, proba, threshold),
+                         'validation': metrics(vaY, val_proba, threshold),
+                         'test_early_warning': early_warning_summary(
+                             sets[2], model, mode, threshold, window=window),
+                         'test_episode_bootstrap_95_ci': episode_bootstrap_ci(
+                             sets[2], model, mode, threshold, window=window),
+                         'train_windows': len(trY), 'val_windows': len(vaY),
+                         'test_episodes': len(sets[2]),
+                         'test_failure_episodes': int(sum(not x['success'] for x in sets[2]))}
         joblib.dump(model, out / f'{mode}.joblib')
         print(mode, results[mode])
     (out / 'prediction_metrics.json').write_text(json.dumps(results, indent=2))
-    (out / 'config.json').write_text(json.dumps({'window': window,
-         'task': 'PushCube-v1', 'controller': 'pd_ee_delta_pos',
-         'label': 'episode non-success by task timeout'}, indent=2))
+    from importlib.metadata import version
+    (out / 'config.json').write_text(json.dumps({
+         'window': window, 'max_steps': MAX_STEPS,
+         'task': 'PushCube-v1', 'robot': 'panda',
+         'sim_backend': 'physx_cpu', 'control_mode': 'pd_ee_delta_pos',
+         'observation_mode': 'state_dict',
+         'controller': 'geometric approach-and-push; gripper closed',
+         'label': 'eventual episode non-success by task timeout; not an H-step event',
+         'temporal_features': 'current features + slope + population std over last 6 observations',
+         'intervention': 'temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle',
+         'prediction_threshold_for_f1': 'selected on validation windows per model',
+         'calibration': '10 equal-width probability bins',
+         'model': {'preprocessing':'StandardScaler fit on training windows',
+                   'classifier':'MLPClassifier', 'hidden_layers':[32,16],
+                   'max_iter':300, 'early_stopping':False, 'random_state':42},
+         'temporal_window': {'length':window, 'features':['slope','population_std'],
+                             'computed_from_past_observations_only':True},
+         'episode_bootstrap': {'resamples':500, 'seed':2026,
+                               'confidence_interval':'percentile 95%; resample whole episodes'},
+         'versions': {name: version(pkg) for name, pkg in [
+             ('mani_skill', 'mani-skill'), ('sapien', 'sapien'),
+             ('gymnasium', 'gymnasium'), ('torch', 'torch'),
+             ('scikit_learn', 'scikit-learn'), ('numpy', 'numpy')]}
+         }, indent=2))
     print('Models and prediction metrics saved to', out)
 
 
@@ -244,8 +382,11 @@ def evaluate(models_dir, out, episodes, seed_base, thresholds=(0.3, 0.5, 0.7), w
                                     threshold=tau if tau is not None else 0.5,
                                     window=window, record=False))
             # Explicit cost is illustrative; adjust based on course project priorities.
+            successes = int(sum(bool(r['success']) for r in recs))
             results[name] = {
-                'success_rate': float(np.mean([r['success'] for r in recs])),
+                'episodes': len(recs), 'successes': successes,
+                'failures': len(recs) - successes,
+                'success_rate': successes / len(recs),
                 'mean_steps': float(np.mean([r['steps'] for r in recs])),
                 'mean_interventions': float(np.mean([r['interventions'] for r in recs])),
                 'illustrative_cost': float(np.mean([10 * (not r['success']) +

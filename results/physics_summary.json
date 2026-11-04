@@ -1,0 +1,93 @@
+{
+  "task": "ManiSkill PushCube-v1",
+  "source": "real ManiSkill physics rollout files, as produced by experiment.py",
+  "datasets": {
+    "train": {
+      "episodes": 200,
+      "successes": 182,
+      "failures": 18,
+      "success_rate": 0.91,
+      "mean_steps": 14.0,
+      "by_noise": {
+        "0.0": {
+          "episodes": 42,
+          "successes": 41,
+          "success_rate": 0.9761904761904762
+        },
+        "0.005": {
+          "episodes": 50,
+          "successes": 50,
+          "success_rate": 1.0
+        },
+        "0.012": {
+          "episodes": 56,
+          "successes": 52,
+          "success_rate": 0.9285714285714286
+        },
+        "0.025": {
+          "episodes": 52,
+          "successes": 39,
+          "success_rate": 0.75
+        }
+      }
+    },
+    "val": {
+      "episodes": 60,
+      "successes": 55,
+      "failures": 5,
+      "success_rate": 0.9166666666666666,
+      "mean_steps": 14.083333333333334,
+      "by_noise": {
+        "0.0": {
+          "episodes": 9,
+          "successes": 9,
+          "success_rate": 1.0
+        },
+        "0.005": {
+          "episodes": 20,
+          "successes": 20,
+          "success_rate": 1.0
+        },
+        "0.012": {
+          "episodes": 14,
+          "successes": 14,
+          "success_rate": 1.0
+        },
+        "0.025": {
+          "episodes": 17,
+          "successes": 12,
+          "success_rate": 0.7058823529411765
+        }
+      }
+    },
+    "test": {
+      "episodes": 60,
+      "successes": 55,
+      "failures": 5,
+      "success_rate": 0.9166666666666666,
+      "mean_steps": 14.433333333333334,
+      "by_noise": {
+        "0.0": {
+          "episodes": 12,
+          "successes": 12,
+          "success_rate": 1.0
+        },
+        "0.005": {
+          "episodes": 17,
+          "successes": 17,
+          "success_rate": 1.0
+        },
+        "0.012": {
+          "episodes": 17,
+          "successes": 15,
+          "success_rate": 0.8823529411764706
+        },
+        "0.025": {
+          "episodes": 14,
+          "successes": 11,
+          "success_rate": 0.7857142857142857
+        }
+      }
+    }
+  }
+}

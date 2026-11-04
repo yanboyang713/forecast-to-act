@@ -1,0 +1,47 @@
+{
+  "window": 6,
+  "max_steps": 50,
+  "task": "PushCube-v1",
+  "robot": "panda",
+  "sim_backend": "physx_cpu",
+  "control_mode": "pd_ee_delta_pos",
+  "observation_mode": "state_dict",
+  "controller": "geometric approach-and-push; gripper closed",
+  "label": "eventual episode non-success by task timeout; not an H-step event",
+  "temporal_features": "current features + slope + population std over last 6 observations",
+  "intervention": "temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle",
+  "prediction_threshold_for_f1": "selected on validation windows per model",
+  "calibration": "10 equal-width probability bins",
+  "model": {
+    "preprocessing": "StandardScaler fit on training windows",
+    "classifier": "MLPClassifier",
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "max_iter": 300,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "temporal_window": {
+    "length": 6,
+    "features": [
+      "slope",
+      "population_std"
+    ],
+    "computed_from_past_observations_only": true
+  },
+  "episode_bootstrap": {
+    "resamples": 500,
+    "seed": 2026,
+    "confidence_interval": "percentile 95%; resample whole episodes"
+  },
+  "versions": {
+    "mani_skill": "3.0.1",
+    "sapien": "3.0.3",
+    "gymnasium": "1.4.0",
+    "torch": "2.15.0+cpu",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4"
+  }
+}

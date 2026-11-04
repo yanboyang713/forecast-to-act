@@ -1,0 +1,30 @@
+{
+  "task": "ManiSkill PushCube-v1",
+  "source": "real ManiSkill physics rollout files, as produced by experiment.py",
+  "datasets": {
+    "check": {
+      "episodes": 5,
+      "successes": 4,
+      "failures": 1,
+      "success_rate": 0.8,
+      "mean_steps": 19.0,
+      "by_noise": {
+        "0.0": {
+          "episodes": 2,
+          "successes": 2,
+          "success_rate": 1.0
+        },
+        "0.012": {
+          "episodes": 1,
+          "successes": 1,
+          "success_rate": 1.0
+        },
+        "0.025": {
+          "episodes": 2,
+          "successes": 1,
+          "success_rate": 0.5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "task": "ManiSkill PushCube-v1",
+  "source": "real ManiSkill/SAPIEN CPU physics rollout files, as produced by experiment.py",
+  "runtime": {
+    "python": "3.12.10",
+    "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+    "processor": "",
+    "machine": "x86_64",
+    "sim_backend": "physx_cpu",
+    "vulkan_device": "llvmpipe (Mesa lavapipe; CPU renderer)",
+    "render_device_driver_file": "/tmp/lavapipe/usr/share/vulkan/icd.d/lvp_icd.json",
+    "versions": {
+      "mani_skill": "3.0.1",
+      "sapien": "3.0.3",
+      "gymnasium": "1.4.0",
+      "torch": "2.15.0+cpu",
+      "scikit_learn": "1.9.1",
+      "numpy": "2.5.4"
+    }
+  },
+  "experiment": {
+    "robot": "panda",
+    "observation_mode": "state_dict",
+    "control_mode": "pd_ee_delta_pos",
+    "control_frequency_hz": 20,
+    "simulation_frequency_hz": 100,
+    "episode_limit_steps": 50,
+    "controller": "geometric approach-and-push, Panda gripper closed",
+    "noise_std_m": [
+      0.0,
+      0.005,
+      0.012,
+      0.025
+    ],
+    "noise_scope": "Gaussian cube/TCP position-estimate noise; fixed per-episode std",
+    "prediction_label": "eventual episode non-success by termination/timeout",
+    "prediction_horizon": "not defined by this pilot label",
+    "intervention": "oracle exact cube/TCP state estimates for 8 steps; sensing ablation, not robot recovery",
+    "baseline_seed_ranges": {
+      "train": [
+        0,
+        199
+      ],
+      "validation": [
+        100000,
+        100059
+      ],
+      "test": [
+        200000,
+        200059
+      ]
+    },
+    "closed_loop_seed_ranges": {
+      "validation": [
+        300000,
+        300029
+      ],
+      "test": [
+        400000,
+        400059
+      ]
+    }
+  },
+  "datasets": {
+    "train": {
+      "episodes": 200,
+      "successes": 182,
+      "failures": 18,
+      "success_rate": 0.91,
+      "success_rate_wilson_95": [
+        0.8622332538615105,
+        0.9423130212854665
+      ],
+      "mean_steps": 14.0,
+      "median_steps": 9.0,
+      "seed_min": 0,
+      "seed_max": 199,
+      "unique_seeds": 200,
+      "by_noise": {
+        "0.0": {
+          "episodes": 42,
+          "successes": 41,
+          "success_rate": 0.9761904761904762,
+          "success_rate_wilson_95": [
+            0.8767851883475174,
+            0.9957847045008997
+          ]
+        },
+        "0.005": {
+          "episodes": 50,
+          "successes": 50,
+          "success_rate": 1.0,
+          "success_rate_wilson_95": [
+            0.9286499658256813,
+            1.0
+          ]
+        },
+        "0.012": {
+          "episodes": 56,
+          "successes": 52,
+          "success_rate": 0.9285714285714286,
+          "success_rate_wilson_95": [
+            0.830243171685138,
+            0.9718744187536204
+          ]
+        },
+        "0.025": {
+          "episodes": 52,
+          "successes": 39,
+          "success_rate": 0.75,
+          "success_rate_wilson_95": [
+            0.6179328224079477,
+            0.8476698823856113
+          ]
+        }
+      }
+    },
+    "val": {
+      "episodes": 60,
+      "successes": 55,
+      "failures": 5,
+      "success_rate": 0.9166666666666666,
+      "success_rate_wilson_95": [
+        0.8193083153188752,
+        0.9638800759495141
+      ],
+      "mean_steps": 14.083333333333334,
+      "median_steps": 9.0,
+      "seed_min": 100000,
+      "seed_max": 100059,
+      "unique_seeds": 60,
+      "by_noise": {
+        "0.0": {
+          "episodes": 9,
+          "successes": 9,
+          "success_rate": 1.0,
+          "success_rate_wilson_95": [
+            0.7008472464490407,
+            1.0
+          ]
+        },
+        "0.005": {
+          "episodes": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "success_rate_wilson_95": [
+            0.8388698745050667,
+            1.0
+          ]
+        },
+        "0.012": {
+          "episodes": 14,
+          "successes": 14,
+          "success_rate": 1.0,
+          "success_rate_wilson_95": [
+            0.7846829880728186,
+            1.0
+          ]
+        },
+        "0.025": {
+          "episodes": 17,
+          "successes": 12,
+          "success_rate": 0.7058823529411765,
+          "success_rate_wilson_95": [
+            0.468664666737861,
+            0.8672020613444361
+          ]
+        }
+      }
+    },
+    "test": {
+      "episodes": 60,
+      "successes": 55,
+      "failures": 5,
+      "success_rate": 0.9166666666666666,
+      "success_rate_wilson_95": [
+        0.8193083153188752,
+        0.9638800759495141
+      ],
+      "mean_steps": 14.433333333333334,
+      "median_steps": 8.0,
+      "seed_min": 200000,
+      "seed_max": 200059,
+      "unique_seeds": 60,
+      "by_noise": {
+        "0.0": {
+          "episodes": 12,
+          "successes": 12,
+          "success_rate": 1.0,
+          "success_rate_wilson_95": [
+            0.7574992425007574,
+            1.0
+          ]
+        },
+        "0.005": {
+          "episodes": 17,
+          "successes": 17,
+          "success_rate": 1.0,
+          "success_rate_wilson_95": [
+            0.8156763396284354,
+            1.0
+          ]
+        },
+        "0.012": {
+          "episodes": 17,
+          "successes": 15,
+          "success_rate": 0.8823529411764706,
+          "success_rate_wilson_95": [
+            0.6566315750229009,
+            0.967120919987079
+          ]
+        },
+        "0.025": {
+          "episodes": 14,
+          "successes": 11,
+          "success_rate": 0.7857142857142857,
+          "success_rate_wilson_95": [
+            0.5241027622679172,
+            0.9242875166308363
+          ]
+        }
+      }
+    }
+  },
+  "held_out_prediction": {
+    "current": {
+      "test": {
+        "n_windows": 439,
+        "failure_fraction": 0.2847380410022779,
+        "positive_windows": 125,
+        "negative_windows": 314,
+        "brier": 0.14417299628257751,
+        "ece_10_equal_width": 0.07693085601396334,
+        "f1": 0.6082474226804123,
+        "f1_threshold_from_validation": 0.5591146349906921,
+        "auroc": 0.7741401273885351,
+        "auprc": 0.7038403910027969
+      },
+      "validation": {
+        "n_windows": 436,
+        "failure_fraction": 0.286697247706422,
+        "positive_windows": 125,
+        "negative_windows": 311,
+        "brier": 0.1411905139684677,
+        "ece_10_equal_width": 0.08993835466990777,
+        "f1": 0.6310679611650486,
+        "f1_threshold_from_validation": 0.5591146349906921,
+        "auroc": 0.8082572347266881,
+        "auprc": 0.7334887037713533
+      },
+      "test_early_warning": {
+        "threshold_from_validation_f1": 0.5591146349906921,
+        "failure_episodes": 5,
+        "detected_failure_episodes": 4,
+        "missed_failure_seeds": [
+          200005
+        ],
+        "detected_failure_seeds": [
+          200001,
+          200041,
+          200052,
+          200055
+        ],
+        "detection_fraction": 0.8,
+        "lead_time_to_timeout_steps": [
+          40,
+          44,
+          33,
+          43
+        ],
+        "lead_time_to_timeout_seconds": [
+          2.0,
+          2.2,
+          1.6500000000000001,
+          2.15
+        ],
+        "mean_lead_time_steps": 40.0,
+        "median_lead_time_steps": 41.5,
+        "false_alert_success_episodes": 7,
+        "successful_episodes": 55,
+        "false_alert_episode_rate": 0.12727272727272726,
+        "scored_steps": [
+          5,
+          29
+        ],
+        "failure_event": "non-success at 50-step timeout"
+      },
+      "test_episode_bootstrap_95_ci": {
+        "auroc": {
+          "lower_95": 0.5415907287610434,
+          "upper_95": 0.9433221186221186,
+          "valid_resamples": 498
+        },
+        "auprc": {
+          "lower_95": 0.3128179124195234,
+          "upper_95": 0.9022918880948457,
+          "valid_resamples": 498
+        },
+        "brier": {
+          "lower_95": 0.06941276006400585,
+          "upper_95": 0.23426247388124466,
+          "valid_resamples": 498
+        },
+        "f1": {
+          "lower_95": 0.3082637108114815,
+          "upper_95": 0.795057596513076,
+          "valid_resamples": 498
+        },
+        "ece_10_equal_width": {
+          "lower_95": 0.042517046441597685,
+          "upper_95": 0.19810221052208027,
+          "valid_resamples": 498
+        }
+      },
+      "train_windows": 1392,
+      "val_windows": 436,
+      "test_episodes": 60,
+      "test_failure_episodes": 5
+    },
+    "temporal": {
+      "test": {
+        "n_windows": 439,
+        "failure_fraction": 0.2847380410022779,
+        "positive_windows": 125,
+        "negative_windows": 314,
+        "brier": 0.14751189947128296,
+        "ece_10_equal_width": 0.12914376029138006,
+        "f1": 0.6666666666666666,
+        "f1_threshold_from_validation": 0.45595282316207886,
+        "auroc": 0.8256560509554141,
+        "auprc": 0.7734323856569756
+      },
+      "validation": {
+        "n_windows": 436,
+        "failure_fraction": 0.286697247706422,
+        "positive_windows": 125,
+        "negative_windows": 311,
+        "brier": 0.15604032576084137,
+        "ece_10_equal_width": 0.13867191229348813,
+        "f1": 0.6827309236947792,
+        "f1_threshold_from_validation": 0.45595282316207886,
+        "auroc": 0.8390996784565917,
+        "auprc": 0.7687622734821686
+      },
+      "test_early_warning": {
+        "threshold_from_validation_f1": 0.45595282316207886,
+        "failure_episodes": 5,
+        "detected_failure_episodes": 5,
+        "missed_failure_seeds": [],
+        "detected_failure_seeds": [
+          200001,
+          200005,
+          200041,
+          200052,
+          200055
+        ],
+        "detection_fraction": 1.0,
+        "lead_time_to_timeout_steps": [
+          43,
+          45,
+          45,
+          43,
+          44
+        ],
+        "lead_time_to_timeout_seconds": [
+          2.15,
+          2.25,
+          2.25,
+          2.15,
+          2.2
+        ],
+        "mean_lead_time_steps": 44.0,
+        "median_lead_time_steps": 44.0,
+        "false_alert_success_episodes": 13,
+        "successful_episodes": 55,
+        "false_alert_episode_rate": 0.23636363636363636,
+        "scored_steps": [
+          5,
+          29
+        ],
+        "failure_event": "non-success at 50-step timeout"
+      },
+      "test_episode_bootstrap_95_ci": {
+        "auroc": {
+          "lower_95": 0.6515952947469381,
+          "upper_95": 0.9495524416837205,
+          "valid_resamples": 498
+        },
+        "auprc": {
+          "lower_95": 0.4499923945957062,
+          "upper_95": 0.9235987851155609,
+          "valid_resamples": 498
+        },
+        "brier": {
+          "lower_95": 0.08694060295820236,
+          "upper_95": 0.22151179946959015,
+          "valid_resamples": 498
+        },
+        "f1": {
+          "lower_95": 0.37183289202706676,
+          "upper_95": 0.8131696428571429,
+          "valid_resamples": 498
+        },
+        "ece_10_equal_width": {
+          "lower_95": 0.07591202933642056,
+          "upper_95": 0.20433596735017842,
+          "valid_resamples": 498
+        }
+      },
+      "train_windows": 1392,
+      "val_windows": 436,
+      "test_episodes": 60,
+      "test_failure_episodes": 5
+    }
+  },
+  "held_out_closed_loop": {
+    "no_intervention": {
+      "episodes": 60,
+      "successes": 52,
+      "failures": 8,
+      "success_rate": 0.8666666666666667,
+      "mean_steps": 16.133333333333333,
+      "mean_interventions": 0.0,
+      "illustrative_cost": 1.4946666666666661,
+      "success_rate_wilson_95": [
+        0.7583460540992789,
+        0.9308597302169036
+      ]
+    },
+    "current_tau_0.30": {
+      "episodes": 60,
+      "successes": 54,
+      "failures": 6,
+      "success_rate": 0.9,
+      "mean_steps": 13.516666666666667,
+      "mean_interventions": 0.75,
+      "illustrative_cost": 1.5101666666666664,
+      "success_rate_wilson_95": [
+        0.7985030550748896,
+        0.9533578005427642
+      ]
+    },
+    "current_tau_0.50": {
+      "episodes": 60,
+      "successes": 54,
+      "failures": 6,
+      "success_rate": 0.9,
+      "mean_steps": 13.95,
+      "mean_interventions": 0.6,
+      "illustrative_cost": 1.4394999999999998,
+      "success_rate_wilson_95": [
+        0.7985030550748896,
+        0.9533578005427642
+      ]
+    },
+    "current_tau_0.70": {
+      "episodes": 60,
+      "successes": 53,
+      "failures": 7,
+      "success_rate": 0.8833333333333333,
+      "mean_steps": 14.9,
+      "mean_interventions": 0.5666666666666667,
+      "illustrative_cost": 1.5989999999999998,
+      "success_rate_wilson_95": [
+        0.7782097940014187,
+        0.9423235259654995
+      ]
+    },
+    "temporal_tau_0.30": {
+      "episodes": 60,
+      "successes": 54,
+      "failures": 6,
+      "success_rate": 0.9,
+      "mean_steps": 13.2,
+      "mean_interventions": 0.8166666666666667,
+      "illustrative_cost": 1.540333333333333,
+      "success_rate_wilson_95": [
+        0.7985030550748896,
+        0.9533578005427642
+      ]
+    },
+    "temporal_tau_0.50": {
+      "episodes": 60,
+      "successes": 53,
+      "failures": 7,
+      "success_rate": 0.8833333333333333,
+      "mean_steps": 14.15,
+      "mean_interventions": 0.8333333333333334,
+      "illustrative_cost": 1.724833333333333,
+      "success_rate_wilson_95": [
+        0.7782097940014187,
+        0.9423235259654995
+      ]
+    },
+    "temporal_tau_0.70": {
+      "episodes": 60,
+      "successes": 53,
+      "failures": 7,
+      "success_rate": 0.8833333333333333,
+      "mean_steps": 14.1,
+      "mean_interventions": 0.8,
+      "illustrative_cost": 1.7076666666666662,
+      "success_rate_wilson_95": [
+        0.7782097940014187,
+        0.9423235259654995
+      ]
+    }
+  },
+  "validation_selected_policies": {
+    "selected": {
+      "current": {
+        "policy": "no_intervention",
+        "threshold": null,
+        "validation_cost": 1.4949999999999999,
+        "validation_success_rate": 0.8666666666666667
+      },
+      "temporal": {
+        "policy": "no_intervention",
+        "threshold": null,
+        "validation_cost": 1.4949999999999999,
+        "validation_success_rate": 0.8666666666666667
+      }
+    },
+    "thresholds": [],
+    "note": "Threshold selection compares each model with no intervention using validation rollouts only. Test candidates are reported separately."
+  }
+}

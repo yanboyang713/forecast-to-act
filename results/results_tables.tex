@@ -1,0 +1,42 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Measured ManiSkill PushCube results. Top: baseline outcomes on disjoint seed splits (length is mean/median control steps). Bottom: held-out prediction metrics; five test episodes failed. F1 thresholds were selected on validation windows; ECE uses 10 equal-width bins.}
+\label{tab:task-success}
+\begin{tabular}{lrrrrr}
+\toprule
+Split & Episodes & Successes & Failures & Success rate & Length \\
+\midrule
+Train & 200 & 182 & 18 & 91.0\% & 14.0/9.0 \\
+Validation & 60 & 55 & 5 & 91.7\% & 14.1/9.0 \\
+Test & 60 & 55 & 5 & 91.7\% & 14.4/8.0 \\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{tabular}{lrrrrr}
+\toprule
+Model & AUROC & AUPRC & F1 & Brier & ECE \\
+\midrule
+Current-state MLP & 0.774 & 0.704 & 0.608 & 0.144 & 0.077 \\
+Temporal-feature MLP & 0.826 & 0.773 & 0.667 & 0.148 & 0.129 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Held-out closed-loop task outcomes on 60 matched reset seeds. Threshold rows are the lowest-cost intervention-only candidates on validation; comparing against no intervention selected no intervention for both models. Cost weights are illustrative.}
+\label{tab:decisions}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Policy & Successes/episodes & Success $\uparrow$ & Interventions/episode $\downarrow$ & Mean steps & Cost \\
+\midrule
+No intervention & 52/60 & 86.7\% & 0.00 & 16.13 & 1.495 \\
+Current-state MLP, $\tau=0.50$ & 54/60 & 90.0\% & 0.60 & 13.95 & 1.439 \\
+Temporal-feature MLP, $\tau=0.30$ & 54/60 & 90.0\% & 0.82 & 13.20 & 1.540 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

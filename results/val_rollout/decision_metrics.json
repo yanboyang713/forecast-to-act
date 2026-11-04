@@ -1,0 +1,65 @@
+{
+  "no_intervention": {
+    "episodes": 30,
+    "successes": 26,
+    "failures": 4,
+    "success_rate": 0.8666666666666667,
+    "mean_steps": 16.166666666666668,
+    "mean_interventions": 0.0,
+    "illustrative_cost": 1.4949999999999999
+  },
+  "current_tau_0.30": {
+    "episodes": 30,
+    "successes": 26,
+    "failures": 4,
+    "success_rate": 0.8666666666666667,
+    "mean_steps": 14.166666666666666,
+    "mean_interventions": 0.7333333333333333,
+    "illustrative_cost": 1.8416666666666663
+  },
+  "current_tau_0.50": {
+    "episodes": 30,
+    "successes": 26,
+    "failures": 4,
+    "success_rate": 0.8666666666666667,
+    "mean_steps": 15.133333333333333,
+    "mean_interventions": 0.5333333333333333,
+    "illustrative_cost": 1.751333333333333
+  },
+  "current_tau_0.70": {
+    "episodes": 30,
+    "successes": 25,
+    "failures": 5,
+    "success_rate": 0.8333333333333334,
+    "mean_steps": 16.8,
+    "mean_interventions": 0.4,
+    "illustrative_cost": 2.0346666666666664
+  },
+  "temporal_tau_0.30": {
+    "episodes": 30,
+    "successes": 27,
+    "failures": 3,
+    "success_rate": 0.9,
+    "mean_steps": 12.866666666666667,
+    "mean_interventions": 0.8333333333333334,
+    "illustrative_cost": 1.545333333333333
+  },
+  "temporal_tau_0.50": {
+    "episodes": 30,
+    "successes": 26,
+    "failures": 4,
+    "success_rate": 0.8666666666666667,
+    "mean_steps": 14.166666666666666,
+    "mean_interventions": 0.9333333333333333,
+    "illustrative_cost": 1.9416666666666664
+  },
+  "temporal_tau_0.70": {
+    "episodes": 30,
+    "successes": 25,
+    "failures": 5,
+    "success_rate": 0.8333333333333334,
+    "mean_steps": 16.1,
+    "mean_interventions": 0.9333333333333333,
+    "illustrative_cost": 2.294333333333333
+  }
+}

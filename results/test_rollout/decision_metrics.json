@@ -1,0 +1,65 @@
+{
+  "no_intervention": {
+    "episodes": 60,
+    "successes": 52,
+    "failures": 8,
+    "success_rate": 0.8666666666666667,
+    "mean_steps": 16.133333333333333,
+    "mean_interventions": 0.0,
+    "illustrative_cost": 1.4946666666666661
+  },
+  "current_tau_0.30": {
+    "episodes": 60,
+    "successes": 54,
+    "failures": 6,
+    "success_rate": 0.9,
+    "mean_steps": 13.516666666666667,
+    "mean_interventions": 0.75,
+    "illustrative_cost": 1.5101666666666664
+  },
+  "current_tau_0.50": {
+    "episodes": 60,
+    "successes": 54,
+    "failures": 6,
+    "success_rate": 0.9,
+    "mean_steps": 13.95,
+    "mean_interventions": 0.6,
+    "illustrative_cost": 1.4394999999999998
+  },
+  "current_tau_0.70": {
+    "episodes": 60,
+    "successes": 53,
+    "failures": 7,
+    "success_rate": 0.8833333333333333,
+    "mean_steps": 14.9,
+    "mean_interventions": 0.5666666666666667,
+    "illustrative_cost": 1.5989999999999998
+  },
+  "temporal_tau_0.30": {
+    "episodes": 60,
+    "successes": 54,
+    "failures": 6,
+    "success_rate": 0.9,
+    "mean_steps": 13.2,
+    "mean_interventions": 0.8166666666666667,
+    "illustrative_cost": 1.540333333333333
+  },
+  "temporal_tau_0.50": {
+    "episodes": 60,
+    "successes": 53,
+    "failures": 7,
+    "success_rate": 0.8833333333333333,
+    "mean_steps": 14.15,
+    "mean_interventions": 0.8333333333333334,
+    "illustrative_cost": 1.724833333333333
+  },
+  "temporal_tau_0.70": {
+    "episodes": 60,
+    "successes": 53,
+    "failures": 7,
+    "success_rate": 0.8833333333333333,
+    "mean_steps": 14.1,
+    "mean_interventions": 0.8,
+    "illustrative_cost": 1.7076666666666662
+  }
+}

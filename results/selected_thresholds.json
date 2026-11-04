@@ -1,0 +1,18 @@
+{
+  "selected": {
+    "current": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_cost": 1.4949999999999999,
+      "validation_success_rate": 0.8666666666666667
+    },
+    "temporal": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_cost": 1.4949999999999999,
+      "validation_success_rate": 0.8666666666666667
+    }
+  },
+  "thresholds": [],
+  "note": "Threshold selection compares each model with no intervention using validation rollouts only. Test candidates are reported separately."
+}

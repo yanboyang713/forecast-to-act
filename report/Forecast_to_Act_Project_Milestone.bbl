@@ -1,0 +1,45 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Nishimura et~al.(2023)Nishimura, Mercat, Wulfe, McAllister, and
+  Gaidon]{nishimura2023rap}
+H.~Nishimura, J.~Mercat, B.~Wulfe, R.~T. McAllister, and A.~Gaidon.
+\newblock Rap: Risk-aware prediction for robust planning.
+\newblock In \emph{Proceedings of the 6th Conference on Robot Learning}, volume
+  205 of \emph{Proceedings of Machine Learning Research}, pages 381--392, 2023.
+
+\bibitem[Yin et~al.(2023)Yin, Zhang, and Tsiotras]{yin2023risk}
+J.~Yin, Z.~Zhang, and P.~Tsiotras.
+\newblock Risk-aware model predictive path integral control using conditional
+  value-at-risk.
+\newblock In \emph{2023 IEEE International Conference on Robotics and
+  Automation}, pages 7937--7943, 2023.
+\newblock \doi{10.1109/ICRA48891.2023.10161100}.
+
+\bibitem[Xie et~al.(2022)Xie, Tajwar, Sharma, and Finn]{xie2022when}
+A.~Xie, F.~Tajwar, A.~Sharma, and C.~Finn.
+\newblock When to ask for help: Proactive interventions in autonomous
+  reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+
+\bibitem[Ren et~al.(2023)Ren, Dixit, Bodrova, Singh, Tu, Brown, Xu, Takayama,
+  Xia, Varley, Xu, Sadigh, Zeng, and Majumdar]{ren2023robots}
+A.~Z. Ren, A.~Dixit, A.~Bodrova, S.~Singh, S.~Tu, N.~Brown, P.~Xu, L.~Takayama,
+  F.~Xia, J.~Varley, Z.~Xu, D.~Sadigh, A.~Zeng, and A.~Majumdar.
+\newblock Robots that ask for help: Uncertainty alignment for large language
+  model planners.
+\newblock In \emph{Proceedings of the 7th Conference on Robot Learning}, volume
+  229 of \emph{Proceedings of Machine Learning Research}, pages 661--682, 2023.
+
+\bibitem[Tao et~al.(2025)]{tao2025maniskill3}
+J.~Tao et~al.
+\newblock Maniskill3: Gpu parallelized robotics simulation and rendering for
+  generalizable embodied ai.
+\newblock \emph{Robotics: Science and Systems}, 2025.
+
+\end{thebibliography}

@@ -1,0 +1,19 @@
+{
+  "temporal_tau_0.8": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.1968,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.121775,
+      0.286815
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 23
+  }
+}

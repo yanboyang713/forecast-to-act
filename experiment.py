@@ -66,6 +66,17 @@ def input_for_model(history, mode, window=WINDOW):
         slope = (window_data[-1] - window_data[0]) / (window - 1)
         variability = window_data.std(axis=0)
         return np.concatenate([now, slope, variability])
+    if mode in ('temporal_rich', 'temporal_large'):
+        # All quantities use only the present and preceding observations.
+        # Net displacement captures progress, first differences capture local
+        # motion, second differences capture changes in motion, and variability
+        # captures jitter over the same six-step window.
+        delta = np.diff(window_data, axis=0)
+        velocity = delta.mean(axis=0)
+        acceleration = np.diff(delta, axis=0).mean(axis=0)
+        variability = window_data.std(axis=0)
+        return np.concatenate([now, window_data[-1] - window_data[0],
+                               velocity, acceleration, variability])
     raise ValueError(mode)
 
 
@@ -307,7 +318,10 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
     if ids[0] & ids[1] or ids[0] & ids[2] or ids[1] & ids[2]:
         raise ValueError('Train/validation/test seeds overlap!')
     results = {}
-    for mode in ['current', 'temporal']:
+    model_specs = [('current', (32, 16)), ('temporal', (32, 16)),
+                   ('temporal_rich', (32, 16)),
+                   ('temporal_large', (128, 64, 32))]
+    for mode, hidden_layers in model_specs:
         trX, trY, _ = dataset(sets[0], mode, window)
         vaX, vaY, _ = dataset(sets[1], mode, window)
         teX, teY, _ = dataset(sets[2], mode, window)
@@ -318,7 +332,7 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
             # Keep all windows from each trajectory on one side of the
             # train/validation/test boundary; do not split training windows
             # internally for early stopping.
-            ('mlp', MLPClassifier(hidden_layer_sizes=(32, 16), max_iter=300,
+            ('mlp', MLPClassifier(hidden_layer_sizes=hidden_layers, max_iter=500,
                                   early_stopping=False, random_state=42))])
         model.fit(trX, trY)
         val_proba = model.predict_proba(vaX)[:, list(model.classes_).index(1)]
@@ -344,14 +358,16 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
          'observation_mode': 'state_dict',
          'controller': 'geometric approach-and-push; gripper closed',
          'label': 'eventual episode non-success by task timeout; not an H-step event',
-         'temporal_features': 'current features + slope + population std over last 6 observations',
+         'temporal_features': {'temporal':'current + slope + population std over last 6 observations',
+                               'temporal_rich':'current + net displacement + mean first difference + mean second difference + population std over last 6 observations'},
          'intervention': 'temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle',
          'prediction_threshold_for_f1': 'selected on validation windows per model',
          'calibration': '10 equal-width probability bins',
          'model': {'preprocessing':'StandardScaler fit on training windows',
-                   'classifier':'MLPClassifier', 'hidden_layers':[32,16],
-                   'max_iter':300, 'early_stopping':False, 'random_state':42},
-         'temporal_window': {'length':window, 'features':['slope','population_std'],
+                   'classifier':'MLPClassifier', 'architectures':{
+                       name:list(layers) for name,layers in model_specs},
+                   'max_iter':500, 'early_stopping':False, 'random_state':42},
+         'temporal_window': {'length':window, 'features':['slope','population_std','net_displacement','mean_first_difference','mean_second_difference'],
                              'computed_from_past_observations_only':True},
          'episode_bootstrap': {'resamples':500, 'seed':2026,
                                'confidence_interval':'percentile 95%; resample whole episodes'},

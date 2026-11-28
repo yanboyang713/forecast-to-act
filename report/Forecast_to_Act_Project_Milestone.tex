@@ -18,11 +18,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study whether temporal information improves robot failure prediction and whether prediction quality improves interventions. In ManiSkill PushCube CPU physics, a temporal-feature MLP improved held-out discrimination over a current-state MLP but had worse Brier score and calibration error. Threshold-triggered oracle sensing did not outperform no intervention under validation-selected illustrative costs. The experiments expose the prediction-to-decision trade-off while remaining limited to one simulated task, five held-out failures, privileged simulator poses, and an eventual-timeout outcome label.
+We study whether temporal information improves failure prediction for robot manipulation and whether predictive gains support better decisions. We collected a new, episode-disjoint ManiSkill PushCube CPU-physics split (400/100/100 train/validation/test episodes) and compared a current-state MLP with three temporal-feature variants. On the 100-episode test split, the larger temporal model led AUROC/AUPRC (0.858/0.815), while the rich temporal model led F1 (0.683); the current-state model had the best Brier score and ECE. Temporal models raised more false alerts, and AUROC intervals overlapped. Earlier pilot rollouts found that validation cost selection preferred no intervention. The results show a metric trade-off, not a uniform temporal advantage. Limitations include nine held-out failures, simulator pose inputs, one training seed, an eventual-outcome label, and no new closed-loop recovery evaluation.
 \end{abstract}
 
 \section{Introduction}
-Interactive manipulation can fail after small deviations accumulate, so current-state observations may omit useful warning signals. Yet better discrimination alone is insufficient: a predictor must be calibrated and early enough to guide an intervention whose benefits exceed its cost. This milestone measures both links in a controlled physics simulation.
+Interactive manipulation can fail after small deviations accumulate, so current-state observations may omit useful warning signals. Yet better discrimination alone is insufficient: a predictor must be calibrated and early enough to guide an intervention whose benefits exceed its cost. We test these links in ManiSkill PushCube, a physics-based simulation, under controlled pose-estimation noise. The new held-out comparison finds temporal gains on selected validation/test measures but not across the full metric set; a larger temporal network also raises many false alerts.
 
 \textbf{RQ1 --- Temporal Prediction:} Does incorporating historical observations improve early failure prediction compared with using only the current robot state?
 
@@ -31,56 +31,103 @@ Interactive manipulation can fail after small deviations accumulate, so current-
 We compare matched current-state and engineered temporal MLPs and evaluate risk-thresholded oracle sensing in closed-loop PushCube episodes. The scope is one task, one geometric controller, and two lightweight predictors.
 
 \section{Related Work}
-Risk-aware prediction and planning include rare-event-sensitive prediction (RAP)~\citep{nishimura2023rap} and model-predictive control that penalizes tail risk through Conditional Value-at-Risk~\citep{yin2023risk}. Proactive intervention work studies when an autonomous agent should request assistance before recovery becomes unlikely~\citep{xie2022when}; conformal uncertainty alignment has also guided help-seeking by robot planners~\citep{ren2023robots}. ManiSkill3 provides a simulation platform for embodied AI~\citep{tao2025maniskill3}. These works motivate our empirical question: whether temporal signals improve failure prediction and whether that improvement yields better decisions. Our oracle-sensing intervention is a simulation ablation, not a physical recovery method.
+Risk-aware prediction and planning connect forecasts to downstream decisions. RAP (Risk-Aware Prediction for Robust Planning) addresses uncertain future predictions in interactive settings and uses risk-sensitive forecasts to support robust planning~\citep{nishimura2023rap}. Risk-aware model-predictive control has also incorporated Conditional Value-at-Risk into its objective, emphasizing that the decision rule and tail-risk preference matter alongside prediction accuracy~\citep{yin2023risk}. These works motivate measuring how prediction changes decisions, but they do not establish that adding history to a small supervised failure classifier will improve robot task outcomes.
+
+Runtime monitoring has increasingly used temporal signals and uncertainty. FIPER combines observation-distribution shift with action-generation uncertainty for failure prediction in generative imitation-learning policies; its scores are temporally aggregated and calibrated with conformal prediction~\citep{romer2025fiper}. A recent manipulation study models temporal evolution of robot state and object-relative distances to detect subtle trajectory deviations~\citep{choi2026distance}. Both are closer to the monitoring aspect of this project than general trajectory forecasting, though their policy classes, sensing, labels, and model designs differ. Here we compare simple engineered history features against a current-state MLP under one fixed geometric controller; we do not reproduce either system.
+
+Decision-time intervention provides another relevant line of work. Prior work studies when autonomous reinforcement-learning agents should request help before self-recovery becomes unlikely~\citep{xie2022when}; uncertainty alignment has also guided help-seeking by language-model robot planners~\citep{ren2023robots}. ManiSkill3 supplies standardized simulated manipulation tasks and physics-based evaluation~\citep{tao2025maniskill3}. Our contribution is a controlled course-project comparison of state-only and temporal-feature risk models on PushCube, with held-out simulator trajectories and an earlier oracle-sensing decision ablation. The evidence is task-specific and does not demonstrate an effective real-robot recovery policy.
 
 \section{Problem Definition}
 At controller step $t$, $x_t\in\mathbb{R}^7$ contains relative cube-goal position, TCP-cube displacement, and distances. Episodes last at most 50 control steps. A trajectory is labeled positive if its task does not meet the success condition before termination or timeout. Thus labels encode eventual episode outcome, not failure within a fixed future horizon $H$.
 
-The current-state model estimates $p_t=f_c(x_t)$. The temporal model estimates $p_t=f_h(x_t,\Delta_t,\sigma_t)$, where $\Delta_t$ is the first-to-last trend and $\sigma_t$ is population standard deviation over the current and preceding five observations. Both use the same MLP hidden sizes. We measure AUROC, AUPRC, F1, Brier score, 10-bin equal-width ECE, and the first threshold crossing before timeout. F1 thresholds are selected on validation data; train, validation, and test partitions are disjoint by trajectory seed.
+The current-state model estimates $p_t=f_c(x_t)$. The original temporal model adds first-to-last trend and population standard deviation over the current and preceding five observations (21 inputs total). Two additional comparisons use 28 inputs: current features plus net displacement, mean first and second differences, and population variability; one uses the original (32,16) hidden layers and one uses (128,64,32). All history features use only current and past observations. We measure AUROC, AUPRC, F1, Brier score, 10-bin equal-width ECE, and first threshold crossing before timeout. F1 thresholds are selected on validation windows; episodes are split by disjoint seed ranges.
 
 At risk threshold $\tau$, the closed-loop policy invokes an eight-step sensing intervention that replaces noisy cube/TCP estimates with exact simulator poses. We compare it with no intervention and report success, steps, intervention count, and an explicitly illustrative cost. This oracle access tests the trigger mechanism, not deployable perception or physical recovery.
+
+The observation vector is $x_t=[d^{cg}_x,d^{cg}_y,d^{tc}_x,d^{tc}_y,d^{tc}_z,\|d^{cg}_{xy}\|,\|d^{tc}\|]$, where $d^{cg}$ is cube-to-goal displacement and $d^{tc}$ is TCP-to-cube displacement. For a six-step window, the original temporal vector appends per-feature first-to-last slope and population standard deviation, producing 21 inputs. The richer vector appends net displacement, mean first difference, mean second difference, and window standard deviation, producing 28 inputs. It is an engineered-feature ablation; these features are deterministic summaries of the same pose history, not additional sensors.
 
 \section{Technical Approach}
 We use ManiSkill 3.0.1 \texttt{PushCube-v1}, SAPIEN 3.0.3 CPU PhysX, Panda, \texttt{state\_dict}, and \texttt{pd\_ee\_delta\_pos}. The controller runs at 20 Hz, physics at 100 Hz, with a 50-step limit. Perceived cube/TCP positions receive episode-fixed Gaussian noise with standard deviation 0, 5, 12, or 25 mm. A geometric approach-and-push controller closes the gripper; this fixed an initial zero-contact bug.
 
-We collected 200 training episodes (seeds 0--199), 60 validation (100000--100059), and 60 test (200000--200059). Threshold selection uses separate validation rollouts (300000--300029); closed-loop test seeds are 400000--400059. Scaling is fit on training windows. Both MLPs use hidden sizes (32,16), at most 300 iterations, and random state 42. We report episode-bootstrap 95\% intervals for prediction (500 resamples; 498 valid) and Wilson intervals for success. Warning lead is measured to the 50-step timeout, at 0.05 s per step, after first crossing during steps 5--29. Illustrative costs are 10 per failed episode, 0.5 per intervention, and 0.01 per step.
+The initial pilot used 200/60/60 train/validation/test episodes (seed ranges 0--199, 100000--100059, 200000--200059), plus separate closed-loop seeds. A new, disjoint predictor comparison used 400 training episodes (500000--500399), 100 validation (600000--600099), and 100 test episodes (700000--700099). The new split had 35, 9, and 9 failures, respectively. Scaling was fit on training windows; all models used random state 42 and up to 500 iterations. We report episode-bootstrap 95\% intervals (500 resamples) and define warning lead to the 50-step timeout at 0.05 s per step, with alerts scored from steps 5--29. Closed-loop intervention results below remain from the initial pilot only; they were not rerun on the new predictor split.
+
+Each episode used one noise standard deviation, selected from 0, 5, 12, and 25 mm; Gaussian noise was applied to perceived cube and TCP positions, while task success came from the simulator. We retained each episode's observation sequence and outcome. The current-state and temporal-feature baselines use MLP hidden layers (32,16); the larger temporal comparison uses (128,64,32). All use Adam as implemented by scikit-learn's MLPClassifier, standardized inputs, maximum 500 iterations, and random seed 42. We did not perform multiple training-seed sweeps. Model scores are computed per eligible frame window, so windows within each trajectory are correlated. To assess uncertainty, bootstrap resamples whole episodes rather than individual windows.
+
+Thresholds in the predictor comparison maximize validation-window F1. The early-warning summary then reports whether any scored window in an episode crossed that threshold. This makes the metric units different: a frame-level objective selects a cutoff for an episode-level alert. It is a limitation of this experiment and a motivation for selecting thresholds against episode-level utility in future work. The new split evaluates predictors only; no intervention was run on its test episodes.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\linewidth]{../results/temporal_trial_new/method_pipeline.pdf}
+\caption{Evaluation pipeline. Temporal features summarize only the current and previous observations. The new predictor split is episode-disjoint; the intervention comparison remains an earlier pilot.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Evaluation Protocol and Metrics}
+For each episode, the recorded outcome $Y_e$ is one if the task failed to reach its success condition before termination or the 50-step timeout. This outcome is copied to every eligible observation window from that episode. A window is eligible after six observations are available and only through controller step 29, which limits direct proximity-to-timeout cues. This target is intentionally described as eventual episode non-success; it is not $F_{t:t+H}$ because no fixed future event horizon or censoring-aware label was implemented.
+
+We compare ranking, thresholded classification, probability quality, and warning timing. AUROC measures pairwise ranking across positive and negative windows; AUPRC summarizes precision and recall under the test prevalence. F1 is the harmonic mean of precision and recall at a threshold selected on validation windows. Brier score measures squared probability error, and equal-width expected calibration error (ECE) summarizes within-bin confidence mismatch:
+\begin{equation}
+\mathrm{Brier}=\frac{1}{N}\sum_i(p_i-y_i)^2,\qquad
+\mathrm{ECE}_{10}=\sum_{b=1}^{10}\frac{|B_b|}{N}
+\left|\mathrm{acc}(B_b)-\mathrm{conf}(B_b)\right|.
+\end{equation}
+We bootstrap episodes 500 times and recompute window metrics over sampled trajectories; this retains within-episode dependence. Task success-rate intervals use Wilson's binomial interval. These intervals describe sampling variation in the held-out episodes, not variation across training seeds.
+
+For early warning, an episode is detected if a validation-threshold crossing occurs at any scored step 5--29. Lead is $50-t_{\mathrm{first}}$ control steps (0.05 s per step). We also count how many ultimately successful episodes received at least one alert. Because one model decision can trigger an intervention once per episode, this episode-level summary is more decision-relevant than window-level F1, but in this run its threshold was still selected using window-level F1. We therefore present the warning and false-alert values as a diagnostic, not as a validated operating point.
 
 \section{Preliminary Results}
-All values below come from executed ManiSkill/SAPIEN CPU physics rollouts. Baseline success was 182/200 (91.0\%) train, 55/60 (91.7\%) validation, and 55/60 test (91.7\%; Wilson 95\% CI 81.9--96.4\%). All five failed test episodes timed out. The 439 test windows contain 28.5\% positive labels, compared with 8.3\% episode-level failure prevalence.
+The new split is measured on ManiSkill/SAPIEN CPU physics: success was 365/400 (91.2\%) for training and 91/100 (91.0\%) for each of validation and test. Nine test episodes failed; all timed out. The held-out prediction set contains 617 early windows (225 positive, 392 negative; 36.5\% positive windows) from 100 episodes. Table~\ref{tab:new-prediction} summarizes the four models; episode-bootstrap AUROC intervals overlap substantially.
 
-\input{../results/results_tables.tex}
+Task performance is sensitive to the disturbance regime. In the new test split, every episode with 0 or 5 mm observation noise succeeded, while success fell to 22/24 at 12 mm and 19/26 at 25 mm. The 25 mm condition accounts for seven of the nine failures. This concentration makes the predictor task partly a question of recognizing a difficult observation regime; it does not show that temporal dynamics alone caused the score differences. Table~\ref{tab:noise} reports counts and binomial uncertainty by noise level.
 
-The temporal MLP increased held-out AUROC from 0.774 to 0.826, AUPRC from 0.704 to 0.773, and F1 from 0.608 to 0.667. Brier score (0.148 vs. 0.144) and ECE (0.129 vs. 0.077) worsened. AUROC episode-bootstrap intervals were broad and overlapping: [0.542, 0.943] current-state and [0.652, 0.950] temporal. At validation-selected F1 thresholds, current-state predictions alerted in 4/5 failed episodes (median 41.5 steps; 2.08 s to timeout) and 7/55 successful episodes; temporal predictions alerted in 5/5 (44 steps; 2.20 s) and 13/55 successful episodes. This small test set suggests a detection/false-alert trade-off, not a conclusive temporal advantage.
+\input{../results/temporal_trial_new/noise_breakdown.tex}
 
-Validation cost selection chose no intervention for both predictors. In test, no intervention succeeded in 52/60 episodes (86.7\%). The lowest-cost intervention-only validation candidates (current $\tau=0.50$, temporal $\tau=0.30$) each succeeded in 54/60 (90.0\%), with 0.60 and 0.82 interventions per episode. Their illustrative costs were 1.439 and 1.540 versus 1.495 for no intervention. These are secondary comparisons, not validation-selected policies, and do not establish improved decisions.
+\input{../results/temporal_trial_new/results_tables.tex}
 
-The observation features use simulator poses with injected noise, not camera perception; the intervention reads exact poses. These are simulated physics results, not physical robot trials. The eventual-outcome label and timeout-based lead definition do not support claims about arbitrary future-horizon forecasting. Window metrics are correlated within episodes, and only five held-out episodes failed.
+The larger temporal model ranked best on AUROC (0.858) and AUPRC (0.815), while the rich temporal model had the highest F1 (0.683); both margins over current state were small relative to uncertainty. Current state had the best Brier score (0.153) and ECE (0.099). At validation-selected F1 thresholds, all models alerted in 9/9 failed episodes with median lead of 45 steps, but false alerts ranged from 29/91 successful episodes for rich temporal features to 50/91 for the larger model. The very low selected thresholds and poor temporal calibration caution against interpreting the 100\% detection as a useful intervention policy. This new comparison supports a trade-off, not a single temporal winner.
+
+The held-out AUROC bootstrap intervals overlap: 0.775--0.908 for current state, 0.775--0.898 for the 21-feature temporal model, 0.769--0.911 for rich temporal features, and 0.772--0.934 for the larger temporal model. The validation split favored the 21-feature temporal model on AUROC (0.796 vs. 0.742), AUPRC (0.676 vs. 0.617), and F1 (0.628 vs. 0.579), but that advantage did not consistently carry to test. Thus the apparent validation gain did not establish robust generalization.
+
+Figure~\ref{fig:performance} shows the mixed metric pattern. The richer 28-feature model has a slightly higher test F1 than current state (0.683 vs. 0.670) and one fewer successful-episode false alert (29 vs. 31), but its Brier and ECE are worse. The larger model has the best ranking scores but triggers on over half of successful episodes at its validation-selected cutoff. For example, on failed seed 700009 both the current and temporal models assign high risk early; on successful seed 700029 the temporal score crosses its low validation threshold while the current-state score does not. These traces illustrate both detection and false-alarm behavior, not causal recovery.
+
+The episode-level failure prevalence is 9\%, while window-level prevalence is 36.5\%, because failed episodes generally last longer and contribute more scored windows. A frame-level F1 threshold can therefore favor thresholds that trigger frequently at least once per episode. Future threshold selection should optimize an explicitly episode-level objective, such as recall at a fixed false-alert rate, on validation episodes; its test evaluation should use new seeds. Class prevalence, calibration, and false alerts should be reported beside ranking metrics.
+
+The new split has no closed-loop intervention evaluation. The earlier 200/60/60 pilot did evaluate oracle sensing; those historical prediction and decision results are reported separately in the supplementary pilot tables and figures. That intervention was not rerun with the new predictors. Inputs remain simulator poses with injected noise, and the intervention reads exact poses. All results are simulated physics, not hardware. Labels are eventual episode outcomes, not fixed-horizon events; conclusions are limited by nine held-out failures, correlated windows, and a single training seed.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\linewidth]{../results/temporal_trial_new/model_comparison.pdf}
+\caption{Held-out test metrics from the new 100-episode split. Error bars show whole-episode bootstrap intervals for AUROC; lower Brier/ECE is better.}
+\label{fig:performance}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\linewidth]{../results/temporal_trial_new/risk_trace_examples.pdf}
+\caption{Predicted eventual episode non-success for one failed and one successful held-out seed. Dashed lines are validation-selected window-F1 thresholds.}
+\label{fig:risktrace}
+\end{figure}
+
+\section{Discussion}
+The results answer RQ1 cautiously. History helped on the validation split and the richer temporal MLP achieved the highest held-out F1, while the larger temporal MLP had the strongest held-out AUROC/AUPRC. Yet differences were small, bootstrap intervals overlap, and temporal calibration was consistently worse. The evidence supports the narrower statement that temporal features can change the ranking and alert behavior in this controller/task setup; it does not show that a temporal model is uniformly superior or that it improves robot execution.
+
+Several factors can explain the gap between validation and test. First, only 35 training episodes failed, and nine failed in each of validation and test; each failure therefore has substantial influence. Second, all frames from one episode share the same eventual-outcome label, creating correlated examples and a mismatch between window-level training and episode-level decision use. Third, the seven-dimensional state vector contains simulator poses with injected noise rather than camera observations, and the temporal summaries may partly smooth measurement noise rather than expose generalizable task dynamics. Finally, one MLP initialization does not reveal model-selection variance.
+
+The model comparison also illustrates why capacity alone is not an answer. The larger temporal MLP obtains the best test ranking scores but has worse Brier/ECE, a near-zero validation F1 cutoff, and many false alerts. A larger architecture may capture more nonlinear history interactions, but this run provides no evidence that it yields a better calibrated decision rule. More training episodes and multiple seeds should precede further capacity growth. Future features should be tied to mechanics, such as cube progress toward goal, TCP approach velocity, contact duration, and action-to-motion response, with each feature available to the intended deployed observer.
+
+For RQ2, the new predictor split did not test closed-loop effects. The earlier pilot used an oracle state-substitution intervention and selected no intervention under the stated illustrative cost. The secondary trigger rows below are test-set candidates, not validation-selected recommendations. They cannot establish that these predictors improve success with a feasible recovery behavior. A next experiment should implement and validate one physical-in-simulator correction (for example a fixed re-approach and push controller), tune an episode-level alert threshold and cost on validation rollouts, and compare no intervention with both predictors on fresh common seeds. Intervention policy, cost, and termination criteria must remain identical across models.
+
+\input{../results/temporal_trial_new/historical_decision_table.tex}
+
+This historical pilot comparison shows why the prediction-to-decision link needs its own experiment. The current-state candidate has lower illustrative cost than no intervention (1.439 vs. 1.495), while the temporal candidate has higher cost (1.540) despite matching its 90\% task success. Because validation selected no intervention for both, these test outcomes are exploratory. The correction itself substitutes exact state estimates and is not a tested recovery action.
+
+\section{Conclusion}
+We built a CPU-physics PushCube pipeline with a functioning geometric controller, perturbed pose estimates, episode-disjoint data, current-state and temporal-feature MLPs, and held-out prediction metrics. In the new split, temporal variants showed small gains on selected ranking or F1 metrics, while current state remained better calibrated and the larger model produced many false alerts. The best-supported conclusion is that temporal signals are promising but not yet reliably better in this setting. The project also identified a decision-evaluation mismatch: validation cutoffs were selected on windows while false-alert outcomes are counted per episode.
+
+Next work should add more diverse failed trajectories, use episode-aware weighting and threshold selection, repeat training across random seeds, and reserve a fresh test set after model selection. A fixed-horizon failure event with explicit censoring would better support early prediction than eventual episode outcome. A real recovery controller and new closed-loop tests are required before claiming that prediction improves task success.
+
+\section*{Author Contributions}
+The project has two listed authors, Boyang Yan and Austin Song. A person-by-person division of work was not present in the experiment records available for this report; the authors should confirm and replace this statement with their agreed contribution roles before submission.
+
+\section*{Appendix: Generative-AI Use}
+OpenAI Codex/ChatGPT assisted with repository and literature inspection, ManiSkill API debugging, feature and evaluation code, plotting, video overlays, presentation preparation, and report drafting and editing. The authors ran the ManiSkill/SAPIEN simulator and model-training commands and are responsible for verifying code, citations, interpretation, and final submitted content. No generative-AI tool is claimed to have run the simulator. Every reported physics result comes from the saved ManiSkill/SAPIEN CPU-physics episodes; no synthetic results are presented as robot measurements. No physical robot hardware was used.
 
 \clearpage
-\section*{Additional Result Figures}
-\begin{figure}[t]
-\centering\includegraphics[width=0.94\linewidth]{prediction_metrics.pdf}
-\caption{Held-out prediction discrimination and calibration. Error bars show 95\% episode-bootstrap intervals; dashed AUPRC line marks positive-window prevalence.}
-\label{fig:prediction}
-\end{figure}
-\begin{figure}[t]
-\centering\includegraphics[width=0.88\linewidth]{early_warning.pdf}
-\caption{First risk alert before timeout at validation-selected F1 thresholds. Temporal features alerted in more failed episodes but also in more successful episodes.}
-\label{fig:warning}
-\end{figure}
-\begin{figure}[t]
-\centering\includegraphics[width=0.88\linewidth]{closed_loop_outcomes.pdf}
-\caption{Closed-loop success and intervention frequency on matched test seeds. No intervention was selected on validation; threshold policies are secondary comparisons.}
-\label{fig:decisions}
-\end{figure}
-\begin{figure}[t]
-\centering\includegraphics[width=0.68\linewidth]{test_success_by_noise.pdf}
-\caption{Baseline held-out test success by episode-fixed observation noise level.}
-\label{fig:noise}
-\end{figure}
-
-\section*{AI Usage Disclosure}
-OpenAI Codex/ChatGPT assisted with repository inspection, API debugging, experiment scripting, plotting, and report editing. The authors ran the simulation and training pipeline and are responsible for checking the implementation, interpretation, and citations. All reported experimental values were produced by executed ManiSkill/SAPIEN physics rollouts; no synthetic data are presented as robot measurements. No hardware experiments were conducted.
-
 \bibliography{references}
 \end{document}

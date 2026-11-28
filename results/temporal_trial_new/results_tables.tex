@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{New ManiSkill PushCube seed split. Top: baseline task outcomes; success intervals are Wilson 95\%. Bottom: held-out prediction on 617 early windows (225 positive, 392 negative) from 100 test episodes, nine of which failed. Thresholds were selected on validation data.}
+\label{tab:new-prediction}
+\begin{tabular}{lrrrrr}
+\toprule
+Split & Episodes & Successes & Failures & Success rate [95\% CI] & Steps mean/median \\
+\midrule
+Train & 400 & 365 & 35 & 91.2\% [88.1, 93.6] & 14.1/8 \\
+Validation & 100 & 91 & 9 & 91.0\% [83.8, 95.2] & 13.9/8 \\
+Test & 100 & 91 & 9 & 91.0\% [83.8, 95.2] & 13.0/8 \\
+\bottomrule
+\end{tabular}
+\medskip
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & AUROC (episode 95\% CI) & AUPRC & F1 & Brier & ECE$_{10}$ & False alerts \\
+\midrule
+Current-state MLP & 0.846 [0.775, 0.908] & 0.806 & 0.670 & 0.153 & 0.099 & 31/91 \\
+Temporal 21-feature MLP & 0.842 [0.775, 0.898] & 0.798 & 0.676 & 0.186 & 0.166 & 30/91 \\
+Temporal rich 28-feature MLP & 0.845 [0.769, 0.911] & 0.806 & 0.683 & 0.185 & 0.169 & 29/91 \\
+Temporal large 28-feature MLP & 0.858 [0.772, 0.934] & 0.815 & 0.667 & 0.190 & 0.182 & 50/91 \\
+\bottomrule
+\end{tabular}}
+\end{table}

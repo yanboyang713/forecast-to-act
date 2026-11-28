@@ -1,5 +1,29 @@
 # Report changelog
 
+## 2026-11-27 — Final course package
+
+- Updated the CoRL-style report to use the new 400/100/100 predictor split as the primary result, added verified temporal-risk references, protocol/metric definitions, noise-stratified performance, model/risk figures, historical decision results, discussion, and conclusion.
+- Compiled `report/Forecast_to_Act_Project_Milestone.tex` to eight pages total: seven pages of paper content and one references page. Sections and figures were checked by extracting page text; the final compile has no unresolved citation warnings.
+- Produced `deliverables/Forecast_to_Act_Demo.mp4`, a 57.5-second 1280×720 H.264 real-physics demo; `deliverables/Forecast_to_Act_Presentation.pptx`, an 11-slide deck with embedded demo and speaker notes; and `deliverables/Forecast_to_Act_Final_Report.pdf`.
+- The contribution section remains marked for author confirmation because person-by-person roles were not documented in the project files at build time.
+
+## 2026-11-27 — New held-out temporal comparison
+
+- Collected actual CPU PhysX trajectories on disjoint seeds: train 400 episodes (365 successes, 35 failures; 500000–500399), validation 100 (91/9; 600000–600099), test 100 (91/9; 700000–700099). Runtime succeeded after installing `vulkan-swrast` and setting `VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json`.
+- Trained current-state, original temporal, rich 28-feature temporal, and larger 28-feature temporal MLP variants. `physics_report.py` generated `results/temporal_trial_new/physics_summary.json` from the raw `.npz` episodes and prediction JSON; `results_tables.tex` is generated from those measured summaries.
+- New held-out scores: current AUROC/AUPRC/F1 = .846/.806/.670; temporal = .842/.798/.676; rich temporal = .845/.806/.683; larger temporal = .858/.815/.667. Current model has best Brier/ECE (.153/.099). Temporal calibration is worse; false alerts are 30/91, 29/91, and 50/91 for the temporal variants. Episode-bootstrap AUROC intervals overlap.
+- Updated the manuscript to make the fresh split the primary prediction result and moved the earlier pilot/closed-loop table to supplementary historical results. No new closed-loop intervention comparison was run. Conclusions explicitly reject a uniform temporal winner.
+- Open issue: only nine test episodes failed and model training used one initialization. Next valid improvement is episode-aware training and validation-level decision tuning, then a new untouched physics test set after all choices are fixed. Do not use the current new test set for further tuning.
+
+## 2026-11-27 — Exploratory temporal model trial
+
+- Added past-only temporal features (net displacement, mean first/second differences, variability) and a larger MLP option; `train` retains the original baseline models and saves all outputs in a separate run directory.
+- Retrained four model variants on the existing 200/60/60 episode splits. The larger temporal MLP scored AUROC 0.863, AUPRC 0.813, F1 0.724, Brier 0.133, ECE 0.126 on the reused test trajectories. The richer same-size temporal model underperformed the original temporal-feature model.
+- Marked the trial as exploratory in the report because the existing test set informed model development, only five test episodes failed, and only one training seed was used. No claim that temporal modeling is consistently superior.
+- Planned collection of 400 new training, 100 validation, and 100 test episodes was blocked while starting the first, 400-episode training batch. SAPIEN failed at startup (`vk::Instance::enumeratePhysicalDevices: ErrorInitializationFailed`); the previously documented Lavapipe ICD is absent from this host. Validation/test batches were not attempted, and no new episodes were collected.
+- Recompiled with `latexmk -cd -pdf -interaction=nonstopmode -halt-on-error report/Forecast_to_Act_Project_Milestone.tex`; output is five pages, with Sections 1–5 ending on page 3. The final LaTeX pass completed without unresolved citation warnings.
+- Open issue: restore a working Vulkan CPU ICD, collect new disjoint physics splits with sufficient failure episodes, then compare model variants on an untouched test set and multiple training seeds.
+
 ## 2026-11-03 — Verified simulation milestone
 
 - Replaced proposal-only descriptions with the executed ManiSkill `PushCube-v1` setup, implemented current-state and temporal feature vectors, actual split seeds, evaluation metrics, and caveats.

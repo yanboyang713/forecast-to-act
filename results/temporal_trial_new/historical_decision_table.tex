@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Historical closed-loop pilot on 60 separate test seeds. Validation selected no intervention for both models; the two trigger rows are secondary candidate thresholds. Cost weights are illustrative.}
+\label{tab:historical-decision}
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Successes & Success rate & Interventions/episode & Mean steps & Cost \\
+\midrule
+No intervention & 52/60 & 86.7\% & 0.00 & 16.13 & 1.495 \\
+Current-state, $\tau=0.50$ & 54/60 & 90.0\% & 0.60 & 13.95 & 1.439 \\
+Temporal, $\tau=0.30$ & 54/60 & 90.0\% & 0.82 & 13.20 & 1.540 \\
+\bottomrule
+\end{tabular}
+\end{table}

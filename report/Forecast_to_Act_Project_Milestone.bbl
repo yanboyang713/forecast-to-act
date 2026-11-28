@@ -1,4 +1,4 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -19,6 +19,20 @@ J.~Yin, Z.~Zhang, and P.~Tsiotras.
 \newblock In \emph{2023 IEEE International Conference on Robotics and
   Automation}, pages 7937--7943, 2023.
 \newblock \doi{10.1109/ICRA48891.2023.10161100}.
+
+\bibitem[R{"o}mer et~al.(2025)R{"o}mer, Kobras, Worbis, and
+  Schoellig]{romer2025fiper}
+R.~R{"o}mer, A.~Kobras, L.~Worbis, and A.~P. Schoellig.
+\newblock Failure prediction at runtime for generative robot policies.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, pages 8509--8548, 2025.
+
+\bibitem[Choi(2026)]{choi2026distance}
+H.~Choi.
+\newblock Detecting failures in robot manipulation via distance-aware temporal
+  modelling.
+\newblock \emph{Electronics Letters}, 62\penalty0 (1):\penalty0 e70629, 2026.
+\newblock \doi{10.1049/ell2.70629}.
 
 \bibitem[Xie et~al.(2022)Xie, Tajwar, Sharma, and Finn]{xie2022when}
 A.~Xie, F.~Tajwar, A.~Sharma, and C.~Finn.

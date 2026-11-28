@@ -1,8 +1,14 @@
 # Forecast-to-Act: ManiSkill PushCube pilot
 
-**Status:** Real ManiSkill 3.0.1 / SAPIEN 3.0.3 CPU-physics experiments have run. The initial geometric controller commanded the Panda gripper open and never contacted the cube; closing the gripper fixed contact. The measured pilot is summarized in [`results/FINAL_REAL_PHYSICS_REPORT.json`](results/FINAL_REAL_PHYSICS_REPORT.json), with raw trajectories, model files, configuration, plots, and LaTeX tables under `results/`. `smoke` still uses fabricated arrays and is only a code-plumbing check.
+**Status:** Real ManiSkill 3.0.1 / SAPIEN 3.0.3 CPU-physics experiments have run. The initial geometric controller commanded the Panda gripper open and never contacted the cube; closing the gripper fixed contact. The original 200/60/60 pilot and the newer disjoint 400/100/100 predictor split are both preserved under `results/`; their runs and conclusions are distinguished in the report. `smoke` uses fabricated arrays and is only a code-plumbing check.
 
-**Measured snapshot:** baseline data success was 182/200 (91.0%) in train, 55/60 (91.7%) in validation, and 55/60 (91.7%) in test. On held-out windows, current-state vs. temporal scores were AUROC 0.774/0.826, AUPRC 0.704/0.773, F1 0.608/0.667, Brier 0.144/0.148, and ECE 0.077/0.129. At validation-selected F1 cutoffs, first alerts occurred in 4/5 vs. 5/5 failed test episodes, with median lead to timeout 41.5 vs. 44 steps; successful-episode false-alert rates were 12.7% vs. 23.6%. Validation selected **no intervention** for either model under the illustrative cost. These are small simulator results, not physical robot hardware results.
+**Latest measured snapshot:** new baseline success was 365/400 (91.2%) train, 91/100 (91.0%) validation, and 91/100 (91.0%) test. On the new held-out set, the larger temporal model led AUROC/AUPRC (0.858/0.815); the rich temporal model led F1 (0.683). The current-state model remained better calibrated (Brier 0.153, ECE 0.099) than temporal variants. Only 9 test episodes failed, AUROC intervals overlap, and temporal models produced 29–50 false alerts among 91 successful episodes. These results do **not** establish that temporal is best. The latest outputs are in [`results/temporal_trial_new/`](results/temporal_trial_new/).
+
+## Final course deliverables
+
+- [`deliverables/Forecast_to_Act_Demo.mp4`](deliverables/Forecast_to_Act_Demo.mp4): 57.5-second, 1280×720 H.264 demo. Its successful and timeout scenes are rendered from real held-out ManiSkill test seeds and slowed 10× for visibility.
+- [`deliverables/Forecast_to_Act_Presentation.pptx`](deliverables/Forecast_to_Act_Presentation.pptx): 11 slides, with the full MP4 embedded, speaker notes, and an approximately 7:13 speaking plan followed by a Q&A slide.
+- [`deliverables/Forecast_to_Act_Final_Report.pdf`](deliverables/Forecast_to_Act_Final_Report.pdf): eight pages total (seven pages of paper content plus references), compiled from [`report/Forecast_to_Act_Project_Milestone.tex`](report/Forecast_to_Act_Project_Milestone.tex) using the included CoRL style. Sections 1–5 include the new held-out results; the historical oracle-sensing pilot is labeled separately.
 
 ## Experimental design
 
@@ -10,7 +16,7 @@
 - **Controller:** deliberately simple geometric controller, moves behind cube then pushes forward with the Panda gripper closed. **Not** a pretrained expert. The gripper command is important: an open gripper straddled the cube and produced no contact in real physics.
 - **Disturbance:** noisy estimates of cube and tool-center-point positions, sampled at 0, 5, 12, or 25 mm per episode. Physics is unmodified; noise acts on the controller's perceived state. Ground-truth state is used only for benchmarking and for the hypothetical correction intervention.
 - **Labels:** **eventual episode non-success by termination/timeout**, NOT a failure within a future H-step horizon. PushCube doesn't naturally emit a generic near-future failure event. Prediction windows are scored from steps 5–29 to limit terminal-time shortcuts. The early-warning measure is first threshold crossing in steps 5–29 and lead time to the 50-step timeout; it is not a general future-horizon forecast. For a future-H study, define an explicit event and censoring protocol.
-- **Models:** current observation MLP vs. same architecture receiving current state + slope + variability over 6 observations.
+- **Models:** current-state MLP; 21-feature temporal MLP (current state + slope + variability); and two 28-feature temporal variants, including a larger network. Temporal features use only the current and preceding five observations.
 - **Intervention:** switch to exact simulator cube/TCP poses for eight control steps whenever predicted failure risk exceeds threshold. This is an oracle-sensing simulation ablation, not a physically implemented sensor, robot recovery maneuver, or deployable intervention. Predictions still use noisy measurements.
 - **Evaluation:** trajectory-level train/validation/test separation (disjoint seeds); AUROC, AUPRC, F1 (cutoff selected on validation), Brier, 10-bin ECE; true rollout success, interventions/episode, steps, and illustrative cost. Compare on matched seeds and noise regimes.
 - **Main scientific caveat:** Training labels come from uncorrected baseline trajectories. Closed-loop interventions alter the state distribution, making validation through actual simulator rollouts essential.
@@ -44,6 +50,16 @@ python experiment.py collect --out results/test.npz --episodes 60 --seed-base 20
 
 python experiment.py train --train results/train.npz --val results/val.npz \
   --test results/test.npz --out results/models
+
+# New disjoint predictor comparison (collected with real CPU PhysX)
+python experiment.py collect --out results/train_new.npz --episodes 400 --seed-base 500000
+python experiment.py collect --out results/val_new.npz --episodes 100 --seed-base 600000
+python experiment.py collect --out results/test_new.npz --episodes 100 --seed-base 700000
+python experiment.py train --train results/train_new.npz --val results/val_new.npz \
+  --test results/test_new.npz --out results/temporal_trial_new
+python physics_report.py --datasets results/train_new.npz results/val_new.npz results/test_new.npz \
+  --prediction results/temporal_trial_new/prediction_metrics.json \
+  --out results/temporal_trial_new/physics_summary.json
 
 # Tune intervention threshold ONLY on separate validation rollout seeds.
 python experiment.py evaluate --models results/models --out results/val_rollout \

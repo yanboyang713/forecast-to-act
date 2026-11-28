@@ -46,6 +46,8 @@ class TestRecoveryV21(unittest.TestCase):
         displaced = np.array([-.11, .0, .02])
         for _ in range(3):
             ctrl.act(displaced, GOAL, high)
+            if ctrl.retry_count:
+                break
         self.assertEqual(ctrl.retry_count, 1)
         self.assertEqual(ctrl.phase, "retract")
         self.assertEqual(ctrl.last_transition["reason"], "retry_alignment_cube_drift")

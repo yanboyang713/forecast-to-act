@@ -22,6 +22,7 @@ from sklearn.metrics import (average_precision_score, brier_score_loss,
 
 import experiment as core
 from goal_aware_recovery import GoalAwareRecovery
+from goal_aware_recovery_v2 import GoalAwareRecoveryV2
 
 MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large')
 SCORING_END = 29  # Upstream model training uses steps 5..29 inclusive.
@@ -374,7 +375,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         raise ValueError('near_goal_m must be positive and min_progress_m nonnegative')
     if stall_epsilon_m < 0 or min_push_steps < 1 or stall_confirmations < 1 or retry_improvement_m < 0:
         raise ValueError('Invalid stage/stall guard hyperparameters')
-    if decision_rule in ('stage_stall_guard', 'stall_only') and intervention not in ('reapproach', 'goal_aware'):
+    if decision_rule in ('stage_stall_guard', 'stall_only') and intervention not in ('reapproach', 'goal_aware', 'goal_aware_v2'):
         raise ValueError('Stall-gated decisions require reapproach or goal_aware intervention')
     noise = core.sample_noise(seed)
     sensing_rng = np.random.default_rng(seed + 9173)
@@ -477,9 +478,12 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 controller.stage = 0
                 action = 'reapproach'
             elif intervention == 'goal_aware':
-                # New non-privileged controller with retract/align/engage/push phases.
+                # V1 is retained unchanged for experimental comparisons.
                 recovery_controller = GoalAwareRecovery()
                 action = 'goal_aware_recovery'
+            elif intervention == 'goal_aware_v2':
+                recovery_controller = GoalAwareRecoveryV2()
+                action = 'goal_aware_recovery_v2'
             elif intervention == 'oracle_reapproach':
                 # Diagnostic upper bound: use ground-truth pose inputs while
                 # the same controller re-approaches and pushes again.
@@ -519,6 +523,14 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         else:
             cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
         recovery_phase_after = recovery_controller.phase if recovery_controller else None
+        recovery_transition = (recovery_controller.last_transition
+                               if recovery_controller is not None else None)
+        recovery_retries = (getattr(recovery_controller, 'retry_count', 0)
+                            if recovery_controller is not None else 0)
+        recovery_abort_reason = (getattr(recovery_controller, 'abort_reason', None)
+                                 if recovery_controller is not None else None)
+        recovery_target_error = (getattr(recovery_controller, 'last_target_error_m', None)
+                                 if recovery_controller is not None else None)
         stage_after_action = int(controller.stage)
         obs, _, terminated, truncated, info = env.step(cmd)
         steps = t + 1
@@ -551,6 +563,10 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 'guard_blocked': guard_block,
                 'recovery_phase_before': recovery_phase_before,
                 'recovery_phase_after': recovery_phase_after,
+                'recovery_transition': recovery_transition,
+                'recovery_retries': recovery_retries,
+                'recovery_abort_reason': recovery_abort_reason,
+                'recovery_target_error_m_estimated': recovery_target_error,
                 'recovery_target_xyz_m': (recovery_controller.last_target.tolist()
                                           if recovery_controller is not None else None),
                 'guard_reason': guard_reason,
@@ -774,7 +790,7 @@ def main():
     ev.add_argument('--episodes', type=int, required=True)
     ev.add_argument('--thresholds', type=float, nargs='+', default=[.2,.35,.5,.65])
     ev.add_argument('--modes', nargs='+', choices=MODES, default=list(MODES))
-    ev.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach','goal_aware'], default='reapproach')
+    ev.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach','goal_aware','goal_aware_v2'], default='reapproach')
     ev.add_argument('--variant', choices=['raw','calibrated','bias_up','bias_down','noise'], default='raw')
     ev.add_argument('--calibrators')
     ev.add_argument('--decision-rule', choices=DECISION_RULES, default='risk_only')

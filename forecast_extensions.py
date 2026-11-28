@@ -523,7 +523,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         else:
             cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
         recovery_phase_after = recovery_controller.phase if recovery_controller else None
-        recovery_transition = (recovery_controller.last_transition
+        recovery_transition = (getattr(recovery_controller, 'last_transition', None)
                                if recovery_controller is not None else None)
         recovery_retries = (getattr(recovery_controller, 'retry_count', 0)
                             if recovery_controller is not None else 0)
@@ -531,6 +531,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                                  if recovery_controller is not None else None)
         recovery_target_error = (getattr(recovery_controller, 'last_target_error_m', None)
                                  if recovery_controller is not None else None)
+        recovery_target = (getattr(recovery_controller, 'last_target', None)
+                           if recovery_controller is not None else None)
         stage_after_action = int(controller.stage)
         obs, _, terminated, truncated, info = env.step(cmd)
         steps = t + 1
@@ -567,8 +569,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 'recovery_retries': recovery_retries,
                 'recovery_abort_reason': recovery_abort_reason,
                 'recovery_target_error_m_estimated': recovery_target_error,
-                'recovery_target_xyz_m': (recovery_controller.last_target.tolist()
-                                          if recovery_controller is not None else None),
+                'recovery_target_xyz_m': (recovery_target.tolist()
+                                          if recovery_target is not None else None),
                 'guard_reason': guard_reason,
                 'raw_risk': raw_risk, 'decision_risk': risk,
                 'eligible': bool(eligible), 'action': action,

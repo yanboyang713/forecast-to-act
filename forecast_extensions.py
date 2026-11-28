@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Supplementary experiments for yanboyang713/forecast-to-act.
 
-Place beside upstream experiment.py. Does not change the original implementation,
-model files, or historical reported results. Needs numpy, scikit-learn, joblib;
-ManiSkill is required only by the `evaluate` and `test` commands.
+Uses the models and feature extraction in experiment.py without changing
+historical run artifacts. Needs numpy, scikit-learn, joblib; ManiSkill is
+required only by the `evaluate` and `test` commands.
 
 Run `python forecast_extensions.py --help` for commands.
 """
@@ -22,7 +22,9 @@ from sklearn.metrics import (average_precision_score, brier_score_loss,
 
 import experiment as core
 
-MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large')
+MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large',
+         'logistic_current', 'logistic_temporal',
+         'random_forest_temporal', 'random_forest_rich')
 SCORING_END = 29  # Upstream model training uses steps 5..29 inclusive.
 FAIL_COST = 10.0
 INTERVENTION_COST = 0.5
@@ -757,6 +759,13 @@ def main():
     ev.add_argument('--retry-improvement-m', type=float, default=DEFAULT_RETRY_IMPROVEMENT_M)
     ev.add_argument('--trace-seeds', type=int, nargs='*', default=[])
     ev.add_argument('--trace-all', action='store_true')
+    sh = subs.add_parser('shadow', help='Score all models online during no-intervention closed-loop rollouts')
+    sh.add_argument('--models', required=True)
+    sh.add_argument('--out', required=True)
+    sh.add_argument('--seed-base', type=int, required=True)
+    sh.add_argument('--episodes', type=int, required=True)
+    sh.add_argument('--modes', nargs='+', choices=MODES, default=list(MODES))
+    sh.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach'], default='reapproach')
     se = subs.add_parser('select', help='Select best policy per model on ONLY the validation output')
     se.add_argument('--validation-metrics', required=True)
     se.add_argument('--out', required=True)
@@ -812,6 +821,18 @@ def main():
             'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'calibrators':args.calibrators, 'thresholds':args.thresholds,
             'note':'For validation selection, run `select` on these saved metrics.'})
+    elif args.command == 'shadow':
+        models = load_models(args.models, args.modes)
+        summaries, records, decisions = evaluate_rollouts(
+            models, args.episodes, args.seed_base, [], intervention=args.intervention,
+            variant='raw', only_selected={mode: None for mode in models})
+        save_rollouts(args.out, summaries, records, decisions)
+        dump_json(Path(args.out)/'configuration.json', {
+            'models':args.models, 'modes':list(models), 'seed_base':args.seed_base,
+            'episodes':args.episodes, 'env_lifecycle':'fresh_per_rollout',
+            'intervention':args.intervention, 'risk_variant':'raw',
+            'policy':'no_intervention',
+            'note':'All risk scores are online shadow predictions emitted during real closed-loop simulator episodes.'})
     elif args.command == 'select':
         metrics = json.loads(Path(args.validation_metrics).read_text())
         available_modes = [m for m in MODES if any(k.startswith(m + '_tau_') for k in metrics)]

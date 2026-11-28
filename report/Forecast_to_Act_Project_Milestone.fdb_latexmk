@@ -1,19 +1,15 @@
 # Fdb version 4
-["bibtex Forecast_to_Act_Project_Milestone"] 1795817528.01507 "Forecast_to_Act_Project_Milestone.aux" "Forecast_to_Act_Project_Milestone.bbl" "Forecast_to_Act_Project_Milestone" 1795817528.88385 0
-  "./corlabbrvnat.bst" 1793746397.04702 26694 1972207a84216683d105ea25982a4f25 ""
-  "./references.bib" 1795817013.97809 2404 c0872ed72e8923989e7db8b7c5fa5781 ""
-  "Forecast_to_Act_Project_Milestone.aux" 1795817528.65377 5118 796038580ffd42990da46bf093fce878 "pdflatex"
+["bibtex Forecast_to_Act_Project_Milestone"] 1795907158.65361 "Forecast_to_Act_Project_Milestone.aux" "Forecast_to_Act_Project_Milestone.bbl" "Forecast_to_Act_Project_Milestone" 1795907384.92527 0
+  "./corlabbrvnat.bst" 1795900126.47105 26694 1972207a84216683d105ea25982a4f25 ""
+  "./references.bib" 1795900126.47105 2404 c0872ed72e8923989e7db8b7c5fa5781 ""
+  "Forecast_to_Act_Project_Milestone.aux" 1795907384.68963 3261 f22084a12493c053886f52c13f9c4b62 "pdflatex"
   (generated)
   "Forecast_to_Act_Project_Milestone.bbl"
   "Forecast_to_Act_Project_Milestone.blg"
   (rewritten before read)
-["pdflatex"] 1795817528.09309 "Forecast_to_Act_Project_Milestone.tex" "Forecast_to_Act_Project_Milestone.pdf" "Forecast_to_Act_Project_Milestone" 1795817528.88405 0
-  "../results/temporal_trial_new/historical_decision_table.tex" 1795817119.63729 629 6c71c7690f756cf133b7f181d2138f38 ""
-  "../results/temporal_trial_new/method_pipeline.pdf" 1795816993.97005 23251 26220c2af7f196ee40982efebecab8a4 ""
-  "../results/temporal_trial_new/model_comparison.pdf" 1795816992.23604 20890 db33c391b2bf40d9e6a34849505351e4 ""
-  "../results/temporal_trial_new/noise_breakdown.tex" 1795817179.83373 511 a619092602a65d616191093749f18277 ""
-  "../results/temporal_trial_new/results_tables.tex" 1795816278.50382 1240 76a0bfda38686177b716547c3778514e ""
-  "../results/temporal_trial_new/risk_trace_examples.pdf" 1795816993.70705 18628 f5d346dae779fcc5acc83f66b56bb29b ""
+["pdflatex"] 1795907384.10442 "Forecast_to_Act_Project_Milestone.tex" "Forecast_to_Act_Project_Milestone.pdf" "Forecast_to_Act_Project_Milestone" 1795907384.92545 0
+  "../results/closed_loop_primary_20261128/shadow_online/online_prediction_table.tex" 1795907034.28632 1004 6a9bbac92475cd0591a1eaa0d94974cf ""
+  "../results/guard_comparison_table.tex" 1795907334.25365 765 83e4458e6532ee9d2ad14858f90218dc ""
   "/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775415801 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1775415801 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1775415801 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -37,12 +33,10 @@
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1775415801 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm" 1775415801 1116 25a7bf822c58caf309a702ef79f4afbb ""
   "/usr/share/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm" 1775415801 768 1321e9409b4137d6fb428ac9dc956269 ""
-  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1775415801 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1775415801 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1775415801 36281 c355509802a035cadc5f15869451dcee ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1775415801 36094 798f80770b3b148ceedd006d487db67c ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1775415801 35752 024fb6c41858982481f6968b5fc26508 ""
-  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1775415801 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1775415801 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1775415801 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
   "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1775415801 32569 5e5ddc8df908dea60932f3c484a54c0d ""
@@ -119,11 +113,11 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792533922 5541339 b32eb00eb34cd5c925a7827d916d9dbd ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1792533880 3765599 20381503b2aafc5bcbdad05d7d8d1cc9 ""
-  "Forecast_to_Act_Project_Milestone.aux" 1795817528.65377 5118 796038580ffd42990da46bf093fce878 "pdflatex"
-  "Forecast_to_Act_Project_Milestone.bbl" 1795817528.08877 2657 b649cbcbac89ce7e45fc0ce03de7f583 "bibtex Forecast_to_Act_Project_Milestone"
-  "Forecast_to_Act_Project_Milestone.out" 1795817528.65377 1017 0c96e73bc00c41958c965c4f3545c20f "pdflatex"
-  "Forecast_to_Act_Project_Milestone.tex" 1795817249.39846 22199 f470e2538650d0959836ab8e887fa2aa ""
-  "corl_2024.sty" 1793746397.04227 14768 862deba194125527b34eb4dfe1cdb870 ""
+  "Forecast_to_Act_Project_Milestone.aux" 1795907384.68963 3261 f22084a12493c053886f52c13f9c4b62 "pdflatex"
+  "Forecast_to_Act_Project_Milestone.bbl" 1795907158.73463 2657 b649cbcbac89ce7e45fc0ce03de7f583 "bibtex Forecast_to_Act_Project_Milestone"
+  "Forecast_to_Act_Project_Milestone.out" 1795907384.68963 1017 9c827f62ebaaa6eb6b045f7849edf429 "pdflatex"
+  "Forecast_to_Act_Project_Milestone.tex" 1795907374.24759 14203 6c81b91fd35f02cd0b61d778c2113845 ""
+  "corl_2024.sty" 1795900126.47105 14768 862deba194125527b34eb4dfe1cdb870 ""
   (generated)
   "Forecast_to_Act_Project_Milestone.aux"
   "Forecast_to_Act_Project_Milestone.log"

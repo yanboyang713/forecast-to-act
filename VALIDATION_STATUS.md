@@ -9,23 +9,27 @@
 - Raw pilot records and logs are saved in `results/extension/oracle_reapproach_pilot_20261128/`. This was a compatibility check only; no full validation/test policy comparison was run.
 - Ran the exact `forecast_extensions.py` from merged branch commit `9d40a3a` for a 30-episode validation cohort (seeds 940000–940029) and a fresh 100-episode candidate cohort (950000–950099), using current-state and temporal models and the noisy-observation `reapproach` intervention. Validation chose no intervention overall; among intervention candidates, threshold 0.65 had the lowest validation cost for both models.
 - On the test cohort, no intervention succeeded 91/100. The secondary current-state candidate succeeded 95/100 with 34 total interventions; the temporal candidate succeeded 94/100 with 61. Matched-seed bootstrap 95% intervals for success-rate differences were [-0.01, 0.10] and [-0.01, 0.08]; cost-difference intervals were [-0.793, 0.216] and [-0.495, 0.391]. Each interval includes zero. Paired episode analysis counted 5 rescued/1 harmed for current state and 4 rescued/1 harmed for temporal. These are exploratory candidates because validation selected no intervention overall.
-- Run outputs, selected policies, generated table, and reproduction notes are in `results/extension/groupmate_evaluation_improvements_20261128/`. The branch code does not contain the separate stuck-confirmation trigger described in the group message; these results measure its `reapproach` implementation, not the reported 39-to-3 method.
+- Run outputs, selected policies, generated table, and reproduction notes are in `results/extension/groupmate_evaluation_improvements_20261128/`. That earlier run tested risk-only re-approach, not the stage/stall guard. The current `forecast_extensions.py` includes the guard; its separate paired result is recorded below in **Current closed-loop evidence** and the 100-episode artifacts.
 - The existing `run_physics_validation.sh` remains a separate staged protocol and has not been executed end-to-end.
 
-## Recommended reproducible execution
+## Current closed-loop evidence
 
-On a workstation with ManiSkill 3.0.1 and SAPIEN 3.0.3 installed, put `forecast_extensions.py` and `run_physics_validation.sh` in the root of the repository (`yanboyang713/forecast-to-act`). Then run:
+- Online shadow comparison: all eight tuned MLP/logistic-regression/Random-Forest models scored observations during 100 fresh no-intervention PushCube CPU-physics rollouts (seeds 990000--990099). The controller completed 90 successes and 10 failures; 794 eligible steps were scored. Scores are in `results/closed_loop_primary_20261128/shadow_online/`; they are not replayed offline scores.
+- Stage/stall ablation: on matched test seeds 900000--900099, the risk-only temporal policy and stage/stall-guard temporal policy each had 92/100 success, against 92/100 no-intervention. The guard reduced interventions from 39 to 3. Those three occurred on episodes that failed in both arms, so none were rescued. Paired cost difference versus no intervention was +0.015 (95% episode-bootstrap interval [0.000, 0.030]); weights are illustrative. Detailed metrics and validation selection are in `results/heldout_stage_stall/`, `results/heldout_risk_only/`, `results/validation_stage_stall_fresh/`, and `results/selected_stage_stall.json`.
+- This validates the guard as a selective trigger in this cohort, not as an effective recovery maneuver. All tests remain simulation-only, with few failures and one model training seed.
+
+## Recommended unified execution
+
+Use the one runner from the repository root:
 
 ```bash
-bash run_physics_validation.sh pilot
-# Inspect success counts, controller behavior, intervention logs, and errors.
-# Only after the pilot works:
-bash run_physics_validation.sh full
+bash run_experiment.sh check
+bash run_experiment.sh train
+bash run_experiment.sh shadow
+bash run_experiment.sh closed-loop
 ```
 
-The pilot uses seeds 910000–910002 for unassisted PushCube runs, then seeds 920000–920002 across five policies, for 15 physics policy episodes. This verifies compatibility and exercise of the proposed reapproach action, **not that the action is beneficial**. Note that forcing reapproach at every eligible interval can make a controller worse; this is an intentional stress test.
-
-The full run uses the existing *held-out* recorded physics trajectories for the equal-time analysis; it tunes thresholds on fresh seeds 800000–800029 and evaluates locked choices on seeds 900000–900099. The test stage uses the no-intervention policy plus nontrivial validation-selected candidates. Never select thresholds based on held-out test outcomes.
+`closed-loop` selects thresholds on fresh validation rollouts and uses locked policies on disjoint test seeds. It defaults to `stage_stall_guard`; set `DECISION_RULE=risk_only` or `progress_guard` to compare other rules. Set `RUNROOT=results/my_run` for a named output directory. The previous shell launchers remain compatibility aliases. Never tune thresholds on the held-out test cohort.
 
 ## Experiment provenance
 

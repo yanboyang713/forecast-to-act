@@ -1,5 +1,35 @@
 # Report changelog
 
+## 2026-11-28 — Closed-loop-only paper and unified runner
+
+- Consolidated the shell workflows behind `run_experiment.sh` (`check`, `train`, `shadow`, `closed-loop`, `all`) while retaining the former launchers as compatibility aliases. The unified runner exposes `stage_stall_guard` (default), `risk_only`, and `progress_guard`; `forecast_extensions.py` remains the implementation module and reuses the shared simulator/controller in `experiment.py`.
+- Added online shadow scoring for all eight predictors during 100 actual no-intervention ManiSkill/SAPIEN CPU-physics episodes (seeds 990000--990099). The run had 10 failures, 90 successes, and 794 eligible scored steps. Random Forest temporal AUROC/AUPRC/Brier were 0.882/0.805/0.124; current-state MLP was 0.858/0.783/0.136. Whole-episode AUROC intervals overlap, so the family ranking is exploratory. Metrics and run configuration are preserved under `results/closed_loop_primary_20261128/shadow_online/`.
+- Audited the groupmate's stage/stall-guard artifacts. On matched 100-episode test seeds 900000--900099, risk-only temporal policy had 39 interventions and stage/stall guard had 3; both and no intervention achieved 92/100 success. The three guarded interventions were on episodes that failed in both arms; no failure was rescued. The guard's cost difference versus no intervention was +0.015 (paired 95% episode-bootstrap interval [0.000, 0.030]) using illustrative weights. Generated `results/guard_comparison_table.tex` from source JSON.
+- Replaced offline predictor-score tables and oracle-sensing claims in the report with closed-loop online scores and policy outcomes. Rewrote the presentation in editable Marp Markdown at `deliverables/Forecast_to_Act_Presentation.md`; moved the superseded PowerPoint to `deliverables/archive/` so it is not mistaken for the current deck.
+- Recompiled the report successfully to five pages and synchronized `deliverables/Forecast_to_Act_Final_Report.pdf`. No unresolved citation/reference warnings were found; the shorter report now contains the methods, closed-loop predictor table, guard ablation, limitations, author section, AI disclosure, and references.
+- Remaining research limitation: only 10 failures in the online shadow cohort and 8 failures in the guard test cohort; stage/stall reduced alert burden but did not demonstrate recovery. Repeat with more diverse failures and fresh cohorts before claiming reliable policy improvement.
+
+## 2026-11-28 — Clarified baseline and temporal model roles
+
+- README and report now identify the 7-input current-state MLP as the baseline, the 21-input temporal MLP and 35-input rich temporal MLP as history-feature comparisons, and `temporal_large` as a larger architecture using the same 35 inputs as `temporal_rich`.
+- Corrected the report's prior 28-feature count for the rich temporal models; no model inputs or experiment results changed.
+- Added the measured held-out results for all four models to the README and corrected model labels in the report results table and discussion. The JSON metrics remain the source of record.
+- Recompiled the report after updating the model descriptions; the final report PDF is synchronized.
+
+## 2026-11-28 — Split project documentation into focused guides
+
+- Replaced the long root README with a concise project entry point linking to separate results, experiment/reproduction, and extended-evaluation Markdown guides.
+- Preserved source-of-record links, measured results, model roles, run commands, deliverables, and scientific validity caveats across the new pages.
+
+## 2026-11-28 — Added traditional predictor comparisons
+
+- Added logistic regression on current-state and temporal features, plus Random Forest on temporal and rich temporal features. These are non-neural classifiers suited to the binary episode-outcome label; no continuous ARIMA target was introduced.
+- Trained and evaluated the eight-model set on the existing real-physics, episode-disjoint 400/100/100 trajectories. Results, models, configuration, and logs are preserved under `results/traditional_trial_new/`; the original four-MLP run remains unchanged.
+- Added four-setting hyperparameter searches for each of the eight models, scored with three-fold GroupKFold on training episodes grouped by trajectory. The selected models were refit on training episodes; F1 cutoffs were selected on validation episodes. Test results and selected settings are in `results/tuned_comparison_new/`.
+- Added a JSON-driven LaTeX table generator, updated the README/results guides, and integrated the tuned comparison into the LaTeX report. Closed-loop extension modes accept all eight predictors.
+- Results are exploratory because the same nine-failure test cohort was previously examined for the MLP and fixed-setting comparisons. Episode-bootstrap AUROC intervals overlap, and the new models have not been evaluated in locked closed-loop rollouts.
+- Regenerated report figures with corrected 35-feature labels and a model-family pipeline, then recompiled the report. It is nine pages total; underfull-vbox warnings remain on pages 3 and 5. The final PDF in `deliverables/` was synchronized from this build.
+
 ## 2026-11-28 — Ground-truth-assisted recovery diagnostic
 
 - Added an `oracle_reapproach` intervention mode to the evaluation extension. On a risk trigger it resets the geometric controller's approach stage and uses exact simulator cube/TCP positions during the active recovery window; the existing noisy-observation `reapproach` and oracle state-substitution modes remain separate.

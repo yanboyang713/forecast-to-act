@@ -1,0 +1,147 @@
+{
+  "source": "results/closed_loop_primary_20261128/shadow_online",
+  "protocol": "online shadow predictions logged during no-intervention closed-loop ManiSkill controller rollouts",
+  "label": "eventual episode non-success for the same rollout; not a fixed-horizon event",
+  "episode_count": 100,
+  "failed_episodes": 10,
+  "scored_steps": 794,
+  "thresholds_from_validation_policy_selection": false,
+  "models": {
+    "current": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.858345588235294,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7726164626569432,
+        0.9203029801057524
+      ],
+      "auprc": 0.7825546672672744,
+      "brier": 0.1361669138343905,
+      "f1": null
+    },
+    "temporal": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8346139705882352,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7449676372119983,
+        0.9026525953035426
+      ],
+      "auprc": 0.7397734277282474,
+      "brier": 0.18279870747087446,
+      "f1": null
+    },
+    "temporal_rich": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8311948529411766,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7456669568229205,
+        0.8995614904862579
+      ],
+      "auprc": 0.7537241315503225,
+      "brier": 0.18556366156881504,
+      "f1": null
+    },
+    "temporal_large": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8574742647058824,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7701117830870561,
+        0.9246822152678915
+      ],
+      "auprc": 0.7846109013341314,
+      "brier": 0.18478201555719473,
+      "f1": null
+    },
+    "logistic_current": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8386176470588236,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7458883354001116,
+        0.9099920955661389
+      ],
+      "auprc": 0.7231343090116067,
+      "brier": 0.15350999968830298,
+      "f1": null
+    },
+    "logistic_temporal": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8525220588235294,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7764146699012872,
+        0.9168766721945827
+      ],
+      "auprc": 0.7402697131537425,
+      "brier": 0.14713596452634595,
+      "f1": null
+    },
+    "random_forest_temporal": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8816176470588236,
+      "auroc_episode_bootstrap_95_ci": [
+        0.8024135916832615,
+        0.9368388588012158
+      ],
+      "auprc": 0.8049773796439001,
+      "brier": 0.12352495760022908,
+      "f1": null
+    },
+    "random_forest_rich": {
+      "scored_steps": 794,
+      "positive_steps": 250,
+      "negative_steps": 544,
+      "selected_policy": "no_intervention",
+      "selected_threshold": null,
+      "positive_episodes": 10,
+      "negative_episodes": 90,
+      "auroc": 0.8776691176470588,
+      "auroc_episode_bootstrap_95_ci": [
+        0.8030564269455115,
+        0.9308420950180845
+      ],
+      "auprc": 0.801895709982949,
+      "brier": 0.12487566046356818,
+      "f1": null
+    }
+  }
+}

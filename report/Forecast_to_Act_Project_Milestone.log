@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.20)  27 NOV 2026 17:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.20)  28 NOV 2026 18:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -547,37 +547,9 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/base/8r.enc}] [2]
-<../results/temporal_trial_new/method_pipeline.pdf, id=68, 630.55576pt x 192.52
-728pt>
-File: ../results/temporal_trial_new/method_pipeline.pdf Graphic file (type pdf)
-
-<use ../results/temporal_trial_new/method_pipeline.pdf>
-Package pdftex.def Info: ../results/temporal_trial_new/method_pipeline.pdf  use
-d on input line 59.
-(pdftex.def)             Requested size: 389.53358pt x 118.9397pt.
- [3 <../results/temporal_trial_new/method_pipeline.pdf>]
-(../results/temporal_trial_new/noise_breakdown.tex)
-(../results/temporal_trial_new/results_tables.tex) [4]
-<../results/temporal_trial_new/model_comparison.pdf, id=166, 875.67104pt x 362.
-55402pt>
-File: ../results/temporal_trial_new/model_comparison.pdf Graphic file (type pdf
-)
-<use ../results/temporal_trial_new/model_comparison.pdf>
-Package pdftex.def Info: ../results/temporal_trial_new/model_comparison.pdf  us
-ed on input line 97.
-(pdftex.def)             Requested size: 389.53358pt x 161.27794pt.
-<../results/temporal_trial_new/risk_trace_examples.pdf, id=167, 846.76305pt x 2
-97.511pt>
-File: ../results/temporal_trial_new/risk_trace_examples.pdf Graphic file (type 
-pdf)
-<use ../results/temporal_trial_new/risk_trace_examples.pdf>
-Package pdftex.def Info: ../results/temporal_trial_new/risk_trace_examples.pdf 
- used on input line 102.
-(pdftex.def)             Requested size: 389.53358pt x 136.86125pt.
- [5 <../results/temporal_trial_new/model_comparison.pdf>]
-(../results/temporal_trial_new/historical_decision_table.tex) [6 <../results/te
-mporal_trial_new/risk_trace_examples.pdf>] [7]
-(./Forecast_to_Act_Project_Milestone.bbl) [8
+(../results/closed_loop_primary_20261128/shadow_online/online_prediction_table.
+tex) (../results/guard_comparison_table.tex [3]) [4]
+(./Forecast_to_Act_Project_Milestone.bbl) [5
 
 ]
 (./Forecast_to_Act_Project_Milestone.aux)
@@ -587,33 +559,31 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `Forecast_to_Act_Project_Milestone.out' has n
 ot changed.
-(rerunfilecheck)             Checksum: 0C96E73BC00C41958C965C4F3545C20F;1017.
+(rerunfilecheck)             Checksum: 9C827F62EBAAA6EB6B045F7849EDF429;1017.
  ) 
 Here is how much of TeX's memory you used:
- 13339 strings out of 467525
- 205566 string characters out of 5425860
- 662140 words of memory out of 5000000
- 41854 multiletter control sequences out of 15000+600000
- 651920 words of font info for 187 fonts, out of 8000000 for 9000
+ 13274 strings out of 467525
+ 203623 string characters out of 5425860
+ 659470 words of memory out of 5000000
+ 41818 multiletter control sequences out of 15000+600000
+ 649856 words of font info for 177 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,11n,93p,1030b,467s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-r10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/sh
-are/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texmf-dist/fonts/type1/publi
-c/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmtt10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pf
-b></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dis
-t/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times
-/utmri8a.pfb>
-Output written on Forecast_to_Act_Project_Milestone.pdf (8 pages, 229737 bytes)
+ 84i,9n,93p,1030b,496s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/shar
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texmf-dist/fonts/type1/pub
+lic/amsfonts/symbols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/urw/times/ut
+mb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
+xmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Forecast_to_Act_Project_Milestone.pdf (5 pages, 145360 bytes)
 .
 PDF statistics:
- 388 PDF objects out of 1000 (max. 8388607)
- 183 compressed objects within 2 object streams
- 40 named destinations out of 1000 (max. 500000)
- 35920 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 153 PDF objects out of 1000 (max. 8388607)
+ 120 compressed objects within 2 object streams
+ 28 named destinations out of 1000 (max. 500000)
+ 31809 words of extra memory for PDF output out of 35830 (max. 10000000)
 

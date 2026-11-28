@@ -7,35 +7,24 @@
 \citation{yin2023risk}
 \citation{romer2025fiper}
 \citation{choi2026distance}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{1}{section.2}\protected@file@percent }
 \citation{xie2022when}
 \citation{ren2023robots}
 \citation{tao2025maniskill3}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{1}{section.2}\protected@file@percent }
 \def\@LN@column{1}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Problem Definition}{2}{section.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4}Technical Approach}{2}{section.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Evaluation pipeline. Temporal features summarize only the current and previous observations. The new predictor split is episode-disjoint; the intervention comparison remains an earlier pilot.}}{3}{figure.6}\protected@file@percent }
-\newlabel{fig:pipeline}{{1}{3}{Evaluation pipeline. Temporal features summarize only the current and previous observations. The new predictor split is episode-disjoint; the intervention comparison remains an earlier pilot}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Online shadow-risk diagnostics measured on no-intervention closed-loop ManiSkill test episodes. Event labels are the outcome of the same simulator episode; AUROC intervals resample episodes.}}{3}{table.8}\protected@file@percent }
+\newlabel{tab:online-risk}{{1}{3}{Online shadow-risk diagnostics measured on no-intervention closed-loop ManiSkill test episodes. Event labels are the outcome of the same simulator episode; AUROC intervals resample episodes}{table.8}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Evaluation Protocol and Metrics}{3}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Evaluation Protocol and Metrics}{3}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Preliminary Results}{3}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Closed-loop ablation on matched 100-episode ManiSkill test seeds (900000--900099). Threshold $\tau =0.8$ was selected on separate validation rollouts. The guard reduces triggers but does not rescue failures. Cost differences are paired against no intervention; weights are illustrative.}}{4}{table.10}\protected@file@percent }
+\newlabel{tab:guard-ablation}{{2}{4}{Closed-loop ablation on matched 100-episode ManiSkill test seeds (900000--900099). Threshold $\tau =0.8$ was selected on separate validation rollouts. The guard reduces triggers but does not rescue failures. Cost differences are paired against no intervention; weights are illustrative}{table.10}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Preliminary Results}{4}{section.9}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Baseline task success by episode-fixed observation-noise level in the new held-out split. Intervals are Wilson 95\%.}}{4}{table.11}\protected@file@percent }
-\newlabel{tab:noise}{{1}{4}{Baseline task success by episode-fixed observation-noise level in the new held-out split. Intervals are Wilson 95\%}{table.11}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces New ManiSkill PushCube seed split. Top: baseline task outcomes; success intervals are Wilson 95\%. Bottom: held-out prediction on 617 early windows (225 positive, 392 negative) from 100 test episodes, nine of which failed. Thresholds were selected on validation data.}}{4}{table.13}\protected@file@percent }
-\newlabel{tab:new-prediction}{{2}{4}{New ManiSkill PushCube seed split. Top: baseline task outcomes; success intervals are Wilson 95\%. Bottom: held-out prediction on 617 early windows (225 positive, 392 negative) from 100 test episodes, nine of which failed. Thresholds were selected on validation data}{table.13}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Held-out test metrics from the new 100-episode split. Error bars show whole-episode bootstrap intervals for AUROC; lower Brier/ECE is better.}}{5}{figure.15}\protected@file@percent }
-\newlabel{fig:performance}{{2}{5}{Held-out test metrics from the new 100-episode split. Error bars show whole-episode bootstrap intervals for AUROC; lower Brier/ECE is better}{figure.15}{}}
-\def\@LN@column{1}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{5}{section.18}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Predicted eventual episode non-success for one failed and one successful held-out seed. Dashed lines are validation-selected window-F1 thresholds.}}{6}{figure.17}\protected@file@percent }
-\newlabel{fig:risktrace}{{3}{6}{Predicted eventual episode non-success for one failed and one successful held-out seed. Dashed lines are validation-selected window-F1 thresholds}{figure.17}{}}
-\def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Historical closed-loop pilot on 60 separate test seeds. Validation selected no intervention for both models; the two trigger rows are secondary candidate thresholds. Cost weights are illustrative.}}{6}{table.20}\protected@file@percent }
-\newlabel{tab:historical-decision}{{3}{6}{Historical closed-loop pilot on 60 separate test seeds. Validation selected no intervention for both models; the two trigger rows are secondary candidate thresholds. Cost weights are illustrative}{table.20}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{6}{section.21}\protected@file@percent }
-\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{4}{section.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{4}{section.12}\protected@file@percent }
 \bibdata{references}
 \bibcite{nishimura2023rap}{{1}{2023}{{Nishimura et~al.}}{{Nishimura, Mercat, Wulfe, McAllister, and Gaidon}}}
 \bibcite{yin2023risk}{{2}{2023}{{Yin et~al.}}{{Yin, Zhang, and Tsiotras}}}
@@ -45,4 +34,4 @@
 \bibcite{ren2023robots}{{6}{2023}{{Ren et~al.}}{{Ren, Dixit, Bodrova, Singh, Tu, Brown, Xu, Takayama, Xia, Varley, Xu, Sadigh, Zeng, and Majumdar}}}
 \bibcite{tao2025maniskill3}{{7}{2025}{{Tao et~al.}}{{}}}
 \def\@LN@column{1}
-\gdef \@abspage@last{8}
+\gdef \@abspage@last{5}

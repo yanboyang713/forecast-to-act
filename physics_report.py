@@ -20,6 +20,8 @@ def main():
     p.add_argument('--prediction')
     p.add_argument('--decision')
     p.add_argument('--selection')
+    p.add_argument('--physics-provenance',
+                   help='Prior physics summary for the same exact dataset splits')
     p.add_argument('--out',required=True)
     a=p.parse_args()
     packages={'mani_skill':'mani-skill','sapien':'sapien','gymnasium':'gymnasium',
@@ -43,9 +45,7 @@ def main():
                           'noise_scope':'Gaussian cube/TCP position-estimate noise; fixed per-episode std',
                           'prediction_label':'eventual episode non-success by termination/timeout',
                           'prediction_horizon':'not defined by this pilot label',
-                          'intervention':'oracle exact cube/TCP state estimates for 8 steps; sensing ablation, not robot recovery',
-                          'baseline_seed_ranges':{'train':[0,199],'validation':[100000,100059],'test':[200000,200059]},
-                          'closed_loop_seed_ranges':{'validation':[300000,300029],'test':[400000,400059]}},
+                          'intervention':'not evaluated for predictor-only datasets; historical baseline used an 8-step oracle sensing ablation'},
             'datasets':{}}
     for path in a.datasets:
         records=np.load(path,allow_pickle=True)['records'].tolist()
@@ -60,6 +60,20 @@ def main():
         seeds=[int(r['seed']) for r in records]
         result['datasets'][Path(path).stem]={'episodes':n,'successes':successes,'failures':n-successes,'success_rate':successes/n,'success_rate_wilson_95':wilson_interval(successes,n),'mean_steps':float(np.mean([r['steps'] for r in records])),'median_steps':float(np.median([r['steps'] for r in records])),'seed_min':min(seeds),'seed_max':max(seeds),'unique_seeds':len(set(seeds)),'by_noise':bins}
         print(f'{Path(path).stem}: physics success={successes}/{n} ({100*successes/n:.1f}%), failure={n-successes}, median steps={np.median([r["steps"] for r in records]):.1f}')
+    if a.physics_provenance:
+        provenance_path = Path(a.physics_provenance)
+        provenance = json.loads(provenance_path.read_text())
+        source_datasets = provenance.get('datasets', {})
+        for name, current in result['datasets'].items():
+            source = source_datasets.get(name)
+            if source is None or any(source.get(key) != current.get(key)
+                                     for key in ('episodes','seed_min','seed_max','unique_seeds')):
+                raise ValueError(f'Physics provenance does not match dataset split {name}')
+        result['runtime'] = provenance['runtime']
+        result['physics_provenance'] = {
+            'source_summary':str(provenance_path),
+            'matched_dataset_splits':list(result['datasets']),
+            'note':'Simulator runtime metadata copied only after episode counts and seed ranges matched.'}
     if a.prediction:
         pred=json.load(open(a.prediction))
         result['held_out_prediction']=pred

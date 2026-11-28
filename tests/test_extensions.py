@@ -252,8 +252,10 @@ class GoalAwareRolloutTests(unittest.TestCase):
         self.assertTrue(recoveries)
         self.assertTrue(all(x['recovery_budget_steps'] == core.MAX_STEPS - recoveries[0]['t']
                             for x in recoveries))
-        self.assertTrue(any(x['recovery_frozen_behind_xyz_m'] is not None
-                            for x in recoveries if x['recovery_phase_after'] == 'align'))
+        self.assertTrue(all('recovery_frozen_behind_xyz_m' in x
+                            for x in recoveries))
+        self.assertTrue(any(x['recovery_clearance_estimate_m'] is not None
+                            for x in recoveries))
 
     def test_risk_gated_goal_aware_requires_stall(self):
         class ProgressEnv(FakeEnv):

@@ -1,5 +1,14 @@
 # Report changelog
 
+## 2026-11-28 — Ground-truth-assisted recovery diagnostic
+
+- Added an `oracle_reapproach` intervention mode to the evaluation extension. On a risk trigger it resets the geometric controller's approach stage and uses exact simulator cube/TCP positions during the active recovery window; the existing noisy-observation `reapproach` and oracle state-substitution modes remain separate.
+- Updated the extension guide and validation status to label this as a privileged localization diagnostic, not a deployable robot policy.
+- Ran a two-seed real ManiSkill CPU-physics compatibility pilot (seeds 930000--930001, forced threshold 0.0): oracle re-approach and no-intervention each succeeded 2/2. Neither baseline episode failed, so the pilot provides no rescue-efficacy evidence. Per-episode logs, decision logs, configuration, and metrics are preserved in `results/extension/oracle_reapproach_pilot_20261128/`.
+- Executed the merged evaluation-improvements branch code (`9d40a3a`) using 30 validation episodes (940000--940029) and a fresh 100-episode candidate cohort (950000--950099). Validation selected no intervention overall. Threshold-0.65 candidates achieved 95/100 (current) and 94/100 (temporal) successes versus 91/100 no-intervention; paired intervals included zero. Generated the RQ2 table from JSON source in the run directory. The groupmate's separate stuck-confirmation method is not present in this branch.
+- Updated the abstract and RQ2 discussion and recompiled the LaTeX report successfully to eight pages total. The generated decision table fits the page width; one underfull-vbox warning remains on page 6, with no unresolved citation warnings.
+- Open issue: obtain the actual stuck-check implementation and its original run provenance; evaluate it on validation-selected logic and a separate fresh seed cohort. The current branch results do not reproduce the reported 39-to-3 intervention test.
+
 ## 2026-11-27 — Final course package
 
 - Updated the CoRL-style report to use the new 400/100/100 predictor split as the primary result, added verified temporal-risk references, protocol/metric definitions, noise-stratified performance, model/risk figures, historical decision results, discussion, and conclusion.

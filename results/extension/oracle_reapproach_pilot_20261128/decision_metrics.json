@@ -1,0 +1,28 @@
+{
+  "no_intervention": {
+    "episodes": 2,
+    "successes": 2,
+    "success_rate": 1.0,
+    "mean_interventions": 0.0,
+    "mean_steps": 10.0,
+    "illustrative_cost": 0.1,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "oracle_reapproach",
+    "risk_variant": "raw"
+  },
+  "current_tau_0": {
+    "episodes": 2,
+    "successes": 2,
+    "success_rate": 1.0,
+    "mean_interventions": 1.0,
+    "mean_steps": 10.0,
+    "illustrative_cost": 0.6,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "oracle_reapproach",
+    "risk_variant": "raw"
+  }
+}

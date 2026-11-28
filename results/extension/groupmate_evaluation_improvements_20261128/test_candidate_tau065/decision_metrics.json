@@ -1,0 +1,41 @@
+{
+  "no_intervention": {
+    "episodes": 100,
+    "successes": 91,
+    "success_rate": 0.91,
+    "mean_interventions": 0.0,
+    "mean_steps": 14.66,
+    "illustrative_cost": 1.0466000000000002,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "reapproach",
+    "risk_variant": "raw"
+  },
+  "current_tau_0.65": {
+    "episodes": 100,
+    "successes": 95,
+    "success_rate": 0.95,
+    "mean_interventions": 0.34,
+    "mean_steps": 13.87,
+    "illustrative_cost": 0.8087000000000001,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "reapproach",
+    "risk_variant": "raw"
+  },
+  "temporal_tau_0.65": {
+    "episodes": 100,
+    "successes": 94,
+    "success_rate": 0.94,
+    "mean_interventions": 0.61,
+    "mean_steps": 14.23,
+    "illustrative_cost": 1.0473000000000001,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "reapproach",
+    "risk_variant": "raw"
+  }
+}

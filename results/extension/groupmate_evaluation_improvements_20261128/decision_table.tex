@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrl}
+\toprule
+Policy & Successes & Interventions/ep. (total) & Steps & Cost & Rescued/harmed & $\Delta$cost 95\% CI \\
+\midrule
+No intervention & 91/100 & 0.00 (0) & 14.66 & 1.047 & -- & -- \\
+Current state, $\tau=0.65$ & 95/100 & 0.34 (34) & 13.87 & 0.809 & 5/1 & [-0.793, 0.216] \\
+Temporal, $\tau=0.65$ & 94/100 & 0.61 (61) & 14.23 & 1.047 & 4/1 & [-0.495, 0.391] \\
+\bottomrule
+\end{tabular}
+}
+\caption{Secondary re-approach candidates on test seeds 950000--950099. Threshold 0.65 was the lowest-cost intervention candidate on validation seeds 940000--940029, but validation selected no intervention overall. Cost weights are 10 per failure, 0.5 per intervention, and 0.01 per step. The final column gives a paired episode-bootstrap 95\% interval for cost difference versus no intervention.}
+\label{tab:reapproach-candidates}
+\end{table}

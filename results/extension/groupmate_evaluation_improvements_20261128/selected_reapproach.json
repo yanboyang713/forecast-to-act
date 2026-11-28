@@ -1,0 +1,22 @@
+{
+  "selected": {
+    "current": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_cost": 1.1436666666666668
+    },
+    "temporal": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_cost": 1.1436666666666668
+    }
+  },
+  "models": [
+    "current",
+    "temporal"
+  ],
+  "intervention": "reapproach",
+  "variant": "raw",
+  "validation_metrics": "results/extension/groupmate_evaluation_improvements_20261128/validation_reapproach/decision_metrics.json",
+  "selection": "lowest validation cost; no intervention is eligible"
+}

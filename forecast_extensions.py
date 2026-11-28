@@ -251,6 +251,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     reapproach: reset controller's geometric approach stage, so it physically
     moves behind the cube before attempting the push again using *noisy* state.
     oracle: original privileged eight-step noiseless state substitution.
+    oracle_reapproach: reset approach and use exact cube/TCP poses during
+    recovery. This is a privileged diagnostic, not a deployable policy.
 
     No interventions are triggered after step 29 because the predictors were
     trained/evaluated exclusively on windows ending at steps 5..29.
@@ -293,6 +295,11 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 # before attempting its push; never inject exact simulator state.
                 controller.stage = 0
                 action = 'reapproach'
+            elif intervention == 'oracle_reapproach':
+                # Diagnostic upper bound: use ground-truth pose inputs while
+                # the same controller re-approaches and pushes again.
+                controller.stage = 0
+                action = 'oracle_reapproach'
             elif intervention == 'oracle':
                 action = 'oracle_state_correction'
             else:
@@ -306,9 +313,15 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                               'counterfactual_votes_at_0_5': {
                                   k: ('intervene' if v >= .5 else 'continue')
                                   for k, v in scores.items()},
-                              'action': action, 'stage_after_decision': int(controller.stage)})
-        # Crucial: reapproach uses noisy positions; oracle only in reference arm.
-        use_cube, use_tcp = (cube, tcp) if intervention == 'oracle' and active > 0 else (noisy_cube, noisy_tcp)
+                              'action': action,
+                              'recovery_state_source': (
+                                  'ground_truth' if intervention in ('oracle', 'oracle_reapproach') and active > 0
+                                  else 'noisy_observation'),
+                              'stage_after_decision': int(controller.stage)})
+        # Re-approach uses noisy observations unless it is explicitly the
+        # privileged oracle diagnostic. State substitution lasts cooldown_steps.
+        use_ground_truth = intervention in ('oracle', 'oracle_reapproach') and active > 0
+        use_cube, use_tcp = (cube, tcp) if use_ground_truth else (noisy_cube, noisy_tcp)
         cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
         obs, _, terminated, truncated, info = env.step(cmd)
         steps = t + 1
@@ -483,7 +496,7 @@ def main():
     ev.add_argument('--episodes', type=int, required=True)
     ev.add_argument('--thresholds', type=float, nargs='+', default=[.2,.35,.5,.65])
     ev.add_argument('--modes', nargs='+', choices=MODES, default=list(MODES))
-    ev.add_argument('--intervention', choices=['oracle','reapproach'], default='reapproach')
+    ev.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach'], default='reapproach')
     ev.add_argument('--variant', choices=['raw','calibrated','bias_up','bias_down','noise'], default='raw')
     ev.add_argument('--calibrators')
     se = subs.add_parser('select', help='Select best policy per model on ONLY the validation output')

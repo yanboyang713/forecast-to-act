@@ -144,4 +144,40 @@ class Tests(unittest.TestCase):
         self.assertEqual(report['anchors']['5']['eligible_episodes'],2)
         self.assertEqual(report['anchors']['5']['excluded_early_terminated'],1)
 
+
+class GoalAwareRolloutTests(unittest.TestCase):
+    def test_stall_only_ignores_risk_score_and_activates_once(self):
+        class StuckEnv(FakeEnv):
+            def obs(self):
+                return {'extra': {
+                    'obj_pose': np.array([0., 0., .02]),
+                    'goal_pos': np.array([.20, .10, .02]),
+                    'tcp_pose': np.array([-.04, -.02, .08])}}
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 15, {'success': False}
+        r = ext.one_rollout(
+            StuckEnv(), 42, {'temporal': ConstantModel(.01)},
+            mode='temporal', threshold=.8, intervention='goal_aware',
+            decision_rule='stall_only', trace=True)
+        self.assertEqual(r['interventions'], 1)
+        self.assertEqual(
+            sum(x['action'] == 'goal_aware_recovery' for x in r['decisions']), 1)
+        self.assertTrue(any(x['recovery_phase_after'] == 'align'
+                            for x in r['trajectory']))
+        self.assertTrue(any(x['action_trigger'] and not x['risk_trigger']
+                            for x in r['decisions']))
+
+    def test_risk_gated_goal_aware_requires_stall(self):
+        class ProgressEnv(FakeEnv):
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 14, {'success': False}
+        r = ext.one_rollout(
+            ProgressEnv(), 42, {'temporal': ConstantModel(.99)},
+            mode='temporal', threshold=.8, intervention='goal_aware',
+            decision_rule='stage_stall_guard', trace=True)
+        self.assertEqual(r['interventions'], 0)
+        self.assertGreater(r['suppressed_alerts'], 0)
+
 if __name__=='__main__': unittest.main()

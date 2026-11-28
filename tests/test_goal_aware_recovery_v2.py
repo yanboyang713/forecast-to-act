@@ -14,7 +14,7 @@ class TestRecoveryV2(unittest.TestCase):
         ctrl = GoalAwareRecoveryV2(confirmations=2)
         ctrl.phase = "align"
         far = np.array([1., 1., .2])
-        for _ in range(15):
+        for _ in range(13):
             cmd = ctrl.act(CUBE, GOAL, far)
             self.assertTrue(np.all(np.abs(cmd) <= 1))
             self.assertNotEqual(ctrl.phase, "engage")

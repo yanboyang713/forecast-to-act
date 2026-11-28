@@ -230,6 +230,31 @@ class GoalAwareRolloutTests(unittest.TestCase):
         self.assertTrue(any(x['recovery_clearance_estimate_m'] is not None
                             for x in recovery_steps))
 
+    def test_goal_aware_v3_budget_and_trace(self):
+        class StuckEnv(FakeEnv):
+            def obs(self):
+                return {'extra': {
+                    'obj_pose': np.array([0., 0., .02]),
+                    'goal_pos': np.array([.20, .10, .02]),
+                    'tcp_pose': np.array([-.04, -.02, .08])}}
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 24, {'success': False}
+        result = ext.one_rollout(
+            StuckEnv(), 42, {'temporal': ConstantModel(.01)},
+            mode='temporal', threshold=.8, intervention='goal_aware_v3',
+            decision_rule='stall_only', trace=True)
+        self.assertEqual(result['interventions'], 1)
+        self.assertTrue(any(d['action'] == 'goal_aware_recovery_v3'
+                            for d in result['decisions']))
+        recoveries = [x for x in result['trajectory']
+                      if x['recovery_phase_after'] is not None]
+        self.assertTrue(recoveries)
+        self.assertTrue(all(x['recovery_budget_steps'] == core.MAX_STEPS - recoveries[0]['t']
+                            for x in recoveries))
+        self.assertTrue(any(x['recovery_frozen_behind_xyz_m'] is not None
+                            for x in recoveries if x['recovery_phase_after'] == 'align'))
+
     def test_risk_gated_goal_aware_requires_stall(self):
         class ProgressEnv(FakeEnv):
             def step(self, cmd):

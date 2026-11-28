@@ -1,0 +1,24 @@
+{
+  "selected": {
+    "temporal": {
+      "policy": "temporal_tau_0.8",
+      "threshold": 0.8,
+      "validation_cost": 1.7235
+    }
+  },
+  "models": [
+    "temporal"
+  ],
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 3,
+  "retry_improvement_m": 0.015,
+  "validation_metrics": "results/validation_stage_stall_fresh/decision_metrics.json",
+  "selection": "lowest validation cost; no intervention is eligible"
+}

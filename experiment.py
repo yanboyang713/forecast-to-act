@@ -102,10 +102,16 @@ class PushController:
 
 def env_factory():
     import gymnasium as gym
-    import mani_skill.envs  # noqa: F401 - registers environments
-    # Explicit one-env CPU backend keeps the dataset easy to inspect.
-    return gym.make('PushCube-v1', num_envs=1, obs_mode='state_dict',
-                    control_mode='pd_ee_delta_pos', sim_backend='physx_cpu')
+    import mani_skill.envs
+
+    return gym.make(
+        "PushCube-v1",
+        num_envs=1,
+        obs_mode="state_dict",
+        control_mode="pd_ee_delta_pos",
+        sim_backend="physx_cpu",
+        render_backend="gpu",
+    )
 
 
 def episode(env, seed, noise, predictor=None, threshold=0.5,

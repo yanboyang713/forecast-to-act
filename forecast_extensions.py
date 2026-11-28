@@ -28,6 +28,100 @@ FAIL_COST = 10.0
 INTERVENTION_COST = 0.5
 STEP_COST = 0.01
 
+# Progress guard is an experimental ablation, not a validated safety mechanism.
+# Hyperparameters must be chosen on validation seeds, not on diagnostic seed 930007.
+DECISION_RULES = ('risk_only', 'progress_guard', 'stage_stall_guard')
+DEFAULT_NEAR_GOAL_M = 0.08
+DEFAULT_MIN_PROGRESS_M = 0.003
+# Conservative starting values, for prospective validation (not tuned to seed 930007).
+DEFAULT_STALL_EPSILON_M = 0.005
+DEFAULT_MIN_PUSH_STEPS = 3
+DEFAULT_STALL_CONFIRMATIONS = 3
+DEFAULT_RETRY_IMPROVEMENT_M = 0.015
+
+
+def progress_diagnostic(history, near_goal_m=DEFAULT_NEAR_GOAL_M,
+                        min_progress_m=DEFAULT_MIN_PROGRESS_M,
+                        window=core.WINDOW):
+    """Estimate near-goal progress from *noisy*, policy-available observations.
+
+    Core observation feature 5 is the planar cube-to-goal distance, measured
+    using the controller's noisy cube position. Compare the mean distance in
+    the first and last halves of a six-step observation window to reduce noise.
+    A block requires BOTH proximity and an estimated decrease in distance.
+    This only suppresses an intervention; it never directly commands motion.
+    """
+    if near_goal_m <= 0 or min_progress_m < 0:
+        raise ValueError('near_goal_m must be positive and min_progress_m nonnegative')
+    if len(history) < window or window < 4:
+        return None
+    w = np.asarray(list(history)[-window:], dtype=float)
+    if w.ndim != 2 or w.shape[1] <= 5:
+        raise ValueError('Expected noisy feature vectors with cube-to-goal distance at index 5')
+    distances = w[:, 5]
+    split = window // 2
+    earlier = float(np.mean(distances[:split]))
+    recent = float(np.mean(distances[-split:]))
+    progress = earlier - recent  # positive means estimated movement toward goal
+    near = recent <= near_goal_m
+    advancing = progress >= min_progress_m
+    return {'earlier_distance_m': earlier, 'recent_distance_m': recent,
+            'estimated_progress_m': progress, 'near_goal': bool(near),
+            'progressing': bool(advancing),
+            'suppress_intervention': bool(near and advancing)}
+
+
+def stall_diagnostic(history, stall_epsilon_m=DEFAULT_STALL_EPSILON_M,
+                     window=core.WINDOW):
+    """Noise-robust, causal distance trend used by the stage/stall guard.
+
+    Use median distance over the earlier and later halves of a six-step window
+    (feature 5 is noisy planar cube-to-goal distance). We also require multiple
+    consecutive *overlapping* window confirmations in one_rollout, rather than
+    interpreting any individual noisy distance sample as reliable evidence.
+    This is an exploratory heuristic and not a calibrated statistical detector.
+    """
+    if stall_epsilon_m < 0:
+        raise ValueError('stall_epsilon_m must be nonnegative')
+    if window < 4:
+        raise ValueError('stall window must have at least four observations')
+    if len(history) < window:
+        return None
+    w = np.asarray(list(history)[-window:], dtype=float)
+    if w.ndim != 2 or w.shape[1] <= 5:
+        raise ValueError('Expected noisy feature vectors with distance at index 5')
+    distances = w[:, 5]
+    half = window // 2
+    early_med = float(np.median(distances[:half]))
+    late_med = float(np.median(distances[-half:]))
+    progress_m = early_med - late_med
+    return {'early_median_distance_m': early_med,
+            'recent_median_distance_m': late_med,
+            'estimated_progress_m': progress_m,
+            'stalled_this_window': bool(progress_m <= stall_epsilon_m)}
+
+
+def stage_stall_decision(stage, push_steps, stalled_windows,
+                         min_push_steps, required_stall_windows,
+                         previous_reapproach_distance, best_distance_after_reapproach,
+                         retry_improvement_m):
+    """Return whether a high-risk re-approach is allowed, and a reason.
+
+    Policy-available inputs only: controller stage and observation-derived
+    distance diagnostics. This rule is evaluated *after* the risk threshold.
+    """
+    if stage != 1:
+        return False, 'not_pushing'
+    if push_steps < min_push_steps:
+        return False, 'push_warmup'
+    if stalled_windows < required_stall_windows:
+        return False, 'progress_or_unconfirmed_stall'
+    if previous_reapproach_distance is not None:
+        gain = previous_reapproach_distance - best_distance_after_reapproach
+        if gain < retry_improvement_m:
+            return False, 'unproductive_prior_recovery'
+    return True, 'confirmed_stall'
+
 
 def dump_json(path, data):
     path = Path(path)
@@ -245,7 +339,13 @@ def load_calibrators(path, modes):
 
 def one_rollout(env, seed, models, mode=None, threshold=.5,
                 intervention='reapproach', variant='raw', calibrators=None,
-                cooldown_steps=8, window=core.WINDOW, log_shadow=True):
+                cooldown_steps=8, window=core.WINDOW, log_shadow=True,
+                decision_rule='risk_only', near_goal_m=DEFAULT_NEAR_GOAL_M,
+                min_progress_m=DEFAULT_MIN_PROGRESS_M, trace=False,
+                stall_epsilon_m=DEFAULT_STALL_EPSILON_M,
+                min_push_steps=DEFAULT_MIN_PUSH_STEPS,
+                stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
+                retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M):
     """Run actual simulator trajectory using upstream controller and pose features.
 
     reapproach: reset controller's geometric approach stage, so it physically
@@ -254,7 +354,25 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
 
     No interventions are triggered after step 29 because the predictors were
     trained/evaluated exclusively on windows ending at steps 5..29.
+
+    progress_guard suppresses a would-be risk intervention only when smoothed
+    *noisy-observation* distance is near the goal and improving. True simulator
+    poses are logged for diagnostics only, never consulted by the guard.
+
+    stage_stall_guard suppresses re-approach unless the robot is already in
+    pushing stage 1, has remained there for several steps, and multiple recent
+    noisy windows indicate stalled/regressing cube progress. A new re-approach
+    is withheld if the previous one has not produced sufficient observed
+    improvement. The estimator cannot access ground-truth poses.
     """
+    if decision_rule not in DECISION_RULES:
+        raise ValueError(f'Unknown decision rule: {decision_rule}')
+    if near_goal_m <= 0 or min_progress_m < 0:
+        raise ValueError('near_goal_m must be positive and min_progress_m nonnegative')
+    if stall_epsilon_m < 0 or min_push_steps < 1 or stall_confirmations < 1 or retry_improvement_m < 0:
+        raise ValueError('Invalid stage/stall guard hyperparameters')
+    if decision_rule == 'stage_stall_guard' and intervention != 'reapproach':
+        raise ValueError('stage_stall_guard only applies to reapproach intervention')
     noise = core.sample_noise(seed)
     sensing_rng = np.random.default_rng(seed + 9173)
     corruption_rng = np.random.default_rng(seed + 177131)
@@ -264,6 +382,13 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     active = 0
     n_interventions = 0
     decisions = []
+    trajectory = []  # Only populated for requested diagnostic seeds.
+    suppressed_alerts = 0
+    guard_reasons = {}
+    push_stage_steps = 0
+    stalled_windows = 0
+    last_reapproach_distance = None
+    best_distance_since_reapproach = None
     success = False
     steps = 0
     for t in range(core.MAX_STEPS):
@@ -271,6 +396,24 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         measurement_error = sensing_rng.normal(0, noise, (2, 3))
         noisy_cube, noisy_tcp = cube + measurement_error[0], tcp + measurement_error[1]
         hist.append(core.features(noisy_cube, goal, noisy_tcp))
+        stage_before = int(controller.stage)
+        active_before = int(active)
+        progress = progress_diagnostic(hist, near_goal_m, min_progress_m, window)
+        stall = stall_diagnostic(hist, stall_epsilon_m, window)
+        push_stage_steps = push_stage_steps + 1 if stage_before == 1 else 0
+        if (stage_before == 1 and push_stage_steps >= min_push_steps
+                and stall is not None and stall['stalled_this_window']):
+            stalled_windows += 1
+        else:
+            stalled_windows = 0
+        # Track the best *filtered noisy* distance attained after the previous
+        # reset; do not peek at ground truth or use future observations.
+        if last_reapproach_distance is not None and stall is not None:
+            recent = stall['recent_median_distance_m']
+            if best_distance_since_reapproach is None:
+                best_distance_since_reapproach = recent
+            else:
+                best_distance_since_reapproach = min(best_distance_since_reapproach, recent)
         can_score = t >= window - 1 and t <= SCORING_END
         eligible = can_score and active == 0
         scores = {}
@@ -284,35 +427,109 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         if raw_risk is not None and eligible:
             cal = None if calibrators is None else calibrators.get(mode)
             risk = transformed_risk(raw_risk, cal, variant, corruption_rng)
+        risk_trigger = bool(mode is not None and eligible and risk is not None
+                            and risk >= threshold)
+        guard_block = False
+        guard_reason = None
+        if risk_trigger and decision_rule == 'progress_guard' and progress is not None:
+            guard_block = bool(progress['suppress_intervention'])
+            guard_reason = 'near_goal_and_progressing' if guard_block else 'allowed'
+        elif risk_trigger and decision_rule == 'stage_stall_guard':
+            allowed, guard_reason = stage_stall_decision(
+                stage_before, push_stage_steps, stalled_windows,
+                min_push_steps, stall_confirmations, last_reapproach_distance,
+                best_distance_since_reapproach, retry_improvement_m)
+            guard_block = not allowed
+        if guard_block:
+            suppressed_alerts += 1
+            guard_reasons[guard_reason] = guard_reasons.get(guard_reason, 0) + 1
+        # Capture diagnostic state that justified the decision *before* any
+        # re-approach resets the per-stage counters.
+        push_steps_for_decision = push_stage_steps
+        stalled_windows_for_decision = stalled_windows
         action = 'continue'
-        if mode is not None and eligible and risk is not None and risk >= threshold:
+        if risk_trigger and not guard_block:
             n_interventions += 1
             active = cooldown_steps
             if intervention == 'reapproach':
-                # Existing controller autonomously moves to the approach pose
-                # before attempting its push; never inject exact simulator state.
+                # Re-approach uses noisy state via the unchanged controller.
+                # A reset is NOT guaranteed to rescue the episode.
+                if decision_rule == 'stage_stall_guard':
+                    last_reapproach_distance = stall['recent_median_distance_m']
+                    best_distance_since_reapproach = last_reapproach_distance
+                    push_stage_steps = 0
+                    stalled_windows = 0
                 controller.stage = 0
                 action = 'reapproach'
             elif intervention == 'oracle':
                 action = 'oracle_state_correction'
             else:
                 raise ValueError(intervention)
+        stage_after_decision = int(controller.stage)
         if can_score:
             decisions.append({'seed': int(seed), 't': int(t), 'noise_mm': noise*1000,
                               'policy_model': mode, 'threshold': threshold if mode else None,
                               'risk_variant': variant, 'recovery': intervention,
+                              'decision_rule': decision_rule,
                               'eligible': bool(eligible), 'raw_risk': raw_risk,
                               'decision_risk': risk, 'shadow_raw_risks': scores,
+                              'progress': progress, 'stall': stall,
+                              'push_stage_steps': push_steps_for_decision,
+                              'stalled_windows': stalled_windows_for_decision,
+                              'guard_reason': guard_reason,
+                              'last_reapproach_distance_m': last_reapproach_distance,
+                              'best_distance_since_reapproach_m': best_distance_since_reapproach,
+                              'risk_trigger': risk_trigger, 'guard_blocked': guard_block,
+                              'stage_before_decision': stage_before,
                               'counterfactual_votes_at_0_5': {
                                   k: ('intervene' if v >= .5 else 'continue')
                                   for k, v in scores.items()},
-                              'action': action, 'stage_after_decision': int(controller.stage)})
+                              'action': action, 'stage_after_decision': stage_after_decision})
         # Crucial: reapproach uses noisy positions; oracle only in reference arm.
         use_cube, use_tcp = (cube, tcp) if intervention == 'oracle' and active > 0 else (noisy_cube, noisy_tcp)
         cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
+        stage_after_action = int(controller.stage)
         obs, _, terminated, truncated, info = env.step(cmd)
         steps = t + 1
         success = core.scalar(info.get('success', False))
+        if trace:
+            # Raw simulator poses are privileged DEBUG-ONLY observations.
+            # Neither risk prediction nor progress guarding uses these poses.
+            next_cube, next_goal, next_tcp = core.poses(obs)
+            before_dist = float(np.linalg.norm((cube - goal)[:2]))
+            after_dist = float(np.linalg.norm((next_cube - next_goal)[:2]))
+            trajectory.append({
+                'seed': int(seed), 't': int(t), 'noise_mm': noise*1000,
+                'policy_model': mode, 'threshold': threshold if mode else None,
+                'decision_rule': decision_rule, 'intervention': intervention,
+                'estimated_cube_xyz_m': noisy_cube.tolist(),
+                'estimated_tcp_xyz_m': noisy_tcp.tolist(),
+                'true_cube_xyz_m': cube.tolist(),
+                'true_tcp_xyz_m': tcp.tolist(),
+                'goal_xyz_m': goal.tolist(),
+                'true_cube_goal_distance_m_before': before_dist,
+                'true_cube_goal_distance_m_after': after_dist,
+                'true_progress_m_this_step': before_dist - after_dist,
+                'progress_diagnostic_noisy': progress,
+                'stall_diagnostic_noisy': stall,
+                'push_stage_steps': push_steps_for_decision,
+                'stalled_windows': stalled_windows_for_decision,
+                'last_reapproach_distance_m': last_reapproach_distance,
+                'best_distance_since_reapproach_m': best_distance_since_reapproach,
+                'risk_trigger': risk_trigger, 'guard_blocked': guard_block,
+                'guard_reason': guard_reason,
+                'raw_risk': raw_risk, 'decision_risk': risk,
+                'eligible': bool(eligible), 'action': action,
+                'controller_stage_before': stage_before,
+                'controller_stage_after_decision': stage_after_decision,
+                'controller_stage_after_command': stage_after_action,
+                'cooldown_before': active_before,
+                'cooldown_after_trigger': int(active),
+                'control_command': np.asarray(cmd[0], dtype=float).tolist(),
+                'success_after_step': bool(success),
+                'terminated_after_step': bool(core.scalar(terminated)),
+                'truncated_after_step': bool(core.scalar(truncated)),
+            })
         if active:
             active -= 1
         if success or core.scalar(terminated) or core.scalar(truncated):
@@ -320,17 +537,31 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     cost = FAIL_COST * int(not success) + INTERVENTION_COST*n_interventions + STEP_COST*steps
     return {'seed': int(seed), 'noise_mm': noise*1000, 'success': bool(success),
             'steps': int(steps), 'interventions': int(n_interventions),
-            'cost': float(cost), 'decisions': decisions}
+            'suppressed_alerts': int(suppressed_alerts),
+            'guard_reasons': guard_reasons,
+            'cost': float(cost), 'decisions': decisions, 'trajectory': trajectory}
 
 
 def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='reapproach',
-                      variant='raw', calibrators=None, only_selected=None, env=None):
+                      variant='raw', calibrators=None, only_selected=None, env=None,
+                      decision_rule='risk_only', near_goal_m=DEFAULT_NEAR_GOAL_M,
+                      min_progress_m=DEFAULT_MIN_PROGRESS_M,
+                      trace_seeds=None, trace_all=False,
+                      stall_epsilon_m=DEFAULT_STALL_EPSILON_M,
+                      min_push_steps=DEFAULT_MIN_PUSH_STEPS,
+                      stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
+                      retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M):
     """Use same seeds/noise assignment for every policy; no claims of state-wise
     counterfactual effect once policies diverge in physical state.
     """
-    owns_env = env is None
-    if owns_env:
-        env = core.env_factory()
+    if decision_rule not in DECISION_RULES:
+        raise ValueError(f'Unknown decision rule: {decision_rule}')
+    trace_seeds = set(trace_seeds or [])
+    # A reused ManiSkill environment can carry contact/solver state through
+    # reset(seed=...), changing outcomes even when the controller takes the
+    # same actions. The default path creates a NEW environment per rollout.
+    # An explicitly supplied env is for unit tests / deliberate diagnostics.
+    env_lifecycle = 'fresh_per_rollout' if env is None else 'externally_supplied'
     policies = [('no_intervention', None, None)]
     if only_selected is None:
         for mode in models:
@@ -343,31 +574,49 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
     summaries = {}
     all_records = []
     all_decisions = []
-    try:
-        for name, mode, threshold in policies:
-            recs = []
-            for idx in range(episodes):
-                seed = seed_base + idx
-                row = one_rollout(env, seed, models, mode, threshold if threshold is not None else .5,
+    for name, mode, threshold in policies:
+        recs = []
+        for idx in range(episodes):
+            seed = seed_base + idx
+            rollout_env = core.env_factory() if env is None else env
+            try:
+                row = one_rollout(rollout_env, seed, models, mode,
+                                  threshold if threshold is not None else .5,
                                   intervention=intervention, variant=variant,
-                                  calibrators=calibrators)
-                recs.append({k:v for k,v in row.items() if k != 'decisions'})
-                for dec in row['decisions']:
-                    dec['policy'] = name
-                    all_decisions.append(dec)
-            all_records.extend([dict(policy=name, **r) for r in recs])
-            summaries[name] = {
-                'episodes': len(recs), 'successes': sum(x['success'] for x in recs),
+                                  calibrators=calibrators,
+                                  decision_rule=decision_rule, near_goal_m=near_goal_m,
+                                  min_progress_m=min_progress_m,
+                                  stall_epsilon_m=stall_epsilon_m,
+                                  min_push_steps=min_push_steps,
+                                  stall_confirmations=stall_confirmations,
+                                  retry_improvement_m=retry_improvement_m,
+                                  trace=(trace_all or seed in trace_seeds))
+            finally:
+                # Never close an environment injected by a caller.
+                if env is None:
+                    rollout_env.close()
+            recs.append({k:v for k,v in row.items() if k != 'decisions'})
+            for dec in row['decisions']:
+                dec['policy'] = name
+                all_decisions.append(dec)
+        all_records.extend([dict(policy=name, **r) for r in recs])
+        summaries[name] = {
+                'env_lifecycle': env_lifecycle, 'episodes': len(recs), 'successes': sum(x['success'] for x in recs),
                 'success_rate': float(np.mean([x['success'] for x in recs])),
                 'mean_interventions': float(np.mean([x['interventions'] for x in recs])),
+                'mean_suppressed_alerts': float(np.mean([x['suppressed_alerts'] for x in recs])),
+                'guard_reason_counts': {
+                    reason: sum(r['guard_reasons'].get(reason, 0) for r in recs)
+                    for reason in sorted({reason for r in recs for reason in r['guard_reasons']})},
                 'mean_steps': float(np.mean([x['steps'] for x in recs])),
                 'illustrative_cost': float(np.mean([x['cost'] for x in recs])),
                 'failure_cost': FAIL_COST, 'intervention_cost': INTERVENTION_COST,
-                'step_cost': STEP_COST, 'recovery': intervention, 'risk_variant': variant}
-            print(name, summaries[name], flush=True)
-    finally:
-        if owns_env:
-            env.close()
+                'step_cost': STEP_COST, 'recovery': intervention, 'risk_variant': variant,
+                'decision_rule': decision_rule, 'near_goal_m': near_goal_m,
+                'min_progress_m': min_progress_m, 'stall_epsilon_m': stall_epsilon_m,
+                'min_push_steps': min_push_steps, 'stall_confirmations': stall_confirmations,
+                'retry_improvement_m': retry_improvement_m}
+        print(name, summaries[name], flush=True)
     return summaries, all_records, all_decisions
 
 
@@ -457,10 +706,16 @@ def save_rollouts(out, summaries, records, decisions):
     dump_json(out / 'decision_metrics.json', summaries)
     dump_json(out / 'paired_results.json', paired_rollout_analysis(records))
     dump_json(out / 'shadow_decision_disagreements.json', disagreement_analysis(decisions))
+    # Do not duplicate high-volume trajectory traces in episode_results.jsonl.
     with (out / 'episode_results.jsonl').open('w') as f:
-        for rec in records: f.write(json.dumps(rec) + '\n')
+        for rec in records:
+            f.write(json.dumps({k:v for k,v in rec.items() if k != 'trajectory'}) + '\n')
     with (out / 'decision_log.jsonl').open('w') as f:
         for dec in decisions: f.write(json.dumps(dec) + '\n')
+    with (out / 'trajectory_log.jsonl').open('w') as f:
+        for rec in records:
+            for step in rec.get('trajectory', []):
+                f.write(json.dumps(dict(policy=rec['policy'], **step)) + '\n')
 
 
 def main():
@@ -486,6 +741,15 @@ def main():
     ev.add_argument('--intervention', choices=['oracle','reapproach'], default='reapproach')
     ev.add_argument('--variant', choices=['raw','calibrated','bias_up','bias_down','noise'], default='raw')
     ev.add_argument('--calibrators')
+    ev.add_argument('--decision-rule', choices=DECISION_RULES, default='risk_only')
+    ev.add_argument('--near-goal-m', type=float, default=DEFAULT_NEAR_GOAL_M)
+    ev.add_argument('--min-progress-m', type=float, default=DEFAULT_MIN_PROGRESS_M)
+    ev.add_argument('--stall-epsilon-m', type=float, default=DEFAULT_STALL_EPSILON_M)
+    ev.add_argument('--min-push-steps', type=int, default=DEFAULT_MIN_PUSH_STEPS)
+    ev.add_argument('--stall-confirmations', type=int, default=DEFAULT_STALL_CONFIRMATIONS)
+    ev.add_argument('--retry-improvement-m', type=float, default=DEFAULT_RETRY_IMPROVEMENT_M)
+    ev.add_argument('--trace-seeds', type=int, nargs='*', default=[])
+    ev.add_argument('--trace-all', action='store_true')
     se = subs.add_parser('select', help='Select best policy per model on ONLY the validation output')
     se.add_argument('--validation-metrics', required=True)
     se.add_argument('--out', required=True)
@@ -496,6 +760,8 @@ def main():
     te.add_argument('--seed-base', type=int, required=True)
     te.add_argument('--episodes', type=int, required=True)
     te.add_argument('--calibrators')
+    te.add_argument('--trace-seeds', type=int, nargs='*', default=[])
+    te.add_argument('--trace-all', action='store_true')
     args = parser.parse_args()
     if args.command == 'prediction':
         models = load_models(args.models)
@@ -519,11 +785,24 @@ def main():
         summaries, records, decisions = evaluate_rollouts(
             models, args.episodes, args.seed_base, args.thresholds,
             intervention=args.intervention, variant=args.variant,
-            calibrators=calibrators)
+            calibrators=calibrators, decision_rule=args.decision_rule,
+            near_goal_m=args.near_goal_m, min_progress_m=args.min_progress_m,
+            stall_epsilon_m=args.stall_epsilon_m, min_push_steps=args.min_push_steps,
+            stall_confirmations=args.stall_confirmations,
+            retry_improvement_m=args.retry_improvement_m,
+            trace_seeds=args.trace_seeds, trace_all=args.trace_all)
         save_rollouts(args.out, summaries, records, decisions)
         dump_json(Path(args.out)/'configuration.json', {
             'models':args.models, 'seed_base':args.seed_base, 'episodes':args.episodes,
+            'env_lifecycle':'fresh_per_rollout',
             'intervention':args.intervention, 'risk_variant':args.variant,
+            'decision_rule':args.decision_rule, 'near_goal_m':args.near_goal_m,
+            'min_progress_m':args.min_progress_m,
+            'stall_epsilon_m':args.stall_epsilon_m,
+            'min_push_steps':args.min_push_steps,
+            'stall_confirmations':args.stall_confirmations,
+            'retry_improvement_m':args.retry_improvement_m,
+            'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'calibrators':args.calibrators, 'thresholds':args.thresholds,
             'note':'For validation selection, run `select` on these saved metrics.'})
     elif args.command == 'select':
@@ -531,17 +810,41 @@ def main():
         available_modes = [m for m in MODES if any(k.startswith(m + '_tau_') for k in metrics)]
         if not available_modes:
             raise ValueError('No model threshold candidates found in validation results')
+        if any(v.get('env_lifecycle') != 'fresh_per_rollout'
+               for v in metrics.values()):
+            raise ValueError(
+                'Validation metrics do not certify fresh_per_rollout environments. '
+                'The shared-environment runs are not reproducible; rerun validation '
+                'with this updated evaluation harness before selecting policies.')
         chosen = selection_from_validation(metrics, available_modes)
-        variants = {(x['recovery'], x['risk_variant']) for x in metrics.values()}
-        if len(variants) != 1:
-            raise ValueError('Expected same recovery/variant for all validation policies')
-        intervention, variant = next(iter(variants))
+        configs = {(x['recovery'], x['risk_variant'],
+                    x.get('decision_rule', 'risk_only'),
+                    x.get('near_goal_m', DEFAULT_NEAR_GOAL_M),
+                    x.get('min_progress_m', DEFAULT_MIN_PROGRESS_M),
+                    x.get('stall_epsilon_m', DEFAULT_STALL_EPSILON_M),
+                    x.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
+                    x.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
+                    x.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M))
+                   for x in metrics.values()}
+        if len(configs) != 1:
+            raise ValueError('Expected identical intervention/variant/decision rule and guard parameters')
+        (intervention, variant, rule, near_goal_m, min_progress_m, stall_epsilon_m,
+         min_push_steps, stall_confirmations, retry_improvement_m) = next(iter(configs))
         dump_json(args.out, {'selected':chosen,'models':available_modes,
+                             'env_lifecycle':'fresh_per_rollout',
                              'intervention':intervention,'variant':variant,
+                             'decision_rule':rule, 'near_goal_m':near_goal_m,
+                             'min_progress_m':min_progress_m,
+                             'stall_epsilon_m':stall_epsilon_m,
+                             'min_push_steps':min_push_steps,
+                             'stall_confirmations':stall_confirmations,
+                             'retry_improvement_m':retry_improvement_m,
                              'validation_metrics':args.validation_metrics,
                              'selection':'lowest validation cost; no intervention is eligible'})
     elif args.command == 'test':
         selection = json.loads(Path(args.selection).read_text())
+        if selection.get('env_lifecycle') != 'fresh_per_rollout':
+            raise ValueError('Selection file predates fresh-per-rollout validation; rerun validation and selection.')
         models = load_models(args.models, selection['models'])
         calibrators = load_calibrators(args.calibrators, models)
         if selection['variant'] == 'calibrated' and not args.calibrators:
@@ -550,10 +853,27 @@ def main():
         chosen = {m:v['threshold'] for m,v in selection['selected'].items()}
         summaries, records, decisions = evaluate_rollouts(
             models, args.episodes, args.seed_base, [], intervention=selection['intervention'],
-            variant=selection['variant'],calibrators=calibrators, only_selected=chosen)
+            variant=selection['variant'],calibrators=calibrators, only_selected=chosen,
+            decision_rule=selection.get('decision_rule', 'risk_only'),
+            near_goal_m=selection.get('near_goal_m', DEFAULT_NEAR_GOAL_M),
+            min_progress_m=selection.get('min_progress_m', DEFAULT_MIN_PROGRESS_M),
+            stall_epsilon_m=selection.get('stall_epsilon_m', DEFAULT_STALL_EPSILON_M),
+            min_push_steps=selection.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
+            stall_confirmations=selection.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
+            retry_improvement_m=selection.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+            trace_seeds=args.trace_seeds, trace_all=args.trace_all)
         save_rollouts(args.out, summaries, records, decisions)
         dump_json(Path(args.out)/'locked_test_configuration.json', {
             'selection':args.selection,'seed_base':args.seed_base,'episodes':args.episodes,
+            'env_lifecycle':'fresh_per_rollout',
+            'decision_rule':selection.get('decision_rule', 'risk_only'),
+            'near_goal_m':selection.get('near_goal_m', DEFAULT_NEAR_GOAL_M),
+            'min_progress_m':selection.get('min_progress_m', DEFAULT_MIN_PROGRESS_M),
+            'stall_epsilon_m':selection.get('stall_epsilon_m', DEFAULT_STALL_EPSILON_M),
+            'min_push_steps':selection.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
+            'stall_confirmations':selection.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
+            'retry_improvement_m':selection.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+            'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'note':'Do not re-tune thresholds on held-out test metrics.'})
 
 if __name__ == '__main__':

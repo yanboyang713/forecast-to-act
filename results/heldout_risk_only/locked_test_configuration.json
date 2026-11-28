@@ -1,0 +1,16 @@
+{
+  "selection": "results/selected_risk_only.json",
+  "seed_base": 900000,
+  "episodes": 100,
+  "env_lifecycle": "fresh_per_rollout",
+  "decision_rule": "risk_only",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 3,
+  "retry_improvement_m": 0.015,
+  "trace_seeds": [],
+  "trace_all": false,
+  "note": "Do not re-tune thresholds on held-out test metrics."
+}

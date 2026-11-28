@@ -1,0 +1,12 @@
+{
+  "models": "results/temporal_trial_new",
+  "seed_base": 950000,
+  "episodes": 100,
+  "intervention": "reapproach",
+  "risk_variant": "raw",
+  "calibrators": null,
+  "thresholds": [
+    0.65
+  ],
+  "note": "For validation selection, run `select` on these saved metrics."
+}

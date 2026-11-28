@@ -351,6 +351,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     reapproach: reset controller's geometric approach stage, so it physically
     moves behind the cube before attempting the push again using *noisy* state.
     oracle: original privileged eight-step noiseless state substitution.
+    oracle_reapproach: reset approach and use exact cube/TCP poses during
+    recovery. This is a privileged diagnostic, not a deployable policy.
 
     No interventions are triggered after step 29 because the predictors were
     trained/evaluated exclusively on windows ending at steps 5..29.
@@ -461,6 +463,11 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                     stalled_windows = 0
                 controller.stage = 0
                 action = 'reapproach'
+            elif intervention == 'oracle_reapproach':
+                # Diagnostic upper bound: use ground-truth pose inputs while
+                # the same controller re-approaches and pushes again.
+                controller.stage = 0
+                action = 'oracle_reapproach'
             elif intervention == 'oracle':
                 action = 'oracle_state_correction'
             else:
@@ -738,7 +745,7 @@ def main():
     ev.add_argument('--episodes', type=int, required=True)
     ev.add_argument('--thresholds', type=float, nargs='+', default=[.2,.35,.5,.65])
     ev.add_argument('--modes', nargs='+', choices=MODES, default=list(MODES))
-    ev.add_argument('--intervention', choices=['oracle','reapproach'], default='reapproach')
+    ev.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach'], default='reapproach')
     ev.add_argument('--variant', choices=['raw','calibrated','bias_up','bias_down','noise'], default='raw')
     ev.add_argument('--calibrators')
     ev.add_argument('--decision-rule', choices=DECISION_RULES, default='risk_only')

@@ -163,3 +163,56 @@ Inspect `decision_metrics.json` and `trajectory_log.jsonl` in each
 output. Check abort reasons and phase transitions before drawing
 conclusions about success. If diagnostics work, use a newly chosen
 development seed cohort and then an untouched test cohort.
+
+## V3: Stable-target, budget-aware recovery (experimental)
+
+V3 is opt-in (`--intervention goal_aware_v3`); V1, V2 and V2.1 are
+unchanged. Unlike V2.1, V3 uses *one* recovery attempt with no full
+retract/align restart. Retract has a 9-step limit, align a 10-step limit,
+and engage an 8-step limit. The goal is to leave time to actually push
+under the existing 50-step episode cap.
+
+The controller uses rolling 3-sample medians for noisy cube and TCP
+observations and observed relative height. It requires two consecutive
+clearance/waypoint confirmations; after retract, it freezes the
+goal-relative behind-cube X/Y alignment target instead of chasing each
+noisy object measurement. It stops lateral alignment if clearance is
+lost and aborts on sustained large apparent cube displacement. Push
+uses a short, continuously updated goal-directed lookahead, without
+restarting the entire setup on noisy progress reports.
+
+For every intervention, the harness passes the remaining episode
+steps to V3. The controller reserves at least six *potential* steps
+for push; if setup cannot complete before that budget, it aborts
+rather than bypassing safety checks. A timeout can therefore still
+produce a failed episode; this is a design hypothesis, not a
+demonstrated improvement in success rate or safety.
+
+V3 trace fields include `recovery_budget_steps`,
+`recovery_steps_elapsed`, `recovery_frozen_behind_xyz_m`,
+`recovery_clearance_estimate_m`, and existing phase-transition and
+abort fields. No ground-truth simulator state is used in the policy.
+
+### V3 smoke tests and diagnostic episodes
+
+```bash
+git pull origin feature/goal-aware-recovery
+python -m py_compile goal_aware_recovery_v3.py forecast_extensions.py
+python -m unittest discover -s tests -v
+
+for seed in 900018 940116 940133; do
+  python forecast_extensions.py evaluate \
+    --models results/temporal_trial_new \
+    --out results/goal_aware_v3/debug_$seed \
+    --episodes 1 --seed-base $seed \
+    --modes temporal --thresholds 0.5 \
+    --intervention goal_aware_v3 \
+    --decision-rule stage_stall_guard --trace-all
+done
+```
+
+The three seeds have already been inspected and are **development-only**.
+Evaluate the selected implementation on fresh seeds before making any
+generalization claim; compare V1/V2/V2.1/V3 with identical triggering
+and seeds. The proposed controller has not yet been tested in live
+ManiSkill physics.

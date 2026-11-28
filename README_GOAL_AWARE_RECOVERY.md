@@ -61,3 +61,55 @@ Compare with original `reapproach` and the no-intervention baseline **on the sam
 - Existing 50-step time limit and sensing noise remain in effect.
 - `stall_only` is a critical ablation: if it matches the risk-plus-stall policy, learned forecasting may not provide additional decision value.
 - Per-seed differences are useful diagnostics but do not establish causal effects of individual recovery actions without controlled state-restoration experiments.
+
+## V2: verified recovery (experimental, Nov 28)
+
+V1 (`--intervention goal_aware`) is unchanged. V2 is **separately
+selectable** with `--intervention goal_aware_v2`; no existing results have
+been overwritten.
+
+V1 uses fixed phase timeouts that permit entering `engage` or `push` even
+if the gripper has not reached the waypoint. In the 940116 and 940133
+*development diagnostic* rollouts, the TCP was still approximately 7–8 cm
+from its target at the end of alignment. V2 addresses this mechanism:
+
+- Exponentially smooths only the available **noisy** cube and TCP estimates.
+- Requires two successive pose confirmations for retract, align, and engage.
+- Retracts vertically before any lateral realignment.
+- Uses a short, goal-directed push lookahead instead of aiming at the far goal.
+- On alignment/engagement timeouts, retries from retract **at most once**;
+  it never advances to push because a phase timed out.
+- Detects prolonged lack of pushing progress from filtered cube-to-goal
+  distance and allows one bounded realignment.
+- On repeated failure or unsafe retract timeout, enters `aborted`
+  and outputs a zero-position command. This is a conservative failure
+  mode, not evidence of successful recovery.
+
+Trace rows include `recovery_transition` (phase, transition reason),
+`recovery_retries`, `recovery_abort_reason`,
+`recovery_target_error_m_estimated`, and existing phase/target fields.
+The recorded ground-truth simulator poses remain **diagnostics only**.
+
+### V2 smoke test (fresh development seed)
+
+```bash
+git pull
+python -m py_compile goal_aware_recovery_v2.py forecast_extensions.py
+python -m unittest discover -s tests -v
+python forecast_extensions.py evaluate \
+  --models results/temporal_trial_new \
+  --out results/goal_aware_v2/pilot_950000 \
+  --episodes 5 --seed-base 950000 \
+  --modes temporal --thresholds 0.5 \
+  --intervention goal_aware_v2 \
+  --decision-rule stage_stall_guard --trace-all
+```
+
+For targeted **debugging only**, compare V1 and V2 on the previously
+inspected seeds 900018, 940116, and 940133; these cannot establish
+independent generalization. A prospective validation cohort must use
+**new** seeds, followed by an untouched test cohort.
+
+**Important:** No live ManiSkill physics run or success improvement is
+claimed for V2. The new geometry constants and retry conditions are
+design hypotheses and should be changed only using development data.

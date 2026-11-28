@@ -113,3 +113,53 @@ independent generalization. A prospective validation cohort must use
 **Important:** No live ManiSkill physics run or success improvement is
 claimed for V2. The new geometry constants and retry conditions are
 design hypotheses and should be changed only using development data.
+
+## V2.1: sensor-noise-aware clearance (experimental)
+
+V2.1 is **opt-in**: `--intervention goal_aware_v21`. V1 and V2
+remain unchanged. This revision addresses two diagnostic findings:
+on seed 900018, observed clearance jitter prevented confirming a
+physically adequate retract; on 940116, an abnormally high first
+noisy measurement likely permitted lateral alignment before actual
+clearance, and the cube was displaced away from its goal.
+
+Design changes relative to V2:
+
+- Use a rolling median over three noisy cube/TCP samples and a
+  median of three observed relative heights to avoid trusting an
+  isolated initial spike.
+- Extend retraction verification from 6 to 11 control steps; still
+  abort if safe clearance cannot be established.
+- In align, suppress lateral control while clearance remains
+  unconfirmed.
+- If estimated cube-to-goal distance increases by at least 8 cm during
+  alignment, stop lateral alignment and perform a bounded retract retry.
+- Record `recovery_clearance_estimate_m` in optional per-step traces.
+  The controller receives only noisy observations, not privileged poses.
+
+These are **untuned engineering hypotheses**. No physics improvement has
+been established. The three previously studied seeds are for debugging
+only, never new held-out performance claims.
+
+### Unit and diagnostic run
+
+```bash
+git pull origin feature/goal-aware-recovery
+python -m py_compile goal_aware_recovery_v21.py forecast_extensions.py
+python -m unittest discover -s tests -v
+
+for seed in 900018 940116 940133; do
+  python forecast_extensions.py evaluate \
+    --models results/temporal_trial_new \
+    --out results/goal_aware_v21/debug_$seed \
+    --episodes 1 --seed-base $seed \
+    --modes temporal --thresholds 0.5 \
+    --intervention goal_aware_v21 \
+    --decision-rule stage_stall_guard --trace-all
+done
+```
+
+Inspect `decision_metrics.json` and `trajectory_log.jsonl` in each
+output. Check abort reasons and phase transitions before drawing
+conclusions about success. If diagnostics work, use a newly chosen
+development seed cohort and then an untouched test cohort.

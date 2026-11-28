@@ -167,6 +167,11 @@ class GoalAwareRolloutTests(unittest.TestCase):
                             for x in r['trajectory']))
         self.assertTrue(any(x['action_trigger'] and not x['risk_trigger']
                             for x in r['decisions']))
+        # V1 intentionally has no V2 transition field; logging must tolerate it.
+        self.assertTrue(all(step['recovery_transition'] is None
+                            for step in r['trajectory']))
+        self.assertTrue(any(step['recovery_target_xyz_m'] is not None
+                            for step in r['trajectory']))
 
     def test_goal_aware_v2_rollout_uses_distinct_controller(self):
         class StuckEnv(FakeEnv):
@@ -191,6 +196,13 @@ class GoalAwareRolloutTests(unittest.TestCase):
                             for step in row['trajectory']))
         self.assertTrue(all('recovery_target_error_m_estimated' in step
                             for step in row['trajectory']))
+        # An aborted V2 maneuver sets last_target=None: logs must encode null
+        # instead of attempting to call .tolist() on None.
+        aborted = [step for step in row['trajectory']
+                   if step['recovery_phase_after'] == 'aborted']
+        self.assertTrue(aborted)
+        self.assertTrue(all(step['recovery_target_xyz_m'] is None
+                            for step in aborted))
 
     def test_risk_gated_goal_aware_requires_stall(self):
         class ProgressEnv(FakeEnv):

@@ -1,0 +1,164 @@
+{
+  "source": "results/recovery_filter_test_20261129/all_models_stall2",
+  "protocol": "online shadow predictions logged during no-intervention closed-loop ManiSkill controller rollouts",
+  "label": "eventual episode non-success for the same rollout; not a fixed-horizon event",
+  "episode_count": 100,
+  "failed_episodes": 37,
+  "scored_steps": 1849,
+  "thresholds_from_validation_policy_selection": true,
+  "models": {
+    "current": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "current_tau_0.89",
+      "selected_threshold": 0.89,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7102094302094302,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6515476814844917,
+        0.7650002118583299
+      ],
+      "auprc": 0.7667206180202906,
+      "brier": 0.23232802476983827,
+      "f1": 0.45634266886326197
+    },
+    "temporal": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "temporal_tau_0.99",
+      "selected_threshold": 0.99,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.685923130923131,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6281948082927754,
+        0.7404859978189221
+      ],
+      "auprc": 0.7489406958112628,
+      "brier": 0.2969931328555486,
+      "f1": 0.5092592592592593
+    },
+    "temporal_rich": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "temporal_rich_tau_1",
+      "selected_threshold": 1.0,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7052170352170353,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6537222359303354,
+        0.7590131022030138
+      ],
+      "auprc": 0.764134146569468,
+      "brier": 0.29983110029428334,
+      "f1": 0.3333333333333333
+    },
+    "temporal_large": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "temporal_large_tau_1",
+      "selected_threshold": 1.0,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7195062595062595,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6601046619514169,
+        0.7751638961427345
+      ],
+      "auprc": 0.7764207061117305,
+      "brier": 0.3008515698652417,
+      "f1": 0.42078364565587734
+    },
+    "logistic_current": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "logistic_current_tau_0.95",
+      "selected_threshold": 0.95,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7093810693810694,
+      "auroc_episode_bootstrap_95_ci": [
+        0.65234504907356,
+        0.7618850217215539
+      ],
+      "auprc": 0.7654227872325297,
+      "brier": 0.2331543143435705,
+      "f1": 0.3920552677029361
+    },
+    "logistic_temporal": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "logistic_temporal_tau_0.5",
+      "selected_threshold": 0.5,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7154580554580555,
+      "auroc_episode_bootstrap_95_ci": [
+        0.659190948991507,
+        0.7686329963679275
+      ],
+      "auprc": 0.7715776554205489,
+      "brier": 0.22705716558092734,
+      "f1": 0.585499316005472
+    },
+    "random_forest_temporal": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "random_forest_temporal_tau_0.83",
+      "selected_threshold": 0.83,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7199145899145899,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6657768879956703,
+        0.773591800245478
+      ],
+      "auprc": 0.7777154731598723,
+      "brier": 0.21149730574610867,
+      "f1": 0.37653239929947463
+    },
+    "random_forest_rich": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "random_forest_rich_tau_0.73",
+      "selected_threshold": 0.73,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.7149023049023049,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6612887381539405,
+        0.7671189139670653
+      ],
+      "auprc": 0.777188404054604,
+      "brier": 0.21122410888595256,
+      "f1": 0.477124183006536
+    },
+    "arma": {
+      "scored_steps": 1849,
+      "positive_steps": 925,
+      "negative_steps": 924,
+      "selected_policy": "arma_tau_0.84",
+      "selected_threshold": 0.84,
+      "positive_episodes": 37,
+      "negative_episodes": 63,
+      "auroc": 0.698961038961039,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6413315355839181,
+        0.7613524930531833
+      ],
+      "auprc": 0.7609440938067703,
+      "brier": 0.23274172767307366,
+      "f1": 0.41391009329940626
+    }
+  }
+}

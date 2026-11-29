@@ -1,6 +1,56 @@
 # Measured results
 
-## All-model fixed-25-mm closed-loop comparison (newest)
+## Recovery-filter policy test: two stall confirmations (latest)
+
+This all-model test evaluates the recovery refinement in [`results/recovery_filter_test_20261129/`](../results/recovery_filter_test_20261129/). All outcomes are measured in actual ManiSkill `PushCube-v1` / SAPIEN CPU PhysX rollouts at fixed 25 mm pose-observation noise. Each episode uses a fresh environment. Validation seeds were 1001000–1001099; the locked test used matched seeds 1005000–1005099.
+
+The intervention resets the geometric controller to its approach stage and uses the mean of the latest three **noisy** cube/TCP pose samples during re-approach, until push stage or a 25-step cap. The stage/stall guard requires two stalled-window confirmations. No ground-truth simulator pose is used for prediction, gating, or recovery. The raw-pose logistic-temporal comparator uses the same threshold (0.50), gate, and seeds, but does not average pose samples.
+
+On validation, logistic temporal at threshold 0.50 succeeded on 80/100 episodes (5 rescues, 0 harms) versus 75/100 with no intervention, at 0.14 interventions per episode. The paired success change was +0.05 (95% episode-bootstrap interval +0.01 to +0.09). Three stall confirmations gave 79/100 at the same intervention rate. Thresholds 0.20–0.65 tied in the validation sweep; 0.50 was selected from that tie.
+
+| Predictor policy | Success | Failures | Rescued / harmed | Interventions/episode | Paired success change [95% CI] |
+|---|---:|---:|---:|---:|---:|
+| No intervention | 63/100 | 37 | -- | 0.00 | -- |
+| Current-state MLP, τ=0.89 | 69/100 | 31 | 6 / 0 | 0.19 | +0.06 [+0.02, +0.11] |
+| Temporal MLP, τ=0.99 | 69/100 | 31 | 6 / 0 | 0.21 | +0.06 [+0.02, +0.11] |
+| Rich temporal MLP, τ=1.00 | 68/100 | 32 | 5 / 0 | 0.17 | +0.05 [+0.01, +0.10] |
+| Large temporal MLP, τ=1.00 | 66/100 | 34 | 3 / 0 | 0.18 | +0.03 [+0.00, +0.07] |
+| Logistic current, τ=0.95 | 68/100 | 32 | 5 / 0 | 0.19 | +0.05 [+0.01, +0.09] |
+| Logistic temporal, τ=0.50 | 69/100 | 31 | 6 / 0 | 0.22 | +0.06 [+0.02, +0.11] |
+| Random Forest temporal, τ=0.83 | 69/100 | 31 | 6 / 0 | 0.18 | +0.06 [+0.02, +0.11] |
+| Random Forest rich, τ=0.73 | 69/100 | 31 | 6 / 0 | 0.20 | +0.06 [+0.02, +0.11] |
+| ARMA + logistic, τ=0.84 | 68/100 | 32 | 5 / 0 | 0.16 | +0.05 [+0.01, +0.10] |
+
+On the same test seeds, raw-pose logistic temporal succeeded on 67/100 (4 rescued, 0 harmed) at 0.22 interventions per episode. Filtered pose estimation improved success by +0.02 over raw re-approach; a paired bootstrap interval [-0.03, +0.08] includes zero. Thus filtering looks helpful but its incremental effect is uncertain.
+
+The locked logistic-temporal policy was then repeated on a second fresh cohort (seeds 1006000–1006099), with no further tuning. No intervention succeeded on 66/100; filtered logistic temporal succeeded on 70/100 (4 rescued, 0 harmed; 0.22 interventions/episode). The paired success change was +4 points (95% episode-bootstrap interval +1 to +8). This repeats the positive effect on a second independent test cohort: +6 points on 1005000–1005099 and +4 points on 1006000–1006099.
+
+The policies rescued different seed sets: their union was 10 episodes and their intersection was 2. Prediction metrics on 1,849 no-intervention score steps (37 failed, 63 successful episodes) had AUROC 0.686–0.720 with overlapping episode-bootstrap intervals. The large temporal MLP had the highest AUROC point estimate (0.720); logistic temporal had highest test F1 at its selected threshold (0.585). This is a fixed-noise, single-task, 100-seed result. Cost weights are illustrative. Cross-model threshold objectives differ: the logistic-temporal cutoff was selected on the larger closed-loop success sweep, while the other cutoffs came from the earlier episode-F1 validation. Treat model rankings as exploratory.
+
+Artifacts include [locked selection](../results/recovery_filter_test_20261129/locked_selection_stall2.json), [test summary](../results/recovery_filter_test_20261129/recovery_policy_summary.json), [policy table](../results/recovery_filter_test_20261129/all_models_stall2/closed_loop_policy_table.tex), [online prediction metrics](../results/recovery_filter_test_20261129/all_models_stall2/online_prediction_metrics.json), [raw comparator outcomes](../results/recovery_filter_test_20261129/raw_recovery_stall2/episode_results.jsonl), the [independent replication](../results/recovery_filter_test_20261129/logistic_temporal_replication/), and the [experiment README](../results/recovery_filter_test_20261129/README.md).
+
+## Previous all-model closed-loop test with validation-tuned cutoffs
+
+After the initial fixed-0.20 policy test showed identical outcomes, I selected model-specific risk cutoffs on the 30-episode validation cohort by maximizing episode-level F1 of eventual episode non-success. Cutoffs were locked before a new 100-seed matched test (999000–999099) at fixed 25 mm observation noise. The policy test uses the same stage/stall-guarded re-approach intervention as before.
+
+| Policy | Cutoff | Success | Failures | Interventions/episode | Mean steps | Mean illustrative cost | Paired success change [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No intervention | -- | 66/100 | 34 | 0.00 | 30.64 | 3.706 | -- |
+| Current MLP | 0.89 | 67/100 | 33 | 0.13 | 30.56 | 3.671 | +0.010 [0.000, 0.030] |
+| Temporal MLP | 0.99 | 67/100 | 33 | 0.14 | 30.56 | 3.676 | +0.010 [0.000, 0.030] |
+| Rich temporal MLP | 1.00 | 67/100 | 33 | 0.13 | 30.56 | 3.671 | +0.010 [0.000, 0.030] |
+| Large temporal MLP | 1.00 | 67/100 | 33 | 0.13 | 30.56 | 3.671 | +0.010 [0.000, 0.030] |
+| Logistic current | 0.95 | 67/100 | 33 | 0.14 | 30.56 | 3.676 | +0.010 [0.000, 0.030] |
+| Logistic temporal | 0.85 | 67/100 | 33 | 0.15 | 30.56 | 3.681 | +0.010 [0.000, 0.030] |
+| Random Forest temporal | 0.83 | 67/100 | 33 | 0.13 | 30.56 | 3.671 | +0.010 [0.000, 0.030] |
+| Random Forest rich | 0.73 | 67/100 | 33 | 0.13 | 30.56 | 3.671 | +0.010 [0.000, 0.030] |
+| ARMA + logistic | 0.84 | 67/100 | 33 | 0.14 | 30.56 | 3.676 | +0.010 [0.000, 0.030] |
+
+Every active policy rescued the same matched failure (seed 999028), and none harmed a baseline success. The paired interval touches zero, so this is a small, uncertain gain shared by the nine policies; it does not establish a distinct model-family advantage. Active arms had 13–15 interventions per 100 episodes. Mean illustrative cost fell slightly to 3.671–3.681 versus 3.706, but paired cost intervals include zero. The generated [policy table](../results/diagnostic_threshold_policy_test_20261128/test/closed_loop_policy_table.tex), [raw episode outcomes](../results/diagnostic_threshold_policy_test_20261128/test/episode_results.jsonl), [paired results](../results/diagnostic_threshold_policy_test_20261128/test/paired_results.json), and [run README](../results/diagnostic_threshold_policy_test_20261128/README.md) preserve the evidence.
+
+Online prediction scores in the no-intervention arm covered 1,796 eligible steps across 34 failed and 65 successful score-bearing episodes; one short successful episode terminated before the first eligible model window. AUROC ranged from 0.672 to 0.696, and the episode-bootstrap intervals overlap. The [online prediction table](../results/diagnostic_threshold_policy_test_20261128/test/online_prediction_table.tex) and [metrics JSON](../results/diagnostic_threshold_policy_test_20261128/test/online_prediction_metrics.json) were generated from this test's simulator logs.
+
+## Earlier all-model fixed-25-mm closed-loop comparison (fixed threshold)
 
 All nine predictor families were evaluated at the same fixed 25 mm observation-noise standard deviation. Thresholds were compared on 30 fresh validation episodes (seeds 997000–997029) using the shared candidates 0.20 and 0.50; validation selected 0.20 for every model's active candidate. The locked test used fresh matched seeds 998000–998099.
 
@@ -11,6 +61,32 @@ All nine predictor families were evaluated at the same fixed 25 mm observation-n
 | ARMA + logistic, tau=0.20 | 69/100 | 31 | 0.13 | 28.83 | 3.453 | +0.000 [0.000, 0.000] |
 
 The nine active policies each had 0 rescued and 0 harmed matched episodes; every arm therefore had the same 31 failures as the baseline. The point estimate is no success change, not evidence of an intervention benefit. Interventions increased illustrative mean cost by 0.060–0.065. The active-policy and no-intervention arms share seed range 998000–998099 and fixed noise, with trajectories free to diverge after an intervention. The generated [policy table](../results/high_noise_all_models_20261128/test_active_candidates/closed_loop_policy_table.tex) and [raw episode records](../results/high_noise_all_models_20261128/test_active_candidates/episode_results.jsonl) preserve the measurements.
+
+### Why did every model have the same success count?
+
+The policies did not have identical risk scores. Shadow-scoring the same 1,671 baseline state-steps at a diagnostic threshold of 0.50 produced 370–611 positive votes per model, and models disagreed on the action vote at 51.7% of those state-steps. But after the shared stage/stall guard and re-approach logic, their executed intervention sets were almost the same: the union covered 13 episodes, the intersection covered 12, and pairwise Jaccard overlap was 0.923–1.000. Each policy intervened only on baseline-failure episodes; all 12–13 treated episodes still failed. Thus the current evidence points to the decision guard and especially the shared recovery action as the bottleneck between model-score differences and task outcomes.
+
+Retraining alone is not the first fix: it may change votes, but cannot make an ineffective recovery rescue an episode. The next useful experiment is to diagnose and improve the existing re-approach maneuver on a separate set of actual failed 25 mm episodes, while keeping the maneuver within the same single intervention family. Then train or tune predictors on fixed-25-mm training episodes, use a broader threshold grid and adequate validation episodes to lock each policy (including no intervention), and rerun a fresh matched-seed test. Keep the test cohort untouched. This can reveal model-specific effects only if the validated maneuver can change outcomes and the validation-selected decision rules produce meaningfully different action sets; distinct effects are not guaranteed.
+
+The trigger overlap and vote-disagreement measurements are preserved in [the diagnostic JSON](../results/high_noise_all_models_20261128/test_active_candidates/intervention_overlap_analysis.json), generated by [`analyze_intervention_overlap.py`](../scripts/analyze_intervention_overlap.py).
+
+### Validation-tuned diagnostic cutoffs
+
+The fixed 0.50 cutoff was only a diagnostic convention, not a calibrated common operating point. I searched a 0.01-spaced grid from 0.00 to 1.00, maximizing **episode-level F1** on the 30 validation no-intervention rollouts (8 failures). For each episode, its diagnostic score is the maximum risk across eligible scored steps; the episode is flagged if that maximum crosses the cutoff. Ties prefer higher specificity, then a cutoff closer to 0.50. The selected model-specific cutoffs were locked before examining test metrics:
+
+| Model | Validation cutoff | Test F1 at locked cutoff | Test F1 at 0.50 | Test episodes flagged: locked / 0.50 |
+|---|---:|---:|---:|---:|
+| Current-state MLP | 0.89 | 0.712 | 0.541 | 28 / 80 |
+| Temporal MLP | 0.99 | 0.633 | 0.504 | 48 / 92 |
+| Rich temporal MLP | 1.00 | 0.694 | 0.508 | 18 / 91 |
+| Large temporal MLP | 1.00 | 0.680 | 0.512 | 19 / 90 |
+| Logistic, current | 0.95 | 0.679 | 0.579 | 22 / 76 |
+| Logistic, temporal | 0.85 | 0.700 | 0.602 | 29 / 72 |
+| Random Forest, temporal | 0.83 | 0.694 | 0.607 | 18 / 58 |
+| Random Forest, rich | 0.73 | 0.667 | 0.636 | 23 / 57 |
+| ARMA + logistic | 0.84 | 0.667 | 0.588 | 32 / 71 |
+
+At those validation-selected cutoffs, held-out F1 was higher for every model than at 0.50. On the same 1,671 test state-steps, model votes differed on 17.6% of steps at the model-specific cutoffs (versus 51.7% at 0.50); at the episode level, alert sets had 16 episodes in common and covered 59 in their union (versus 44 and 98 at 0.50). These are diagnostic predictions of **eventual episode outcome**, not intervention outcomes or fixed-horizon forecasts. They were subsequently tested as locked intervention thresholds on the fresh cohort at the top of this page; the +1-point success difference is uncertain and shared across all nine models. Validation has only 30 episodes and 8 failures, so cutoff estimates may be unstable. The full source is [the tuning JSON](../results/high_noise_all_models_20261128/test_active_candidates/diagnostic_threshold_tuning.json), reproducible with [`tune_diagnostic_thresholds.py`](../scripts/tune_diagnostic_thresholds.py).
 
 Online risk scores from the no-intervention arm cover 100 episodes (31 failed, 69 successful) and 1,671 scored steps. AUROC point estimates ranged from 0.664 to 0.734; Random Forest rich temporal was highest at 0.734 (episode-bootstrap 95% CI 0.672–0.799), with AUPRC 0.765 and Brier 0.203. The [online prediction table](../results/high_noise_all_models_20261128/test_active_candidates/online_prediction_table.tex) includes all nine models. These predictive metrics do not establish decision benefit; no model-triggered arm rescued a test failure.
 
@@ -35,7 +111,7 @@ The earlier `10 failed / 90 successful` count in the shadow-scoring section belo
 
 To address the low failure count in the mixed-noise active-policy cohort, we ran a separate **no-predictor, no-intervention** cohort with fixed 25 mm standard-deviation observation noise. On fresh ManiSkill/SAPIEN CPU-physics episodes (seeds 996000–996099), the unchanged geometric controller succeeded in **70/100 episodes and failed in 30/100**. Mean episode length was 29.64 control steps. The condition is within the existing training noise range (0, 5, 12, 25 mm), but fixes the maximum level for all episodes; it is intentionally harder than the mixed-noise cohort above.
 
-This independent no-predictor run is useful for seeing how outcomes vary by seed even at the same fixed noise. The matched all-model test uses fresh seeds 998000–998099 and its own baseline (69/100 successes, 31 failures); do not compare active arms against the separate 70/30 count. Artifacts: [configuration](../results/no_predictor_sigma25_20261128/configuration.json), [measured metrics](../results/no_predictor_sigma25_20261128/decision_metrics.json), and [episode-level outcomes](../results/no_predictor_sigma25_20261128/episode_results.jsonl).
+This independent no-predictor run is useful for seeing how outcomes vary by seed even at the same fixed noise. The newest matched policy test uses seeds 999000–999099 and its own baseline (66/100 successes, 34 failures); do not compare active arms against this separate 70/30 count. Artifacts: [configuration](../results/no_predictor_sigma25_20261128/configuration.json), [measured metrics](../results/no_predictor_sigma25_20261128/decision_metrics.json), and [episode-level outcomes](../results/no_predictor_sigma25_20261128/episode_results.jsonl).
 
 The earlier standalone [challenge-only table](../results/no_predictor_sigma25_20261128/baseline_summary_table.tex) is retained as a run artifact. The final report's Table 2 now uses the matched all-model test at fixed 25 mm noise.
 

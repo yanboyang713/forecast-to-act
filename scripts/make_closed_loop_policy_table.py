@@ -12,6 +12,8 @@ def main():
     ap.add_argument('--selection', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--label', default='tab:closed-loop-policies')
+    ap.add_argument('--selection-description', default='policies selected on validation rollouts by success rate; validation cost and intervention count break ties',
+                    help='Accurate description of how the displayed policy thresholds were selected')
     ap.add_argument('--noise-mm', type=float, help='Fixed observation-noise level for this cohort')
     ap.add_argument('--seed-base', type=int, help='First matched test seed')
     args = ap.parse_args()
@@ -51,7 +53,7 @@ def main():
     if args.seed_base is not None:
         cohort += f" Matched test seeds: {args.seed_base}--{args.seed_base + episodes - 1}."
     text = [r'\begin{table*}[t]', r'\centering', r'\scriptsize',
-            rf'\caption{{Closed-loop ManiSkill test outcomes for policies selected on validation rollouts by success rate; validation cost and intervention count break ties.{cohort} Confidence intervals are paired episode bootstraps versus no intervention. Cost weights are illustrative.}}',
+            rf'\caption{{Closed-loop ManiSkill test outcomes for {args.selection_description}.{cohort} Confidence intervals are paired episode bootstraps versus no intervention. Cost weights are illustrative.}}',
             rf'\label{{{args.label}}}', r'\resizebox{\textwidth}{!}{%',
             r'\begin{tabular}{lrrrlrrr}', r'\toprule',
             r'Model & Selected $\tau$ & Success & Failures & $\Delta$ success [95\% CI] & Interventions/ep. & Mean steps & Mean cost \\',

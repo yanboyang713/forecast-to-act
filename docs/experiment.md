@@ -31,11 +31,36 @@ The fixed-25-mm no-predictor challenge baseline is reproduced with:
   --out results/no_predictor_sigma25_20261128
 ```
 
-It measured 70/100 successes and 30/100 failures. This is a separate fixed-noise seed cohort, not the baseline arm for the matched all-model test (which had 69 successes and 31 failures on seeds 998000–998099). See [the challenge run record](../results/no_predictor_sigma25_20261128/README.md) and [matched all-model results](results.md#all-model-fixed-25-mm-closed-loop-comparison).
+It measured 70/100 successes and 30/100 failures. This is an independent fixed-noise seed cohort, not the baseline arm for the newest matched policy test (66 successes and 34 failures on seeds 999000–999099). See [the challenge run record](../results/no_predictor_sigma25_20261128/README.md) and [latest matched all-model results](results.md#new-all-model-closed-loop-test-with-validation-tuned-cutoffs-latest).
 
-## All-model fixed-noise policy comparison
+## Latest: diagnostic-F1 cutoffs in closed-loop policies
 
-The completed all-model comparison evaluates the current, temporal, rich temporal, and large temporal MLPs; current and temporal logistic models; temporal and rich Random Forests; and ARMA. All nine active candidates and the no-intervention reference were tested on matched seeds at fixed 25 mm observation noise. Validation candidates were $τ=0.20$ and $0.50$ on seeds 997000–997029; the locked test used seeds 998000–998099. The primary selector's no-intervention choices are retained, and `make_active_probe_selection.py` separately locks each model's best active validation candidate for the efficacy comparison.
+The diagnostic cutoff search uses 30 validation no-intervention simulator episodes (seeds 997000–997029) and selects per-model thresholds by episode-level F1, where each episode score is its maximum online risk over eligible steps. The resulting thresholds are locked in `results/diagnostic_threshold_policy_test_20261128/selected_policies.json`; the fresh matched test uses seeds 999000–999099 at fixed 25 mm noise.
+
+Regenerate the selection and run the test with:
+
+```bash
+.venv/bin/python scripts/tune_diagnostic_thresholds.py \
+  --validation results/high_noise_all_models_20261128/validation \\
+  --test results/high_noise_all_models_20261128/test_active_candidates \\
+  --out results/high_noise_all_models_20261128/test_active_candidates/diagnostic_threshold_tuning.json
+
+.venv/bin/python scripts/make_diagnostic_policy_selection.py \
+  --diagnostics results/high_noise_all_models_20261128/test_active_candidates/diagnostic_threshold_tuning.json \\
+  --out results/diagnostic_threshold_policy_test_20261128/selected_policies.json
+
+.venv/bin/python forecast_extensions.py test \
+  --models results/no_predictor_sigma25_20261128/models \\
+  --selection results/diagnostic_threshold_policy_test_20261128/selected_policies.json \\
+  --out results/diagnostic_threshold_policy_test_20261128/test \\
+  --episodes 100 --seed-base 999000 --noise-mm 25
+```
+
+The cohort had 66/100 no-intervention successes; all nine active policies had 67/100 successes, each rescuing the same episode and harming none. The paired interval [0.000, 0.030] touches no improvement. See the [run README](../results/diagnostic_threshold_policy_test_20261128/).
+
+## Earlier shared-threshold fixed-noise policy comparison
+
+This original shared-threshold comparison evaluated all nine active candidates and the no-intervention reference at fixed 25 mm noise. Validation candidates were $τ=0.20$ and $0.50$ on seeds 997000–997029; the locked test used seeds 998000–998099. The active candidates were separately selected on validation for efficacy analysis.
 
 Reproduce the fixed-noise validation, selection, and test with:
 

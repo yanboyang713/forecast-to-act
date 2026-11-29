@@ -1,0 +1,310 @@
+{
+  "selection_protocol": {
+    "label": "eventual episode non-success in no-intervention simulator rollouts",
+    "score_aggregation": "maximum online risk over eligible scored steps in each episode",
+    "threshold_objective": "episode-level F1 on validation episodes",
+    "threshold_grid": {
+      "start": 0.0,
+      "stop": 1.0,
+      "step": 0.01
+    },
+    "tie_break": "higher specificity, then threshold closest to 0.50",
+    "test_use": "locked diagnostic evaluation only; no tuning on test outcomes",
+    "not_policy_tuning": true
+  },
+  "validation_episodes": 30,
+  "validation_failures": 8,
+  "test_episodes": 100,
+  "test_failures": 31,
+  "models": {
+    "current": {
+      "threshold_selected_on_validation": 0.89,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.7368421052631579,
+      "validation_counts_tp_fp_fn_tn": [
+        7,
+        4,
+        1,
+        18
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.7118644067796611,
+      "test_counts_tp_fp_fn_tn": [
+        21,
+        7,
+        10,
+        62
+      ],
+      "test_episodes_flagged_at_locked_threshold": 28,
+      "test_f1_at_fixed_0_50": 0.5405405405405406,
+      "test_episodes_flagged_at_fixed_0_50": 80
+    },
+    "temporal": {
+      "threshold_selected_on_validation": 0.99,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.7272727272727273,
+      "validation_counts_tp_fp_fn_tn": [
+        8,
+        6,
+        0,
+        16
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.6329113924050633,
+      "test_counts_tp_fp_fn_tn": [
+        25,
+        23,
+        6,
+        46
+      ],
+      "test_episodes_flagged_at_locked_threshold": 48,
+      "test_f1_at_fixed_0_50": 0.5040650406504065,
+      "test_episodes_flagged_at_fixed_0_50": 92
+    },
+    "temporal_rich": {
+      "threshold_selected_on_validation": 1.0,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.6666666666666666,
+      "validation_counts_tp_fp_fn_tn": [
+        4,
+        0,
+        4,
+        22
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.6938775510204082,
+      "test_counts_tp_fp_fn_tn": [
+        17,
+        1,
+        14,
+        68
+      ],
+      "test_episodes_flagged_at_locked_threshold": 18,
+      "test_f1_at_fixed_0_50": 0.5081967213114754,
+      "test_episodes_flagged_at_fixed_0_50": 91
+    },
+    "temporal_large": {
+      "threshold_selected_on_validation": 1.0,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.7999999999999999,
+      "validation_counts_tp_fp_fn_tn": [
+        6,
+        1,
+        2,
+        21
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.6799999999999999,
+      "test_counts_tp_fp_fn_tn": [
+        17,
+        2,
+        14,
+        67
+      ],
+      "test_episodes_flagged_at_locked_threshold": 19,
+      "test_f1_at_fixed_0_50": 0.512396694214876,
+      "test_episodes_flagged_at_fixed_0_50": 90
+    },
+    "logistic_current": {
+      "threshold_selected_on_validation": 0.95,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.7692307692307693,
+      "validation_counts_tp_fp_fn_tn": [
+        5,
+        0,
+        3,
+        22
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.679245283018868,
+      "test_counts_tp_fp_fn_tn": [
+        18,
+        4,
+        13,
+        65
+      ],
+      "test_episodes_flagged_at_locked_threshold": 22,
+      "test_f1_at_fixed_0_50": 0.5794392523364486,
+      "test_episodes_flagged_at_fixed_0_50": 76
+    },
+    "logistic_temporal": {
+      "threshold_selected_on_validation": 0.85,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.8421052631578948,
+      "validation_counts_tp_fp_fn_tn": [
+        8,
+        3,
+        0,
+        19
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.7,
+      "test_counts_tp_fp_fn_tn": [
+        21,
+        8,
+        10,
+        61
+      ],
+      "test_episodes_flagged_at_locked_threshold": 29,
+      "test_f1_at_fixed_0_50": 0.6019417475728156,
+      "test_episodes_flagged_at_fixed_0_50": 72
+    },
+    "random_forest_temporal": {
+      "threshold_selected_on_validation": 0.83,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.7999999999999999,
+      "validation_counts_tp_fp_fn_tn": [
+        6,
+        1,
+        2,
+        21
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.6938775510204082,
+      "test_counts_tp_fp_fn_tn": [
+        17,
+        1,
+        14,
+        68
+      ],
+      "test_episodes_flagged_at_locked_threshold": 18,
+      "test_f1_at_fixed_0_50": 0.6067415730337079,
+      "test_episodes_flagged_at_fixed_0_50": 58
+    },
+    "random_forest_rich": {
+      "threshold_selected_on_validation": 0.73,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.823529411764706,
+      "validation_counts_tp_fp_fn_tn": [
+        7,
+        2,
+        1,
+        20
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.6666666666666667,
+      "test_counts_tp_fp_fn_tn": [
+        18,
+        5,
+        13,
+        64
+      ],
+      "test_episodes_flagged_at_locked_threshold": 23,
+      "test_f1_at_fixed_0_50": 0.6363636363636364,
+      "test_episodes_flagged_at_fixed_0_50": 57
+    },
+    "arma": {
+      "threshold_selected_on_validation": 0.84,
+      "validation_episodes": 30,
+      "validation_failures": 8,
+      "validation_f1_at_selected_threshold": 0.7368421052631579,
+      "validation_counts_tp_fp_fn_tn": [
+        7,
+        4,
+        1,
+        18
+      ],
+      "test_episodes": 100,
+      "test_failures": 31,
+      "test_f1_at_locked_threshold": 0.6666666666666667,
+      "test_counts_tp_fp_fn_tn": [
+        21,
+        11,
+        10,
+        58
+      ],
+      "test_episodes_flagged_at_locked_threshold": 32,
+      "test_f1_at_fixed_0_50": 0.5882352941176471,
+      "test_episodes_flagged_at_fixed_0_50": 71
+    }
+  },
+  "test_shadow_vote_comparison": {
+    "fixed_0_50": {
+      "shared_state_steps": 1671,
+      "different_action_rate": 0.5170556552962298,
+      "states_with_disagreement": 864,
+      "intervene_votes_by_model": {
+        "current": 456,
+        "temporal": 597,
+        "temporal_rich": 611,
+        "temporal_large": 552,
+        "logistic_current": 440,
+        "logistic_temporal": 437,
+        "random_forest_temporal": 370,
+        "random_forest_rich": 378,
+        "arma": 454
+      }
+    },
+    "validation_tuned_model_specific_cutoffs": {
+      "shared_state_steps": 1671,
+      "different_action_rate": 0.17594254937163376,
+      "states_with_disagreement": 294,
+      "intervene_votes_by_model": {
+        "current": 263,
+        "temporal": 277,
+        "temporal_rich": 152,
+        "temporal_large": 187,
+        "logistic_current": 212,
+        "logistic_temporal": 279,
+        "random_forest_temporal": 166,
+        "random_forest_rich": 227,
+        "arma": 245
+      }
+    }
+  },
+  "test_episode_alert_overlap": {
+    "fixed_0_50": {
+      "episodes_flagged_by_model": {
+        "current": 80,
+        "temporal": 92,
+        "temporal_rich": 91,
+        "temporal_large": 90,
+        "logistic_current": 76,
+        "logistic_temporal": 72,
+        "random_forest_temporal": 58,
+        "random_forest_rich": 57,
+        "arma": 71
+      },
+      "episode_alert_intersection": 44,
+      "episode_alert_union": 98,
+      "pairwise_episode_alert_jaccard_min": 0.5851063829787234,
+      "pairwise_episode_alert_jaccard_max": 0.9263157894736842,
+      "definition": "flag an episode if any eligible no-intervention score crosses that model's cutoff"
+    },
+    "validation_tuned_model_specific_cutoffs": {
+      "episodes_flagged_by_model": {
+        "current": 28,
+        "temporal": 48,
+        "temporal_rich": 18,
+        "temporal_large": 19,
+        "logistic_current": 22,
+        "logistic_temporal": 29,
+        "random_forest_temporal": 18,
+        "random_forest_rich": 23,
+        "arma": 32
+      },
+      "episode_alert_intersection": 16,
+      "episode_alert_union": 59,
+      "pairwise_episode_alert_jaccard_min": 0.3469387755102041,
+      "pairwise_episode_alert_jaccard_max": 0.85,
+      "definition": "flag an episode if any eligible no-intervention score crosses that model's cutoff"
+    }
+  },
+  "caveat": "Validation includes only 30 episodes, so selected cutoffs may be unstable. Test metrics are held out and must not be used to revise these thresholds."
+}

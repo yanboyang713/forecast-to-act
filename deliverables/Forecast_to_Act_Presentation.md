@@ -66,77 +66,83 @@ Every predictor generates online scores from observations during its simulator r
 
 # Closed-loop experiment design
 
-1. Compare thresholds 0.20 and 0.50 on fresh validation episodes at fixed 25 mm observation noise (seeds 997000–997029).
-2. Lock each model's best active candidate; the selected threshold was 0.20 for all nine models.
-3. Evaluate the no-intervention arm and nine active policies on matched test seeds 998000–998099, also at fixed 25 mm noise.
-4. Record success, failures, online risk scores, interventions, and paired rescue/harm outcomes.
+1. Validate recovery using actual simulator episodes at fixed 25 mm observation noise.
+2. Use two stalled-window confirmations and average the latest three noisy cube/TCP pose samples during the reset approach.
+3. Select logistic-temporal threshold 0.50 on 100 validation episodes; lock all model cutoffs before test.
+4. Evaluate no intervention and all nine predictor policies on fresh matched test seeds 1005000–1005099.
 
-The test rollout is not used to select thresholds. Shared reset seeds do not imply identical later trajectories once policies intervene.
+The test outcomes are not used to tune policies. Shared reset seeds do not imply identical later trajectories after intervention.
 
 ---
 
-# All-model test at fixed 25 mm noise
+# Recovery-filter test: closed-loop outcomes
 
-Fresh ManiSkill/SAPIEN rollouts on matched seeds 998000–998099. Each model uses the same noisy-observation re-approach intervention with the stage/stall guard. Thresholds were selected on separate fixed-noise validation episodes.
+The re-approach intervention resets the geometric controller and averages the latest three **noisy** cube/TCP pose samples until push stage, up to 25 approach steps. The stage/stall guard requires two stalled-window confirmations.
 
-| Policy | Success | Failures | Interventions | Mean cost |
+| Predictor policy | Success | Failures | Rescued / harmed | Interventions/episode |
 |---|---:|---:|---:|---:|
-| No intervention | 69/100 | 31 | 0 | 3.388 |
-| Each of 8 MLP/logistic/Random Forest policies | 69/100 | 31 | 12–13 | 3.448–3.453 |
-| ARMA + logistic | 69/100 | 31 | 13 | 3.453 |
+| No intervention | 63/100 | 37 | -- | 0.00 |
+| Current-state MLP, τ=0.89 | 69/100 | 31 | 6 / 0 | 0.19 |
+| Temporal MLP, τ=0.99 | 69/100 | 31 | 6 / 0 | 0.21 |
+| Rich temporal MLP, τ=1.00 | 68/100 | 32 | 5 / 0 | 0.17 |
+| Large temporal MLP, τ=1.00 | 66/100 | 34 | 3 / 0 | 0.18 |
+| Logistic current, τ=0.95 | 68/100 | 32 | 5 / 0 | 0.19 |
+| Logistic temporal, τ=0.50 | 69/100 | 31 | 6 / 0 | 0.22 |
+| Random Forest temporal, τ=0.83 | 69/100 | 31 | 6 / 0 | 0.18 |
+| Random Forest rich, τ=0.73 | 69/100 | 31 | 6 / 0 | 0.20 |
+| ARMA + logistic, τ=0.84 | 68/100 | 32 | 5 / 0 | 0.16 |
 
-No active policy rescued or harmed a matched episode. Each model-triggered arm had the same 31 failures as the baseline and added interventions, increasing illustrative cost. This test shows no success improvement from the current trigger and re-approach maneuver.
+Five policies improved success by 6 points (paired 95% CI +2 to +11); three improved by 5 points (+1 to +10); large temporal improved by 3 points (0 to +7). None harmed a baseline success. Policies rescued different seeds: the union was 10 episodes, with 2 rescued by all nine.
 
-Illustrative costs use 10 per failure, 0.5 per intervention, and 0.01 per control step.
-
----
-
-# Online prediction scores at fixed 25 mm noise
-
-All nine predictors emitted online scores on the no-intervention arm (100 episodes: 31 failed, 69 successful; 1,671 eligible steps).
-
-| Predictor | AUROC (episode-bootstrap 95% CI) | AUPRC | Brier |
-|---|---:|---:|---:|
-| Current-state MLP | 0.698 (0.627–0.765) | 0.730 | 0.230 |
-| Temporal / rich / large MLP | 0.664 / 0.679 / 0.693 | 0.703 / 0.712 / 0.718 | 0.298 / 0.307 / 0.309 |
-| Logistic current / temporal | 0.714 / 0.723 | 0.754 / 0.759 | 0.217 / 0.214 |
-| Random Forest temporal / rich | 0.729 / **0.734** | 0.762 / **0.765** | 0.204 / **0.203** |
-| ARMA + logistic | 0.702 (0.634–0.771) | 0.736 | 0.223 |
-
-Random Forest rich temporal has the highest point estimates; episode-bootstrap intervals overlap. This is exploratory evidence from 31 failures in one cohort, not proof that traditional methods generally outperform MLPs.
+On the same seeds, raw-pose logistic temporal succeeded on 67/100 (4 rescued, 0 harmed). Filtered recovery reached 69/100 at the same intervention rate. The filter's +2-point advantage over raw re-approach has a paired 95% interval of −3 to +8, so that incremental effect is uncertain.
 
 ---
 
-# ARMA closed-loop result
+# Online prediction scores
 
-ARMA(1,1) forecasts the seven observed channels from the past six observations. A logistic head maps forecast values and innovation scales to failure risk. Order and regularization were selected using training-only, episode-grouped cross-validation.
+The no-intervention arm had 37 failures, 63 successes, and 1,849 scored steps. AUROC intervals resample episodes.
 
-| Policy | Success | Failures | Interventions |
+| Predictor | AUROC (95% CI) | AUPRC | Brier |
 |---|---:|---:|---:|
-| No intervention | 69/100 | 31 | 0 |
-| ARMA + logistic, $\tau=0.20$ | 69/100 | 31 | 13 |
+| Current-state MLP | 0.710 (0.652–0.765) | 0.767 | 0.232 |
+| Temporal / rich / large MLP | 0.686 / 0.705 / **0.720** | 0.749 / 0.764 / 0.776 | 0.297 / 0.300 / 0.301 |
+| Logistic current / temporal | 0.709 / 0.715 | 0.765 / 0.772 | 0.233 / 0.227 |
+| Random Forest temporal / rich | **0.720** / 0.715 | 0.778 / 0.777 | **0.211** / 0.211 |
+| ARMA + logistic | 0.699 (0.641–0.761) | 0.761 | 0.233 |
 
-The ARMA policy rescued or harmed no matched episode in the fixed-noise test; its paired success difference was zero.
+Prediction ranking does not establish which policy will rescue a failure. The episode-bootstrap intervals overlap.
 
-On the no-intervention arm, online ARMA scores had AUROC 0.702 (95% episode-bootstrap CI 0.634–0.771), AUPRC 0.736, and Brier 0.223.
+---
+
+# Validation and limitations
+
+Logistic temporal succeeded on 80/100 validation episodes versus 75/100 without intervention (five rescues, no harms; 0.14 interventions per episode). It succeeded on 69/100 versus 63/100 in the first test (+6 points; 95% CI +2 to +11), then 70/100 versus 66/100 in a second fresh test (+4 points; 95% CI +1 to +8). This is a repeated result from one simulator task and one model-training split, not a physical-robot safety claim.
+
+The logistic-temporal threshold was selected on a larger closed-loop success sweep; other model cutoffs came from an earlier episode-F1 search. Cross-model rankings are therefore exploratory. Illustrative cost weights are 10 per failure, 0.5 per intervention, and 0.01 per control step.
+
+---
+
+# Earlier standalone ARMA result
+
+On a separate mixed-noise test cohort (seeds 994000–994099), no intervention succeeded on 87/100 episodes and ARMA(1,1)+logistic at τ=0.20 succeeded on 88/100. It rescued one failure; the paired interval included no change. This older result uses different seeds and noise conditions, so do not compare its success rate directly with the fixed-25-mm test above.
 
 ---
 
 # How to interpret the results
 
-- A predictor can rank risk well and still trigger too often.
-- All nine active policies had no change in success and increased intervention count in the fixed-noise test.
-- Report paired uncertainty intervals, intervention counts, and execution cost beside success rate.
-- The current intervention is controller re-approach using noisy observations; privileged oracle sensing is a separate diagnostic, not a deployable recovery method.
+- The fixed-25-mm filtered policies reduced test failures from 37 to 31–34 per 100 episodes.
+- Intervention rates were 0.16–0.22 per episode; no policy harmed a baseline success in this test.
+- Model policies rescued different seeds, but model-ranking uncertainty and threshold-selection differences remain.
+- The recovery is simulator-tested only; it has not been validated on physical robot hardware.
 
 ---
 
 # Takeaway and next steps
 
-- The experiment tests predictors as part of a live simulator control loop.
-- Traditional methods are included as tuned baselines against the MLP family.
-- Conclusions must follow the locked closed-loop test results, including null or adverse outcomes.
-- Next: improve the recovery action and test it on fresh high-noise cohorts; repeat training across seeds before drawing model-family conclusions.
+- A risk-triggered, filtered re-approach improved success on both validation and fresh test cohorts.
+- The best tested policies rescued six of 37 baseline failures, with no observed harms.
+- Repeat on larger independent cohorts and align each model's threshold-selection objective before making model-family claims.
+- Keep the fixed-horizon failure label, censoring rules, and deployment costs explicit in future experiments.
 
 ---
 

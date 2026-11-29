@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.20)  28 NOV 2026 18:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.20)  29 NOV 2026 02:39
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -546,10 +546,21 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
-/enc/dvips/base/8r.enc}] [2]
-(../results/closed_loop_primary_20261128/shadow_online/online_prediction_table.
-tex) (../results/guard_comparison_table.tex [3]) [4]
-(./Forecast_to_Act_Project_Milestone.bbl) [5
+/enc/dvips/base/8r.enc}]
+Underfull \vbox (badness 2452) has occurred while \output is active []
+
+ [2]
+(../results/recovery_filter_test_20261129/all_models_stall2/online_prediction_t
+able.tex)
+(../results/recovery_filter_test_20261129/all_models_stall2/closed_loop_policy_
+table.tex)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3]
+Underfull \vbox (badness 5245) has occurred while \output is active []
+
+ [4]
+[5] (./Forecast_to_Act_Project_Milestone.bbl) [6
 
 ]
 (./Forecast_to_Act_Project_Milestone.aux)
@@ -562,28 +573,26 @@ ot changed.
 (rerunfilecheck)             Checksum: 9C827F62EBAAA6EB6B045F7849EDF429;1017.
  ) 
 Here is how much of TeX's memory you used:
- 13274 strings out of 467525
- 203623 string characters out of 5425860
- 659470 words of memory out of 5000000
- 41818 multiletter control sequences out of 15000+600000
- 649856 words of font info for 177 fonts, out of 8000000 for 9000
+ 13284 strings out of 467525
+ 204039 string characters out of 5425860
+ 670600 words of memory out of 5000000
+ 41822 multiletter control sequences out of 15000+600000
+ 651560 words of font info for 181 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,9n,93p,1030b,496s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,10n,93p,1114b,464s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/font
-s/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
-7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/shar
-e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texmf-dist/fonts/type1/pub
-lic/amsfonts/symbols/msbm10.pfb></usr/share/texmf-dist/fonts/type1/urw/times/ut
-mb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
-xmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Forecast_to_Act_Project_Milestone.pdf (5 pages, 145360 bytes)
+s/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
+10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/s
+hare/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texm
+f-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/
+times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Forecast_to_Act_Project_Milestone.pdf (6 pages, 132060 bytes)
 .
 PDF statistics:
- 153 PDF objects out of 1000 (max. 8388607)
- 120 compressed objects within 2 object streams
- 28 named destinations out of 1000 (max. 500000)
- 31809 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 148 PDF objects out of 1000 (max. 8388607)
+ 118 compressed objects within 2 object streams
+ 29 named destinations out of 1000 (max. 500000)
+ 35905 words of extra memory for PDF output out of 42996 (max. 10000000)
 

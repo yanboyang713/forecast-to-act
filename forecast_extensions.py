@@ -353,6 +353,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 min_push_steps=DEFAULT_MIN_PUSH_STEPS,
                 stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
                 retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M,
+                recovery_estimator='raw',
                 fixed_noise_mm=None):
     """Run actual simulator trajectory using upstream controller and pose features.
 
@@ -385,6 +386,15 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         raise ValueError('stage_stall_guard only applies to reapproach intervention')
     if fixed_noise_mm is not None and fixed_noise_mm < 0:
         raise ValueError('fixed_noise_mm must be nonnegative')
+    recovery_windows = {'raw': 1, 'mean3': 3, 'mean5': 5,
+                        'mean3_until_push': 3, 'mean5_until_push': 5,
+                        'mean3_until_push_plus5': 3,
+                        'mean3_until_push_plus10': 3}
+    recovery_until_push = '_until_push' in recovery_estimator
+    recovery_push_steps = (5 if recovery_estimator.endswith('_plus5') else
+                           10 if recovery_estimator.endswith('_plus10') else 0)
+    if recovery_estimator not in recovery_windows:
+        raise ValueError(f'Unknown recovery estimator: {recovery_estimator}')
     noise = (core.sample_noise(seed) if fixed_noise_mm is None
              else float(fixed_noise_mm) / 1000.0)
     sensing_rng = np.random.default_rng(seed + 9173)
@@ -392,7 +402,10 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     obs, _ = env.reset(seed=int(seed))
     controller = core.PushController()
     hist = deque(maxlen=window)
+    recent_poses = deque(maxlen=recovery_windows[recovery_estimator])
     active = 0
+    recovery_steps_remaining = 0
+    recovery_push_steps_remaining = 0
     n_interventions = 0
     decisions = []
     trajectory = []  # Only populated for requested diagnostic seeds.
@@ -408,6 +421,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         cube, goal, tcp = core.poses(obs)
         measurement_error = sensing_rng.normal(0, noise, (2, 3))
         noisy_cube, noisy_tcp = cube + measurement_error[0], tcp + measurement_error[1]
+        recent_poses.append((noisy_cube.copy(), noisy_tcp.copy()))
         hist.append(core.features(noisy_cube, goal, noisy_tcp))
         stage_before = int(controller.stage)
         active_before = int(active)
@@ -473,6 +487,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                     push_stage_steps = 0
                     stalled_windows = 0
                 controller.stage = 0
+                if recovery_until_push:
+                    recovery_steps_remaining = 25
                 action = 'reapproach'
             elif intervention == 'oracle_reapproach':
                 # Diagnostic upper bound: use ground-truth pose inputs while
@@ -503,11 +519,26 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                                   k: ('intervene' if v >= .5 else 'continue')
                                   for k, v in scores.items()},
                               'action': action, 'stage_after_decision': stage_after_decision})
-        # Crucial: reapproach uses noisy positions; oracle only in reference arm.
-        use_cube, use_tcp = (cube, tcp) if intervention == 'oracle' and active > 0 else (noisy_cube, noisy_tcp)
+        # Recovery pose estimators use only current and past noisy observations.
+        # Oracle uses clean poses solely for a privileged diagnostic reference.
+        if intervention == 'oracle' and active > 0:
+            use_cube, use_tcp = cube, tcp
+        elif (active > 0 or recovery_steps_remaining > 0 or recovery_push_steps_remaining > 0) and recovery_estimator != 'raw':
+            use_cube = np.mean([pose[0] for pose in recent_poses], axis=0)
+            use_tcp = np.mean([pose[1] for pose in recent_poses], axis=0)
+        else:
+            use_cube, use_tcp = noisy_cube, noisy_tcp
         cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
         stage_after_action = int(controller.stage)
         obs, _, terminated, truncated, info = env.step(cmd)
+        if recovery_steps_remaining > 0:
+            if stage_after_action == 1:
+                recovery_steps_remaining = 0
+                recovery_push_steps_remaining = recovery_push_steps
+            else:
+                recovery_steps_remaining -= 1
+        elif recovery_push_steps_remaining > 0:
+            recovery_push_steps_remaining -= 1
         steps = t + 1
         success = core.scalar(info.get('success', False))
         if trace:
@@ -569,6 +600,7 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
                       min_push_steps=DEFAULT_MIN_PUSH_STEPS,
                       stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
                       retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M,
+                      recovery_estimator='raw',
                       fixed_noise_mm=None):
     """Use same seeds/noise assignment for every policy; no claims of state-wise
     counterfactual effect once policies diverge in physical state.
@@ -609,6 +641,7 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
                                   min_push_steps=min_push_steps,
                                   stall_confirmations=stall_confirmations,
                                   retry_improvement_m=retry_improvement_m,
+                                  recovery_estimator=recovery_estimator,
                                   fixed_noise_mm=fixed_noise_mm,
                                   trace=(trace_all or seed in trace_seeds))
             finally:
@@ -635,7 +668,8 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
                 'decision_rule': decision_rule, 'near_goal_m': near_goal_m,
                 'min_progress_m': min_progress_m, 'stall_epsilon_m': stall_epsilon_m,
                 'min_push_steps': min_push_steps, 'stall_confirmations': stall_confirmations,
-                'retry_improvement_m': retry_improvement_m}
+                'retry_improvement_m': retry_improvement_m,
+                'recovery_estimator': recovery_estimator}
         summaries[name]['fixed_observation_noise_mm'] = fixed_noise_mm
         print(name, summaries[name], flush=True)
     return summaries, all_records, all_decisions
@@ -787,6 +821,11 @@ def main():
     ev.add_argument('--min-push-steps', type=int, default=DEFAULT_MIN_PUSH_STEPS)
     ev.add_argument('--stall-confirmations', type=int, default=DEFAULT_STALL_CONFIRMATIONS)
     ev.add_argument('--retry-improvement-m', type=float, default=DEFAULT_RETRY_IMPROVEMENT_M)
+    ev.add_argument('--recovery-estimator',
+                    choices=['raw', 'mean3', 'mean5', 'mean3_until_push', 'mean5_until_push',
+                             'mean3_until_push_plus5', 'mean3_until_push_plus10'],
+                    default='raw',
+                    help='Past-noisy-pose mean used during recovery; until_push lasts until the controller reaches push stage')
     ev.add_argument('--noise-mm', type=float,
                     help='Use a fixed episode observation-noise standard deviation (mm) instead of the seed-sampled mix')
     ev.add_argument('--trace-seeds', type=int, nargs='*', default=[])
@@ -850,6 +889,7 @@ def main():
             stall_epsilon_m=args.stall_epsilon_m, min_push_steps=args.min_push_steps,
             stall_confirmations=args.stall_confirmations,
             retry_improvement_m=args.retry_improvement_m,
+            recovery_estimator=args.recovery_estimator,
             fixed_noise_mm=args.noise_mm,
             trace_seeds=args.trace_seeds, trace_all=args.trace_all)
         save_rollouts(args.out, summaries, records, decisions)
@@ -863,6 +903,7 @@ def main():
             'min_push_steps':args.min_push_steps,
             'stall_confirmations':args.stall_confirmations,
             'retry_improvement_m':args.retry_improvement_m,
+            'recovery_estimator':args.recovery_estimator,
             'fixed_observation_noise_mm':args.noise_mm,
             'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'calibrators':args.calibrators, 'thresholds':args.thresholds,
@@ -914,12 +955,14 @@ def main():
                     x.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
                     x.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
                     x.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+                    x.get('recovery_estimator', 'raw'),
                     x.get('fixed_observation_noise_mm'))
                    for x in metrics.values()}
         if len(configs) != 1:
             raise ValueError('Expected identical intervention/variant/decision rule and guard parameters')
         (intervention, variant, rule, near_goal_m, min_progress_m, stall_epsilon_m,
-         min_push_steps, stall_confirmations, retry_improvement_m, fixed_noise_mm) = next(iter(configs))
+         min_push_steps, stall_confirmations, retry_improvement_m,
+         recovery_estimator, fixed_noise_mm) = next(iter(configs))
         dump_json(args.out, {'selected':chosen,'models':available_modes,
                              'env_lifecycle':'fresh_per_rollout',
                              'intervention':intervention,'variant':variant,
@@ -929,6 +972,7 @@ def main():
                              'min_push_steps':min_push_steps,
                              'stall_confirmations':stall_confirmations,
                              'retry_improvement_m':retry_improvement_m,
+                             'recovery_estimator':recovery_estimator,
                              'fixed_observation_noise_mm':fixed_noise_mm,
                              'validation_metrics':args.validation_metrics,
                              'selection_objective':args.objective,
@@ -957,6 +1001,7 @@ def main():
             min_push_steps=selection.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
             stall_confirmations=selection.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
             retry_improvement_m=selection.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+            recovery_estimator=selection.get('recovery_estimator', 'raw'),
             fixed_noise_mm=fixed_noise_mm,
             trace_seeds=args.trace_seeds, trace_all=args.trace_all)
         save_rollouts(args.out, summaries, records, decisions)
@@ -970,6 +1015,7 @@ def main():
             'min_push_steps':selection.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
             'stall_confirmations':selection.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
             'retry_improvement_m':selection.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+            'recovery_estimator':selection.get('recovery_estimator', 'raw'),
             'fixed_observation_noise_mm':fixed_noise_mm,
             'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'note':'Do not re-tune thresholds on held-out test metrics.'})

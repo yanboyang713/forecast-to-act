@@ -1,5 +1,13 @@
 # Forecast-to-Act physics validation status
 
+## Fresh closed-loop test of diagnostic-F1 cutoffs (2026-11-28)
+
+- Selected each model's diagnostic threshold by maximizing episode-level F1 on 30 validation no-intervention episodes (seeds 997000–997029, 8 failures), using the maximum eligible risk score per episode and a 0.01 grid.
+- Tested the nine locked thresholds plus no intervention in 100 fresh matched ManiSkill/SAPIEN CPU-physics episodes per arm at fixed 25 mm noise (seeds 999000–999099).
+- No intervention: 66/100 success. Each active policy: 67/100 success, one rescued episode (999028), zero harmed episodes. Paired success change +0.010, 95% episode-bootstrap interval [0.000, 0.030]. The interval touches zero; all models rescued the same episode.
+- Active arms averaged 0.13–0.15 interventions per episode. Mean illustrative cost was 3.671–3.681 versus 3.706 for no intervention; paired cost intervals include zero. The test shows a small shared effect, not model-family separation.
+- Run configuration and raw source files: `results/diagnostic_threshold_policy_test_20261128/`.
+
 ## All predictor families under fixed 25 mm observation noise (2026-11-28)
 
 - Completed validation on 30 fresh ManiSkill/SAPIEN CPU-physics episodes (seeds 997000–997029), comparing active thresholds 0.20 and 0.50 for all nine predictor families. The success-based primary selector chose no intervention for three models; the best active candidate selected threshold 0.20 for every model.
@@ -48,9 +56,13 @@
 
 ## Current closed-loop evidence
 
+- Recovery-filter test: fixed 25 mm observation noise, 100 validation episodes (1001000--1001099), then 100 fresh matched test seeds (1005000--1005099). Validation selected two stalled-window confirmations and a mean of the latest three noisy cube/TCP poses during re-approach. No intervention failed 37/100 on test; current MLP, temporal MLP, logistic temporal, temporal Random Forest, and rich Random Forest each failed 31/100 (6 rescued, 0 harmed; paired success change +0.06, 95% episode-bootstrap interval [+0.02, +0.11]). Other predictors failed 32--34/100. Intervention rates were 0.16--0.22 per episode. The raw-pose logistic-temporal comparator had 33 failures on the same seeds; filter versus raw improvement was +0.02 with interval [-0.03, +0.08]. See `results/recovery_filter_test_20261129/`.
+- Validation selected logistic-temporal threshold 0.50 after a small candidate sweep; on validation it achieved 80/100 versus 75/100 with no intervention (5 rescued, 0 harmed; 0.14 interventions/episode). On test it achieved 69/100 versus 63/100 (6 rescued, 0 harmed; +0.06, 95% interval [+0.02, +0.11]). This is a promising repeated simulator effect, not evidence of physical-robot safety or cross-task generalization.
+- Independent locked replication on seeds 1006000--1006099: no intervention succeeded 66/100; logistic temporal with the same threshold, gate, and filter succeeded 70/100 (4 rescued, 0 harmed; 0.22 interventions/episode; paired +0.04, 95% interval [+0.01, +0.08]).
+- Model outcome sets differ under the two-confirmation guard: rescued-seed union 10, intersection 2. AUROC on 1,849 no-intervention test steps ranged 0.686--0.720 with overlapping episode-bootstrap intervals. Cross-model ranking remains exploratory because the logistic-temporal cutoff used a larger closed-loop success sweep, while other cutoffs came from the earlier F1 selection.
 - Online shadow comparison: all eight tuned MLP/logistic-regression/Random-Forest models scored observations during 100 fresh no-intervention PushCube CPU-physics rollouts (seeds 990000--990099). The controller completed 90 successes and 10 failures; 794 eligible steps were scored. Scores are in `results/closed_loop_primary_20261128/shadow_online/`; they are not replayed offline scores.
 - Stage/stall ablation: on matched test seeds 900000--900099, the risk-only temporal policy and stage/stall-guard temporal policy each had 92/100 success, against 92/100 no-intervention. The guard reduced interventions from 39 to 3. Those three occurred on episodes that failed in both arms, so none were rescued. Paired cost difference versus no intervention was +0.015 (95% episode-bootstrap interval [0.000, 0.030]); weights are illustrative. Detailed metrics and validation selection are in `results/heldout_stage_stall/`, `results/heldout_risk_only/`, `results/validation_stage_stall_fresh/`, and `results/selected_stage_stall.json`.
-- This validates the guard as a selective trigger in this cohort, not as an effective recovery maneuver. All tests remain simulation-only, with few failures and one model training seed.
+- Earlier guard tests found no rescues. The new two-confirmation filtered recovery improves outcomes on the current cohorts, but the test still has only 100 episodes and one model-training split. All results are simulation-only.
 
 ## Recommended unified execution
 
@@ -67,7 +79,7 @@ bash run_experiment.sh closed-loop
 
 ## Experiment provenance
 
-This extension uses frozen pretrained models and a **novel proposed** reapproach maneuver; the original repository baseline uses privileged oracle state correction. The extension's reapproach action resets the geometric controller's approach stage, but it has **not been validated for robustness or physical safety**.
+This extension uses frozen pretrained models and a simulator-tested re-approach maneuver; the original repository baseline uses privileged oracle state correction. The filter uses only noisy observations, but it has **not been validated on physical robot hardware or for deployment safety**.
 
 Added `oracle_reapproach`: the same stage-reset recovery maneuver receives ground-truth cube/TCP poses during its active window. This is a privileged localization upper-bound diagnostic, not a realistic sensing or recovery claim. The two-seed forced-trigger pilot confirms the code path executes but provides no evidence of efficacy.
 

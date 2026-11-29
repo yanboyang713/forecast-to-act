@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Closed-loop ManiSkill test outcomes for model-specific thresholds selected on validation no-intervention trajectories by episode-level F1. Fixed observation noise: 25 mm. Matched test seeds: 999000--999099. Confidence intervals are paired episode bootstraps versus no intervention. Cost weights are illustrative.}
+\label{tab:closed-loop-policies}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrlrrr}
+\toprule
+Model & Selected $\tau$ & Success & Failures & $\Delta$ success [95\% CI] & Interventions/ep. & Mean steps & Mean cost \\
+\midrule
+MLP current & 0.89 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.13 & 30.56 & 3.671 \\
+MLP temporal & 0.99 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.14 & 30.56 & 3.676 \\
+MLP rich temporal & 1 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.13 & 30.56 & 3.671 \\
+MLP large temporal & 1 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.13 & 30.56 & 3.671 \\
+Logistic current & 0.95 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.14 & 30.56 & 3.676 \\
+Logistic temporal & 0.85 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.15 & 30.56 & 3.681 \\
+Random Forest temporal & 0.83 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.13 & 30.56 & 3.671 \\
+Random Forest rich temporal & 0.73 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.13 & 30.56 & 3.671 \\
+ARMA + logistic & 0.84 & 67/100 & 33 & +0.010 [+0.000, +0.030] & 0.14 & 30.56 & 3.676 \\
+No intervention & -- & 66/100 & 34 & -- & 0.00 & 30.64 & 3.706 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

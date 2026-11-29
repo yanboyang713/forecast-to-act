@@ -25,6 +25,7 @@ from goal_aware_recovery import GoalAwareRecovery
 from goal_aware_recovery_v2 import GoalAwareRecoveryV2
 from goal_aware_recovery_v21 import GoalAwareRecoveryV21
 from goal_aware_recovery_v3 import GoalAwareRecoveryV3
+from proactive_policy import proactive_decision, update_risk_streak
 
 MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large')
 SCORING_END = 29  # Upstream model training uses steps 5..29 inclusive.
@@ -34,7 +35,7 @@ STEP_COST = 0.01
 
 # Progress guard is an experimental ablation, not a validated safety mechanism.
 # Hyperparameters must be chosen on validation seeds, not on diagnostic seed 930007.
-DECISION_RULES = ('risk_only', 'progress_guard', 'stage_stall_guard', 'stall_only')
+DECISION_RULES = ('risk_only', 'progress_guard', 'stage_stall_guard', 'stall_only', 'proactive_risk_guard')
 DEFAULT_NEAR_GOAL_M = 0.08
 DEFAULT_MIN_PROGRESS_M = 0.003
 # Conservative starting values, for prospective validation (not tuned to seed 930007).
@@ -379,6 +380,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         raise ValueError('Invalid stage/stall guard hyperparameters')
     if decision_rule in ('stage_stall_guard', 'stall_only') and intervention not in ('reapproach', 'goal_aware', 'goal_aware_v2', 'goal_aware_v21', 'goal_aware_v3'):
         raise ValueError('Stall-gated decisions require reapproach or goal_aware intervention')
+    if decision_rule == 'proactive_risk_guard' and intervention != 'goal_aware':
+        raise ValueError('Proactive comparison freezes the V1 goal_aware recovery action')
     noise = core.sample_noise(seed)
     sensing_rng = np.random.default_rng(seed + 9173)
     corruption_rng = np.random.default_rng(seed + 177131)
@@ -394,6 +397,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     guard_reasons = {}
     push_stage_steps = 0
     stalled_windows = 0
+    risk_streak = 0
     last_reapproach_distance = None
     best_distance_since_reapproach = None
     success = False
@@ -436,6 +440,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
             risk = transformed_risk(raw_risk, cal, variant, corruption_rng)
         risk_trigger = bool(mode is not None and eligible and risk is not None
                             and risk >= threshold)
+        if decision_rule == 'proactive_risk_guard':
+            risk_streak = update_risk_streak(risk_streak, risk, threshold)
         guard_block = False
         guard_reason = None
         if decision_rule == 'stall_only' and mode is not None and eligible:
@@ -455,6 +461,11 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 stage_before, push_stage_steps, stalled_windows,
                 min_push_steps, stall_confirmations, last_reapproach_distance,
                 best_distance_since_reapproach, retry_improvement_m)
+            guard_block = not allowed
+        elif risk_trigger and decision_rule == 'proactive_risk_guard':
+            allowed, guard_reason = proactive_decision(
+                t, core.MAX_STEPS, stage_before, push_stage_steps, stall, progress,
+                risk_streak, near_goal_m, min_progress_m)
             guard_block = not allowed
         if guard_block:
             suppressed_alerts += 1
@@ -518,6 +529,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                               'last_reapproach_distance_m': last_reapproach_distance,
                               'best_distance_since_reapproach_m': best_distance_since_reapproach,
                               'risk_trigger': risk_trigger, 'action_trigger': action_trigger,
+                              'proactive_risk_streak': risk_streak if decision_rule == 'proactive_risk_guard' else None,
                               'guard_blocked': guard_block,
                               'stage_before_decision': stage_before,
                               'counterfactual_votes_at_0_5': {

@@ -120,6 +120,8 @@ def main():
     p.add_argument("--seed-base", type=int, required=True)
     p.add_argument("--times", type=int, nargs="+", default=DEFAULT_TIMES)
     p.add_argument("--models", help="Optional existing models for shadow scores only")
+    p.add_argument("--skip-unreached", action="store_true",
+                   help="Infer no-op outcomes for times after baseline termination; rerun earliest unreachable time as a per-seed control")
     args = p.parse_args()
     times = sorted(set(args.times))
     if args.episodes < 1 or any(not core.WINDOW-1 <= t <= min(ext.SCORING_END, core.MAX_STEPS-1) for t in times):
@@ -130,7 +132,7 @@ def main():
     baselines, pairs = [], []
     ext.dump_json(out/"configuration.json", {"seed_base": args.seed_base, "episodes": args.episodes,
         "times": times, "recovery": "goal_aware", "env_lifecycle": "fresh_per_rollout",
-        "models": args.models, "prefix_atol": 1e-6, "status": "started"})
+        "models": args.models, "prefix_atol": 1e-6, "skip_unreached": args.skip_unreached, "status": "started"})
     with (out/"baseline_results.jsonl").open("w") as bf, (out/"timing_pairs.jsonl").open("w") as pf:
         for seed in range(args.seed_base, args.seed_base+args.episodes):
             b = run_one(seed, models=models)
@@ -138,9 +140,14 @@ def main():
             baselines.append(brief)
             bf.write(json.dumps(brief, allow_nan=False)+"\n")
             bf.flush()
+            verified_unreached = False
             for t in times:
-                f = run_one(seed, t, models=models)
+                inferred = args.skip_unreached and t >= b["steps"] and verified_unreached
+                f = b if inferred else run_one(seed, t, models=models)
                 row = make_pair(b, f, t)
+                row["inferred_unreached"] = bool(inferred)
+                if t >= b["steps"] and row["status"] == "not_reached" and not inferred:
+                    verified_unreached = True
                 pairs.append(row)
                 pf.write(json.dumps(row, allow_nan=False)+"\n")
                 pf.flush()

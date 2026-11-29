@@ -1,0 +1,147 @@
+{
+  "source": "results/closed_loop_intervention_all_20261128/test_active_candidates",
+  "protocol": "online shadow predictions logged during no-intervention closed-loop ManiSkill controller rollouts",
+  "label": "eventual episode non-success for the same rollout; not a fixed-horizon event",
+  "episode_count": 100,
+  "failed_episodes": 14,
+  "scored_steps": 788,
+  "thresholds_from_validation_policy_selection": true,
+  "models": {
+    "current": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "current_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8124853228962818,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7198329408376938,
+        0.8985191698733616
+      ],
+      "auprc": 0.7996158613048444,
+      "brier": 0.19924687039778985,
+      "f1": 0.6592356687898089
+    },
+    "temporal": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "temporal_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8351108936725374,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7638506417309608,
+        0.9089325252860503
+      ],
+      "auprc": 0.8273776413305529,
+      "brier": 0.21245159756036747,
+      "f1": 0.6797583081570997
+    },
+    "temporal_rich": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "temporal_rich_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8282844096542726,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7504130303030303,
+        0.908338019734958
+      ],
+      "auprc": 0.8233106781616073,
+      "brier": 0.22249359534697005,
+      "f1": 0.6809160305343511
+    },
+    "temporal_large": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "temporal_large_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8435616438356165,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7795599872856981,
+        0.9165102534562211
+      ],
+      "auprc": 0.8435650564084984,
+      "brier": 0.21557278588868337,
+      "f1": 0.694078947368421
+    },
+    "logistic_current": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "logistic_current_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8370776255707764,
+      "auroc_episode_bootstrap_95_ci": [
+        0.745415227920228,
+        0.9149880087689989
+      ],
+      "auprc": 0.8324605968053762,
+      "brier": 0.18241395669090207,
+      "f1": 0.6621621621621622
+    },
+    "logistic_temporal": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "logistic_temporal_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8459621656881932,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7722168506851277,
+        0.9151392016700405
+      ],
+      "auprc": 0.8358987578159014,
+      "brier": 0.17724079423485595,
+      "f1": 0.6765676567656765
+    },
+    "random_forest_temporal": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "random_forest_temporal_tau_0.5",
+      "selected_threshold": 0.5,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8547619047619048,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7741769403393541,
+        0.9293737087520615
+      ],
+      "auprc": 0.8399618127672756,
+      "brier": 0.16596859930802926,
+      "f1": 0.601113172541744
+    },
+    "random_forest_rich": {
+      "scored_steps": 788,
+      "positive_steps": 350,
+      "negative_steps": 438,
+      "selected_policy": "random_forest_rich_tau_0.35",
+      "selected_threshold": 0.35,
+      "positive_episodes": 14,
+      "negative_episodes": 86,
+      "auroc": 0.8575929549902153,
+      "auroc_episode_bootstrap_95_ci": [
+        0.7793663704580586,
+        0.9314952315346345
+      ],
+      "auprc": 0.8417417140504762,
+      "brier": 0.16388810962628295,
+      "f1": 0.6996805111821086
+    }
+  }
+}

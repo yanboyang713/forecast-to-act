@@ -1,5 +1,34 @@
 # Report changelog
 
+## 2026-11-28 — all nine models tested at fixed 25 mm noise
+
+- Ran validation on 30 fresh episodes (seeds 997000–997029) with candidate thresholds 0.20 and 0.50; the selected active threshold was 0.20 for every model.
+- Ran a locked, matched 100-episode ManiSkill/SAPIEN CPU-physics test on seeds 998000–998099 at fixed 25 mm noise for the no-intervention arm and all nine predictor policies, including ARMA.
+- No intervention and every active policy had 69/100 successes and 31/100 failures. No active policy rescued or harmed a matched episode; interventions increased by 0.12–0.13 per episode and illustrative cost rose by 0.060–0.065.
+- Regenerated online metrics and the policy table from saved simulator artifacts. Replaced the mixed-noise report results and Table 2 with this fixed-noise comparison, updated the editable slides and guides, rebuilt the report PDF, and synchronized the final-report deliverable. The compiled report is six pages.
+
+## 2026-11-28 — fixed-noise challenge baseline
+
+- Added the measured 100-episode no-predictor/no-intervention cohort at fixed 25 mm observation noise: 70 successes, 30 failures, mean 29.64 steps (seeds 996000–996099).
+- Clarified in the report, README, results guide, validation status, and editable slides that the 70/30 no-predictor challenge run is a separate fixed-noise seed cohort, not the matched all-model test baseline.
+- The initial wide-grid validation sweep was interrupted and later superseded by the completed two-threshold validation and matched test documented above.
+- Retained source evidence under `results/no_predictor_sigma25_20261128/` and a standalone challenge-only table as a run artifact.
+
+## 2026-11-28 — All-model active intervention test
+
+- Evaluated validation-selected active policies for all eight MLP, logistic-regression, and Random Forest predictors in fresh closed-loop ManiSkill/SAPIEN CPU-physics rollouts (100 matched test seeds, 992000–992099).
+- No intervention succeeded 86/100; every active policy succeeded 89/100, with three rescued episodes, no harmed episodes, and 0.09 interventions per episode. Paired success difference was +0.030 (95% episode-bootstrap interval [0.000, 0.070]); the interval includes no improvement.
+- Validation's primary success selector chose no intervention for all models (27/30 successes for all candidates); the active-policy test is a separately labeled candidate comparison selected using validation only.
+- Added source JSON/JSONL artifacts and generated online-prediction and closed-loop policy tables under `results/closed_loop_intervention_all_20261128/`. Updated the report and editable Markdown slides with the result and uncertainty. Compiled successfully to five pages total; Sections 1–5 currently extend through page 4, with references on page 5, so the three-page target remains open.
+
+## 2026-11-28 — ARMA risk predictor
+
+- Added a conditional ARMA(1,1) time-series feature forecaster with a logistic failure-risk head. Training-only episode-grouped CV selected the ARMA order and logistic regularization using 400 simulator training episodes.
+- Evaluated the active candidate in fresh closed-loop simulator episodes. No intervention: 87/100; ARMA policy: 88/100, one rescued failure, no harms, paired success difference +0.010 (95% interval [0.000, 0.030]). This interval includes zero.
+- Added online prediction metrics from 100 no-intervention physics rollouts (13 failures), generated tables, raw traces, and a per-run README under `results/arma_closed_loop_20261128/`.
+- A traced failed episode showed approach/contact failure despite substantial TCP displacement; the guard withheld alerts outside the push stage, and risk scoring stops at step 29. Documented this as a diagnostic limitation, not a population-level controller finding.
+- Updated README, codebase and experiment guides, results guide, validation status, report, and editable slides. The report compiled successfully to six pages total; Sections 1–5 end on page 4, with author/AI appendix material on page 5 and references on page 6. One underfull-vbox layout warning remains; no unresolved or duplicate references remain. The three-page target for Sections 1–5 remains open.
+
 ## 2026-11-28 — Closed-loop-only paper and unified runner
 
 - Consolidated the shell workflows behind `run_experiment.sh` (`check`, `train`, `shadow`, `closed-loop`, `all`) while retaining the former launchers as compatibility aliases. The unified runner exposes `stage_stall_guard` (default), `risk_only`, and `progress_guard`; `forecast_extensions.py` remains the implementation module and reuses the shared simulator/controller in `experiment.py`.

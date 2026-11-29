@@ -1,5 +1,39 @@
 # Forecast-to-Act physics validation status
 
+## All predictor families under fixed 25 mm observation noise (2026-11-28)
+
+- Completed validation on 30 fresh ManiSkill/SAPIEN CPU-physics episodes (seeds 997000–997029), comparing active thresholds 0.20 and 0.50 for all nine predictor families. The success-based primary selector chose no intervention for three models; the best active candidate selected threshold 0.20 for every model.
+- Completed a locked, matched 100-episode test for the no-intervention controller and all nine active predictor policies (seeds 998000–998099), all at fixed 25 mm observation noise.
+- No intervention: 69 successes, 31 failures. Every active model policy also had 69 successes and 31 failures; each had 0 rescued and 0 harmed episodes. Intervention frequency was 0.12–0.13 per episode, and mean illustrative cost increased by 0.060–0.065.
+- The no-intervention arm produced 1,671 scored steps across 31 failed and 69 successful episodes. Online AUROC ranged 0.664–0.734; Random Forest rich temporal was highest at 0.734 (episode-bootstrap 95% CI 0.672–0.799). This ranking is exploratory and did not translate into higher task success under the tested recovery action.
+- Results, validation selection, and raw records: `results/high_noise_all_models_20261128/`. Table sources are generated from saved JSON metrics.
+
+## Fixed-noise no-predictor challenge baseline (2026-11-28)
+
+- To increase the number of observed baseline failures, ran 100 fresh no-predictor, no-intervention ManiSkill/SAPIEN CPU-physics episodes with observation noise fixed at 25 mm (seeds 996000–996099).
+- The unchanged geometric controller succeeded on 70/100 and failed on 30/100 episodes; mean length was 29.64 control steps. This is a separate higher-noise condition, not a re-labeling of the earlier mixed-noise 86-success/14-failure cohort.
+- This independent-seed baseline alone does not show predictor improvement; see the matched all-model evaluation above.
+- Raw records/configuration/metrics: `results/no_predictor_sigma25_20261128/`.
+- An earlier nine-model, four-threshold sweep was interrupted before saving complete results. The completed two-threshold validation and matched test above supersede that incomplete attempt.
+
+## Previous separate mixed-noise ARMA test (2026-11-28)
+
+- Added a conditional ARMA(1,1) feature forecaster with a logistic failure-risk head. It forecasts the seven past-only observation channels using six-step windows; training-only three-fold episode-grouped CV selected ARMA order (1,1) and logistic `C=10` from 2,810 training windows.
+- Fresh validation seeds 993000–993029: no intervention and active `tau=0.20` each succeeded 25/30. The primary validation selector therefore chose no intervention; the active candidate was separately locked for the efficacy comparison.
+- Fresh matched test seeds 994000–994099: no intervention succeeded 87/100 (13 failures); ARMA policy succeeded 88/100 (12 failures), with 5 interventions. It rescued one episode (994022), harmed none; paired success difference +0.010, 95% episode-bootstrap CI [0.000, 0.030]. Evidence is uncertain and from one cohort.
+- Online no-intervention scores had AUROC 0.785 (95% episode-bootstrap CI [0.661, 0.886]), AUPRC 0.749, and Brier 0.238 across 13 failed and 87 successful episodes.
+- A traced failed test seed 994005 moved the TCP about 20 mm per 50 ms controller step over the first 20 steps, while cube-goal distance remained about 0.20 m and the controller reached push stage at step 31. Predictor scoring ends at step 29; earlier risk alerts were blocked by the stage/stall rule while not pushing. This individual diagnostic suggests approach/contact and coverage limitations, not that nominal translation speed is generally too slow.
+- Artifacts: `results/arma_baseline_20261128/` and `results/arma_closed_loop_20261128/`. The separate eight-model cohort baseline had 14 failures; it used seeds 992000–992099, so the different 13-failure ARMA baseline is expected sampling variation.
+
+## Previous mixed-noise all-model active intervention comparison (2026-11-28)
+
+- Evaluated eight validation-selected active model policies plus no intervention in fresh ManiSkill/SAPIEN CPU-physics rollouts. Validation used 30 episodes (991000–991029); locked test used matched reset seeds 992000–992099 (100 episodes per arm).
+- The primary validation success selector chose no intervention for every model because all candidates tied at 27/30. The best active candidate for each model was separately selected on validation, then tested without threshold changes.
+- No intervention succeeded 86/100. Every active model arm succeeded 89/100 (0.09 interventions/episode), rescuing the same three episodes and harming none. Paired success difference was +0.030; 95% episode-bootstrap interval [0.000, 0.070]. This is a positive point estimate with substantial uncertainty; the interval includes no improvement.
+- All eight arms had identical success/intervention counts. Do not claim a model-family advantage. There were 14 failures in the no-intervention cohort; additional independent cohorts are needed.
+- Artifacts: `results/closed_loop_intervention_all_20261128/`, including validation configs, locked test artifacts, raw episode records, generated tables, and a run README.
+- Updated the report and editable slides to use this experiment as the current intervention result. The separate 39-to-3 stage/stall ablation remains documented as an earlier filtering result.
+
 ## Actual execution in this environment
 
 - 8/8 unit tests passed (`python -m unittest discover -s tests -v`).

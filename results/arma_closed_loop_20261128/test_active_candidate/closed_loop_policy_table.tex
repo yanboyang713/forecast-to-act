@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Closed-loop ManiSkill test outcomes for policies selected on validation rollouts by success rate; validation cost and intervention count break ties. Confidence intervals are paired episode bootstraps versus no intervention. Cost weights are illustrative.}
+\label{tab:arma-closed-loop-policies}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Selected $\tau$ & Success & $\Delta$ success [95\% CI] & Interventions/ep. & Mean steps & Mean cost \\
+\midrule
+ARMA + logistic & 0.2 & 88/100 & +0.010 [+0.000, +0.030] & 0.05 & 14.90 & 1.374 \\
+No intervention & -- & 87/100 & -- & 0.00 & 14.93 & 1.449 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

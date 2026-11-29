@@ -1,0 +1,30 @@
+{
+  "models": "results/arma_baseline_20261128",
+  "seed_base": 993000,
+  "episodes": 30,
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "risk_variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 3,
+  "retry_improvement_m": 0.015,
+  "trace_seeds": [
+    993000,
+    993001,
+    993002
+  ],
+  "trace_all": false,
+  "calibrators": null,
+  "thresholds": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "note": "For validation selection, run `select` on these saved metrics."
+}

@@ -7,7 +7,9 @@ PY="${PYTHON:-.venv/bin/python}"
 ROOT="${RUNROOT:-results/closed_loop_$(date -u +%Y%m%dT%H%M%SZ)}"
 MODELS="${MODELS_DIR:-$ROOT/models}"
 RULE="${DECISION_RULE:-stage_stall_guard}"
-MODES=(current temporal temporal_rich temporal_large logistic_current logistic_temporal random_forest_temporal random_forest_rich)
+OBJECTIVE="${SELECTION_OBJECTIVE:-success}"
+ALL_MODES=(current temporal temporal_rich temporal_large logistic_current logistic_temporal random_forest_temporal random_forest_rich arma)
+MODES=("${ALL_MODES[@]}")
 
 usage() {
   cat <<'EOF'
@@ -24,6 +26,7 @@ Environment overrides: PYTHON, MODELS_DIR, RUNROOT, TRAIN_EPISODES,
 TRAIN_VAL_EPISODES, TRAIN_TEST_EPISODES, VAL_EPISODES, TEST_EPISODES,
 TRAIN_SEED, TRAIN_VAL_SEED, TRAIN_TEST_SEED, VAL_SEED, TEST_SEED, THRESHOLDS,
 DECISION_RULE (risk_only, progress_guard, stage_stall_guard; default: stage_stall_guard).
+SELECTION_OBJECTIVE (success or cost; default: success, with cost/interventions as tie-breakers).
 EOF
 }
 
@@ -34,6 +37,11 @@ collect() {
 resolve_models() {
   if [[ ! -d "$MODELS" && -d results/tuned_comparison_new ]]; then
     MODELS=results/tuned_comparison_new
+  fi
+  # Preserve compatibility with previously trained model bundles.
+  if [[ -d "$MODELS" && ! -f "$MODELS/arma.joblib" ]]; then
+    MODES=("${ALL_MODES[@]:0:8}")
+    echo "Using legacy eight-model bundle; train a new bundle to include ARMA."
   fi
 }
 
@@ -71,14 +79,31 @@ closed_loop() {
     --thresholds "${thresholds[@]}" --intervention reapproach --variant raw \
     --decision-rule "$RULE"
   "$PY" forecast_extensions.py select --validation-metrics "$ROOT/validation/decision_metrics.json" \
-    --out "$ROOT/selected_policies.json"
+    --out "$ROOT/selected_policies.json" --objective "$OBJECTIVE"
   "$PY" forecast_extensions.py test --models "$MODELS" --selection "$ROOT/selected_policies.json" \
     --out "$ROOT/test" --episodes "$ntest" --seed-base "$test_seed"
   "$PY" scripts/closed_loop_prediction_metrics.py --run "$ROOT/test" \
     --selection "$ROOT/selected_policies.json" --out "$ROOT/test/online_prediction_metrics.json"
-  "$PY" scripts/make_closed_loop_table.py --decision-metrics "$ROOT/test/decision_metrics.json" \
-    --online-prediction-metrics "$ROOT/test/online_prediction_metrics.json" \
-    --selection "$ROOT/selected_policies.json" --out "$ROOT/test/closed_loop_results.tex"
+  "$PY" scripts/make_online_prediction_table.py \
+    --metrics "$ROOT/test/online_prediction_metrics.json" --out "$ROOT/test/online_prediction_table.tex"
+  "$PY" scripts/make_closed_loop_policy_table.py --decision-metrics "$ROOT/test/decision_metrics.json" \
+    --paired-results "$ROOT/test/paired_results.json" --selection "$ROOT/selected_policies.json" \
+    --out "$ROOT/test/closed_loop_policy_table.tex"
+  "$PY" scripts/make_active_probe_selection.py --selection "$ROOT/selected_policies.json" \
+    --out "$ROOT/active_candidate_policies.json"
+  "$PY" forecast_extensions.py test --models "$MODELS" --selection "$ROOT/active_candidate_policies.json" \
+    --out "$ROOT/test_active_candidates" --episodes "$ntest" --seed-base "$test_seed"
+  "$PY" scripts/make_closed_loop_policy_table.py \
+    --decision-metrics "$ROOT/test_active_candidates/decision_metrics.json" \
+    --paired-results "$ROOT/test_active_candidates/paired_results.json" \
+    --selection "$ROOT/active_candidate_policies.json" \
+    --out "$ROOT/test_active_candidates/closed_loop_policy_table.tex"
+  "$PY" scripts/closed_loop_prediction_metrics.py --run "$ROOT/test_active_candidates" \
+    --selection "$ROOT/active_candidate_policies.json" \
+    --out "$ROOT/test_active_candidates/online_prediction_metrics.json"
+  "$PY" scripts/make_online_prediction_table.py \
+    --metrics "$ROOT/test_active_candidates/online_prediction_metrics.json" \
+    --out "$ROOT/test_active_candidates/online_prediction_table.tex"
   echo "Closed-loop results: $ROOT"
 }
 

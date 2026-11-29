@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Online shadow-risk diagnostics measured on no-intervention closed-loop ManiSkill test episodes. Fixed observation noise: 25 mm. Test seeds: 998000--998099. Event labels are the outcome of the same simulator episode; AUROC intervals resample episodes.}
+\label{tab:online-risk}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Steps & Failed/success episodes & AUROC [95\% CI] & AUPRC & Brier \\
+\midrule
+MLP current & 1671 & 31/69 & 0.698 [0.627, 0.765] & 0.730 & 0.230 \\
+MLP temporal & 1671 & 31/69 & 0.664 [0.601, 0.730] & 0.703 & 0.298 \\
+MLP rich temporal & 1671 & 31/69 & 0.679 [0.616, 0.747] & 0.712 & 0.307 \\
+MLP large temporal & 1671 & 31/69 & 0.693 [0.634, 0.757] & 0.718 & 0.309 \\
+Logistic current & 1671 & 31/69 & 0.714 [0.643, 0.780] & 0.754 & 0.217 \\
+Logistic temporal & 1671 & 31/69 & 0.723 [0.661, 0.790] & 0.759 & 0.214 \\
+Random Forest temporal & 1671 & 31/69 & 0.729 [0.665, 0.798] & 0.762 & 0.204 \\
+Random Forest rich & 1671 & 31/69 & 0.734 [0.672, 0.799] & 0.765 & 0.203 \\
+ARMA + logistic & 1671 & 31/69 & 0.702 [0.634, 0.771] & 0.736 & 0.223 \\
+\bottomrule
+\end{tabular}
+\end{table}

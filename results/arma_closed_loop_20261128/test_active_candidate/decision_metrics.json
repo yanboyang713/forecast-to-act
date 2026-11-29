@@ -1,0 +1,52 @@
+{
+  "no_intervention": {
+    "env_lifecycle": "fresh_per_rollout",
+    "episodes": 100,
+    "successes": 87,
+    "success_rate": 0.87,
+    "mean_interventions": 0.0,
+    "mean_suppressed_alerts": 0.0,
+    "guard_reason_counts": {},
+    "mean_steps": 14.93,
+    "illustrative_cost": 1.4493,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "reapproach",
+    "risk_variant": "raw",
+    "decision_rule": "stage_stall_guard",
+    "near_goal_m": 0.08,
+    "min_progress_m": 0.003,
+    "stall_epsilon_m": 0.005,
+    "min_push_steps": 3,
+    "stall_confirmations": 3,
+    "retry_improvement_m": 0.015
+  },
+  "arma_tau_0.2": {
+    "env_lifecycle": "fresh_per_rollout",
+    "episodes": 100,
+    "successes": 88,
+    "success_rate": 0.88,
+    "mean_interventions": 0.05,
+    "mean_suppressed_alerts": 2.57,
+    "guard_reason_counts": {
+      "not_pushing": 182,
+      "progress_or_unconfirmed_stall": 53,
+      "push_warmup": 22
+    },
+    "mean_steps": 14.9,
+    "illustrative_cost": 1.374,
+    "failure_cost": 10.0,
+    "intervention_cost": 0.5,
+    "step_cost": 0.01,
+    "recovery": "reapproach",
+    "risk_variant": "raw",
+    "decision_rule": "stage_stall_guard",
+    "near_goal_m": 0.08,
+    "min_progress_m": 0.003,
+    "stall_epsilon_m": 0.005,
+    "min_push_steps": 3,
+    "stall_confirmations": 3,
+    "retry_improvement_m": 0.015
+  }
+}

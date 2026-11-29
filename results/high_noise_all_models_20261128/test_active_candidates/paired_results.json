@@ -1,0 +1,155 @@
+{
+  "current_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.06,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.03,
+      0.09
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 12
+  },
+  "temporal_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.06,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.03,
+      0.09
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 12
+  },
+  "temporal_rich_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.065,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.035,
+      0.1
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 13
+  },
+  "temporal_large_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.06,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.03,
+      0.09
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 12
+  },
+  "logistic_current_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.065,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.035,
+      0.1
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 13
+  },
+  "logistic_temporal_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.065,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.035,
+      0.1
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 13
+  },
+  "random_forest_temporal_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.065,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.035,
+      0.1
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 13
+  },
+  "random_forest_rich_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.065,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.035,
+      0.1
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 13
+  },
+  "arma_tau_0.2": {
+    "matched_seeds": 100,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": 0.065,
+    "mean_success_rate_difference_vs_none": 0.0,
+    "paired_95_ci_cost_difference": [
+      0.035,
+      0.1
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.0
+    ],
+    "n_policy_wins_on_cost": 0,
+    "n_policy_loses_on_cost": 13
+  }
+}

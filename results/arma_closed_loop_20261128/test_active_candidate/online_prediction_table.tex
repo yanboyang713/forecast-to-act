@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Online shadow-risk diagnostics measured on no-intervention closed-loop ManiSkill test episodes. Event labels are the outcome of the same simulator episode; AUROC intervals resample episodes.}
+\label{tab:online-risk}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Steps & Failed/success episodes & AUROC [95\% CI] & AUPRC & Brier \\
+\midrule
+ARMA + logistic & 724 & 13/87 & 0.785 [0.661, 0.886] & 0.749 & 0.238 \\
+\bottomrule
+\end{tabular}
+\end{table}

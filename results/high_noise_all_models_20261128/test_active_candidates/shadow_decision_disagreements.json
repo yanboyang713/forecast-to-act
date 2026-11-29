@@ -1,0 +1,46 @@
+{
+  "shared_states": 1671,
+  "threshold": 0.5,
+  "different_action_rate": 0.5170556552962298,
+  "episodes_with_disagreement": 98,
+  "eligible_episodes": 100,
+  "by_model": {
+    "current": {
+      "intervene_votes": 456,
+      "observations": 1671
+    },
+    "temporal": {
+      "intervene_votes": 597,
+      "observations": 1671
+    },
+    "temporal_rich": {
+      "intervene_votes": 611,
+      "observations": 1671
+    },
+    "temporal_large": {
+      "intervene_votes": 552,
+      "observations": 1671
+    },
+    "logistic_current": {
+      "intervene_votes": 440,
+      "observations": 1671
+    },
+    "logistic_temporal": {
+      "intervene_votes": 437,
+      "observations": 1671
+    },
+    "random_forest_temporal": {
+      "intervene_votes": 370,
+      "observations": 1671
+    },
+    "random_forest_rich": {
+      "intervene_votes": 378,
+      "observations": 1671
+    },
+    "arma": {
+      "intervene_votes": 454,
+      "observations": 1671
+    }
+  },
+  "note": "Shadow actions are predictions on the same states, not executed outcomes."
+}

@@ -1,0 +1,200 @@
+{"policy": "no_intervention", "seed": 994000, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994001, "noise_mm": 12.0, "success": true, "steps": 11, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.11}
+{"policy": "no_intervention", "seed": 994002, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994003, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994004, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994005, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994006, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994007, "noise_mm": 5.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994008, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994009, "noise_mm": 25.0, "success": true, "steps": 39, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.39}
+{"policy": "no_intervention", "seed": 994010, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994011, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994012, "noise_mm": 12.0, "success": true, "steps": 21, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.21}
+{"policy": "no_intervention", "seed": 994013, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994014, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994015, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994016, "noise_mm": 12.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994017, "noise_mm": 25.0, "success": true, "steps": 12, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.12}
+{"policy": "no_intervention", "seed": 994018, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994019, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994020, "noise_mm": 25.0, "success": true, "steps": 14, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.14}
+{"policy": "no_intervention", "seed": 994021, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994022, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994023, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994024, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994025, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994026, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994027, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994028, "noise_mm": 5.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994029, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994030, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994031, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994032, "noise_mm": 25.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994033, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994034, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994035, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994036, "noise_mm": 0.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994037, "noise_mm": 12.0, "success": true, "steps": 11, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.11}
+{"policy": "no_intervention", "seed": 994038, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994039, "noise_mm": 12.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994040, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994041, "noise_mm": 12.0, "success": true, "steps": 12, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.12}
+{"policy": "no_intervention", "seed": 994042, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994043, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994044, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994045, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994046, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994047, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994048, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994049, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994050, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994051, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994052, "noise_mm": 5.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994053, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994054, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994055, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994056, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994057, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994058, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994059, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994060, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994061, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994062, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994063, "noise_mm": 0.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994064, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994065, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994066, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994067, "noise_mm": 12.0, "success": true, "steps": 13, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.13}
+{"policy": "no_intervention", "seed": 994068, "noise_mm": 25.0, "success": true, "steps": 19, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.19}
+{"policy": "no_intervention", "seed": 994069, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994070, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994071, "noise_mm": 25.0, "success": true, "steps": 16, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.16}
+{"policy": "no_intervention", "seed": 994072, "noise_mm": 12.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994073, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994074, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994075, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994076, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994077, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994078, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994079, "noise_mm": 25.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994080, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994081, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994082, "noise_mm": 25.0, "success": true, "steps": 25, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.25}
+{"policy": "no_intervention", "seed": 994083, "noise_mm": 25.0, "success": true, "steps": 16, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.16}
+{"policy": "no_intervention", "seed": 994084, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994085, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "no_intervention", "seed": 994086, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994087, "noise_mm": 25.0, "success": true, "steps": 17, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.17}
+{"policy": "no_intervention", "seed": 994088, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "no_intervention", "seed": 994089, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994090, "noise_mm": 12.0, "success": true, "steps": 11, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.11}
+{"policy": "no_intervention", "seed": 994091, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994092, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994093, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "no_intervention", "seed": 994094, "noise_mm": 25.0, "success": true, "steps": 18, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.18}
+{"policy": "no_intervention", "seed": 994095, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994096, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994097, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "no_intervention", "seed": 994098, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "no_intervention", "seed": 994099, "noise_mm": 25.0, "success": true, "steps": 27, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.27}
+{"policy": "arma_tau_0.2", "seed": 994000, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994001, "noise_mm": 12.0, "success": true, "steps": 11, "interventions": 0, "suppressed_alerts": 1, "guard_reasons": {"push_warmup": 1}, "cost": 0.11}
+{"policy": "arma_tau_0.2", "seed": 994002, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994003, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994004, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994005, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 17, "guard_reasons": {"not_pushing": 17}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994006, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994007, "noise_mm": 5.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994008, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994009, "noise_mm": 25.0, "success": true, "steps": 39, "interventions": 0, "suppressed_alerts": 12, "guard_reasons": {"not_pushing": 12}, "cost": 0.39}
+{"policy": "arma_tau_0.2", "seed": 994010, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994011, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994012, "noise_mm": 12.0, "success": true, "steps": 21, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.21}
+{"policy": "arma_tau_0.2", "seed": 994013, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994014, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 18, "guard_reasons": {"not_pushing": 12, "push_warmup": 1, "progress_or_unconfirmed_stall": 5}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994015, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994016, "noise_mm": 12.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 1, "guard_reasons": {"push_warmup": 1}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994017, "noise_mm": 25.0, "success": true, "steps": 12, "interventions": 0, "suppressed_alerts": 1, "guard_reasons": {"push_warmup": 1}, "cost": 0.12}
+{"policy": "arma_tau_0.2", "seed": 994018, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 18, "guard_reasons": {"not_pushing": 18}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994019, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994020, "noise_mm": 25.0, "success": true, "steps": 14, "interventions": 0, "suppressed_alerts": 4, "guard_reasons": {"not_pushing": 3, "push_warmup": 1}, "cost": 0.14}
+{"policy": "arma_tau_0.2", "seed": 994021, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994022, "noise_mm": 25.0, "success": true, "steps": 47, "interventions": 1, "suppressed_alerts": 15, "guard_reasons": {"push_warmup": 1, "progress_or_unconfirmed_stall": 5, "not_pushing": 9}, "cost": 0.97}
+{"policy": "arma_tau_0.2", "seed": 994023, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 2, "guard_reasons": {"push_warmup": 1, "progress_or_unconfirmed_stall": 1}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994024, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994025, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994026, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994027, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994028, "noise_mm": 5.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994029, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994030, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994031, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994032, "noise_mm": 25.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 4, "guard_reasons": {"not_pushing": 2, "push_warmup": 2}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994033, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994034, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994035, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994036, "noise_mm": 0.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994037, "noise_mm": 12.0, "success": true, "steps": 11, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.11}
+{"policy": "arma_tau_0.2", "seed": 994038, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994039, "noise_mm": 12.0, "success": false, "steps": 50, "interventions": 1, "suppressed_alerts": 17, "guard_reasons": {"push_warmup": 1, "progress_or_unconfirmed_stall": 12, "not_pushing": 4}, "cost": 11.0}
+{"policy": "arma_tau_0.2", "seed": 994040, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994041, "noise_mm": 12.0, "success": true, "steps": 12, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.12}
+{"policy": "arma_tau_0.2", "seed": 994042, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994043, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 2, "guard_reasons": {"not_pushing": 2}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994044, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994045, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994046, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994047, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994048, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994049, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994050, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994051, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994052, "noise_mm": 5.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994053, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994054, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994055, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994056, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 4, "guard_reasons": {"not_pushing": 4}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994057, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994058, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994059, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 1, "guard_reasons": {"not_pushing": 1}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994060, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994061, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994062, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 1, "suppressed_alerts": 17, "guard_reasons": {"not_pushing": 11, "push_warmup": 1, "progress_or_unconfirmed_stall": 5}, "cost": 11.0}
+{"policy": "arma_tau_0.2", "seed": 994063, "noise_mm": 0.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994064, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994065, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 1, "suppressed_alerts": 17, "guard_reasons": {"not_pushing": 12, "push_warmup": 2, "progress_or_unconfirmed_stall": 3}, "cost": 11.0}
+{"policy": "arma_tau_0.2", "seed": 994066, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 1, "guard_reasons": {"push_warmup": 1}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994067, "noise_mm": 12.0, "success": true, "steps": 13, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.13}
+{"policy": "arma_tau_0.2", "seed": 994068, "noise_mm": 25.0, "success": true, "steps": 19, "interventions": 0, "suppressed_alerts": 6, "guard_reasons": {"not_pushing": 6}, "cost": 0.19}
+{"policy": "arma_tau_0.2", "seed": 994069, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994070, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994071, "noise_mm": 25.0, "success": true, "steps": 16, "interventions": 0, "suppressed_alerts": 7, "guard_reasons": {"not_pushing": 7}, "cost": 0.16}
+{"policy": "arma_tau_0.2", "seed": 994072, "noise_mm": 12.0, "success": false, "steps": 50, "interventions": 1, "suppressed_alerts": 1, "guard_reasons": {"push_warmup": 1}, "cost": 11.0}
+{"policy": "arma_tau_0.2", "seed": 994073, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994074, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994075, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994076, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994077, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994078, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994079, "noise_mm": 25.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 3, "guard_reasons": {"push_warmup": 2, "progress_or_unconfirmed_stall": 1}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994080, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994081, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994082, "noise_mm": 25.0, "success": true, "steps": 25, "interventions": 0, "suppressed_alerts": 11, "guard_reasons": {"not_pushing": 11}, "cost": 0.25}
+{"policy": "arma_tau_0.2", "seed": 994083, "noise_mm": 25.0, "success": true, "steps": 16, "interventions": 0, "suppressed_alerts": 7, "guard_reasons": {"not_pushing": 6, "push_warmup": 1}, "cost": 0.16}
+{"policy": "arma_tau_0.2", "seed": 994084, "noise_mm": 5.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994085, "noise_mm": 12.0, "success": true, "steps": 10, "interventions": 0, "suppressed_alerts": 2, "guard_reasons": {"not_pushing": 2}, "cost": 0.1}
+{"policy": "arma_tau_0.2", "seed": 994086, "noise_mm": 0.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994087, "noise_mm": 25.0, "success": true, "steps": 17, "interventions": 0, "suppressed_alerts": 6, "guard_reasons": {"not_pushing": 5, "push_warmup": 1}, "cost": 0.17}
+{"policy": "arma_tau_0.2", "seed": 994088, "noise_mm": 12.0, "success": true, "steps": 8, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.08}
+{"policy": "arma_tau_0.2", "seed": 994089, "noise_mm": 0.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994090, "noise_mm": 12.0, "success": true, "steps": 11, "interventions": 0, "suppressed_alerts": 1, "guard_reasons": {"not_pushing": 1}, "cost": 0.11}
+{"policy": "arma_tau_0.2", "seed": 994091, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994092, "noise_mm": 5.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994093, "noise_mm": 12.0, "success": true, "steps": 7, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.07}
+{"policy": "arma_tau_0.2", "seed": 994094, "noise_mm": 25.0, "success": true, "steps": 18, "interventions": 0, "suppressed_alerts": 5, "guard_reasons": {"not_pushing": 4, "progress_or_unconfirmed_stall": 1}, "cost": 0.18}
+{"policy": "arma_tau_0.2", "seed": 994095, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 8, "guard_reasons": {"not_pushing": 8}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994096, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 19, "guard_reasons": {"not_pushing": 7, "push_warmup": 1, "progress_or_unconfirmed_stall": 11}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994097, "noise_mm": 12.0, "success": true, "steps": 9, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 0.09}
+{"policy": "arma_tau_0.2", "seed": 994098, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 16, "guard_reasons": {"not_pushing": 5, "push_warmup": 2, "progress_or_unconfirmed_stall": 9}, "cost": 10.5}
+{"policy": "arma_tau_0.2", "seed": 994099, "noise_mm": 25.0, "success": true, "steps": 27, "interventions": 0, "suppressed_alerts": 13, "guard_reasons": {"not_pushing": 13}, "cost": 0.27}

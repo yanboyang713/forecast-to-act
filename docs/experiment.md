@@ -11,17 +11,60 @@ bash run_experiment.sh shadow
 bash run_experiment.sh closed-loop
 ```
 
-Set `RUNROOT=results/my_run` to name an output directory. Set `MODELS_DIR` to reuse saved models; otherwise models are stored inside the run directory. `shadow` logs every predictor's scores online on fresh no-intervention trajectories; `closed-loop` selects policies on validation rollouts and evaluates locked selections on fresh test seeds. Both use actual ManiSkill physics. The paper and editable slides use these outputs, not older offline replay metrics.
+Set `RUNROOT=results/my_run` to name an output directory. Set `MODELS_DIR` to reuse saved models; otherwise models are stored inside the run directory. `shadow` logs every predictor's scores online on fresh no-intervention trajectories. `closed-loop` selects each model's primary policy on validation rollouts, evaluates those locked policies on fresh test seeds, and also evaluates each model's best validation-scoring active threshold candidate on that test cohort. The paired test includes a no-intervention reference and uses actual ManiSkill physics. The paper and editable slides use these outputs, not older offline replay metrics.
 
-The unified runner defaults to `DECISION_RULE=stage_stall_guard`, which suppresses risk-triggered re-approach unless recent observed progress indicates a sustained stall. Set `DECISION_RULE=risk_only` to evaluate the plain risk threshold, or `progress_guard` for the progress-only filter. The chosen rule is saved in every rollout configuration. The measured 100-episode guard comparison is documented in [`docs/results.md`](results.md#closed-loop-stage-stall-guard-ablation).
+The unified runner defaults to `DECISION_RULE=stage_stall_guard`, which suppresses risk-triggered re-approach unless recent observed progress indicates a sustained stall. Set `DECISION_RULE=risk_only` for plain risk thresholds or `progress_guard` for the progress-only filter. Threshold selection defaults to `SELECTION_OBJECTIVE=success`, maximizing validation success with validation cost and intervention frequency as tie-breakers; set it to `cost` for cost-first selection. The chosen rule/objective are saved with the run. The earlier 100-episode guard ablation is documented in [`docs/results.md`](results.md#closed-loop-stage-stall-guard-ablation).
 
 - **Environment:** ManiSkill `PushCube-v1`, Panda, `state_dict`, `pd_ee_delta_pos`, one CPU simulator environment.
 - **Controller:** a simple geometric approach-and-push controller. It moves behind the cube, then pushes with the Panda gripper closed. It is not a pretrained expert; the open-gripper version failed to contact the cube in the initial real-physics run.
 - **Disturbances:** episode-fixed Gaussian noise on perceived cube and tool-center-point positions, with standard deviation selected from 0, 5, 12, or 25 mm. Physics remains unmodified.
-- **Models:** current-state MLP baseline (7 inputs), temporal MLP (21 inputs), rich temporal MLP (35 inputs), and a larger MLP using the same 35 rich temporal inputs. The training pipeline also includes logistic regression on current and temporal features, plus Random Forest on temporal and rich temporal features. This compares linear and tree-ensemble classifiers with the neural models on the same episode splits and outcome labels. Features use only the current and preceding five observations. See [model methods and results](results.md).
-- **Label:** eventual episode non-success at success termination or timeout. It is not a future-H-step failure label. Prediction windows use steps 5–29; warning lead is measured to the 50-step timeout.
+- **Models:** current-state MLP baseline (7 inputs), temporal MLP (21 inputs), rich temporal MLP (35 inputs), larger MLP (same 35 inputs), logistic regression, Random Forest, and an ARMA(1,1)-plus-logistic predictor. The ARMA component forecasts each observation channel from a past-only six-step window; a logistic head maps forecast values and innovation scales to episode-failure risk. ARMA order and logistic regularization are selected with training-only episode-grouped cross-validation. See [model methods and results](results.md).
+- **Label:** eventual episode non-success at success termination or timeout. It is not a future-H-step failure label. Current predictor windows are scored at steps 5–29; this cutoff prevents unvalidated late-episode scoring but can miss failures that emerge after step 29.
 - **Intervention:** the original baseline evaluates an eight-step switch to exact simulator cube/TCP poses. This is a privileged oracle-sensing simulation ablation, not a deployable sensor or recovery action.
 - **Splits:** episode-level train/validation/test splits use disjoint seeds. The newer predictor split uses 400/100/100 episodes; the historical pilot uses 200/60/60.
+
+The fixed-25-mm no-predictor challenge baseline is reproduced with:
+
+```bash
+.venv/bin/python forecast_extensions.py baseline \
+  --noise-mm 25 --episodes 100 --seed-base 996000 \
+  --out results/no_predictor_sigma25_20261128
+```
+
+It measured 70/100 successes and 30/100 failures. This is a separate fixed-noise seed cohort, not the baseline arm for the matched all-model test (which had 69 successes and 31 failures on seeds 998000–998099). See [the challenge run record](../results/no_predictor_sigma25_20261128/README.md) and [matched all-model results](results.md#all-model-fixed-25-mm-closed-loop-comparison).
+
+## All-model fixed-noise policy comparison
+
+The completed all-model comparison evaluates the current, temporal, rich temporal, and large temporal MLPs; current and temporal logistic models; temporal and rich Random Forests; and ARMA. All nine active candidates and the no-intervention reference were tested on matched seeds at fixed 25 mm observation noise. Validation candidates were $τ=0.20$ and $0.50$ on seeds 997000–997029; the locked test used seeds 998000–998099. The primary selector's no-intervention choices are retained, and `make_active_probe_selection.py` separately locks each model's best active validation candidate for the efficacy comparison.
+
+Reproduce the fixed-noise validation, selection, and test with:
+
+```bash
+.venv/bin/python forecast_extensions.py evaluate \
+  --models results/no_predictor_sigma25_20261128/models \
+  --out results/high_noise_all_models_20261128/validation \
+  --episodes 30 --seed-base 997000 \
+  --modes current temporal temporal_rich temporal_large logistic_current logistic_temporal random_forest_temporal random_forest_rich arma \
+  --thresholds 0.2 0.5 --intervention reapproach --variant raw \
+  --decision-rule stage_stall_guard --noise-mm 25
+
+.venv/bin/python forecast_extensions.py select \
+  --validation-metrics results/high_noise_all_models_20261128/validation/decision_metrics.json \
+  --out results/high_noise_all_models_20261128/selected_policies.json \
+  --objective success
+
+.venv/bin/python scripts/make_active_probe_selection.py \
+  --selection results/high_noise_all_models_20261128/selected_policies.json \
+  --out results/high_noise_all_models_20261128/active_candidate_policies.json
+
+.venv/bin/python forecast_extensions.py test \
+  --models results/no_predictor_sigma25_20261128/models \
+  --selection results/high_noise_all_models_20261128/active_candidate_policies.json \
+  --out results/high_noise_all_models_20261128/test_active_candidates \
+  --episodes 100 --seed-base 998000 --noise-mm 25
+```
+
+Measured outcome: no intervention and all nine model-triggered policies each had 69 successes and 31 failures; no active policy rescued or harmed an episode. See the [run README and source artifacts](../results/high_noise_all_models_20261128/).
 
 ## Environment setup
 

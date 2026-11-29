@@ -40,6 +40,7 @@ def main():
     p.add_argument("--seed-base", type=int, required=True)
     p.add_argument("--times", type=int, nargs="+", default=[7,10,13,16,19,22,25,28])
     p.add_argument("--models")
+    p.add_argument("--skip-unreached", action="store_true")
     p.add_argument("--batch-size", type=int, default=5)
     p.add_argument("--single-retries", type=int, default=2,
                    help="Number of attempts for a repeatedly crashing single seed")
@@ -59,7 +60,7 @@ def main():
     models = str(Path(a.models).resolve()) if a.models else None
     manifest = dict(seed_base=a.seed_base, episodes=a.episodes, times=times,
                     models=models, recovery="goal_aware", env_lifecycle="fresh_per_rollout",
-                    prefix_atol=1e-6)
+                    prefix_atol=1e-6, skip_unreached=a.skip_unreached)
     config = out / "configuration.json"
     if config.exists() and json.loads(config.read_text()) != manifest:
         raise SystemExit("Output directory has a different configuration; use a new --out.")
@@ -70,6 +71,8 @@ def main():
         cfg = json.loads((source/"configuration.json").read_text()) if (source/"configuration.json").exists() else None
         if cfg is None:
             return 0
+        if bool(cfg.get("skip_unreached", False)) != a.skip_unreached:
+            raise ValueError(f"Different skip-unreached setting in {source}")
         for key in ("times", "recovery", "env_lifecycle", "prefix_atol"):
             if cfg.get(key) != manifest[key]:
                 raise ValueError(f"Incompatible {key} in {source}")
@@ -130,6 +133,8 @@ def main():
                    "--times", *map(str, times)]
         if models:
             command += ["--models", models]
+        if a.skip_unreached:
+            command.append("--skip-unreached")
         print(f"Completed {len(seeds)-len(missing)}/{len(seeds)}; running seeds {first}..{batch[-1]}", flush=True)
         logfile = folder/"worker.log"
         with logfile.open("w") as log:

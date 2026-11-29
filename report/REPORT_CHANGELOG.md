@@ -1,5 +1,20 @@
 # Report changelog
 
+## 2026-11-29 — research-paper revision
+
+- Reframed the manuscript around the prediction-to-decision research questions; rewrote the abstract, introduction, related work, problem definition, methods, results, discussion, and conclusion in research-paper style.
+- Grounded the results in the current closed-loop 25 mm test and fresh logistic-temporal replication. Clarified that the reported label is eventual episode non-success, not a fixed-horizon event, and that model-policy rankings are exploratory because validation objectives differ.
+- Corrected the measurement-noise description to independent per-step Gaussian errors and specified the actual re-approach estimator, two-confirmation guard, model inputs, ARMA feature head, and test cohorts.
+- Added a reproducible 10-bin equal-width, control-step ECE calculation from saved no-intervention simulator scores. ECE is labeled descriptive because scores within an episode are correlated.
+- Regenerated the online-prediction and policy tables from measured JSON artifacts, clarified percentage-point intervals, corrected bibliographic author/title metadata against publisher proceedings, rebuilt the report PDF, and synchronized the final-report deliverable.
+
+## 2026-11-29 — reconciled report cohort and policy details
+
+- Replaced the stale abstract and methods description for the earlier 999000--999099 cohort with the primary 1005000--1005099 nine-policy comparison and fresh 1006000--1006099 logistic-temporal replication.
+- Corrected the primary intervention description to two stall confirmations and three-sample noisy-pose averaging during re-approach.
+- Kept exploratory filter-window and guard pilots summarized in the experiment README, clearly marked as validation pilots rather than independent test evidence.
+- Rebuilt the PDF after checking the report's cohort, threshold-selection, and intervention details against saved result artifacts.
+
 ## 2026-11-29 — iterative recovery-policy improvement
 
 - Added causal three-sample averaging of noisy cube/TCP poses during controller re-approach, bounded by approach completion or 25 steps. Kept the same recovery action and applied a two-confirmation stage/stall guard.

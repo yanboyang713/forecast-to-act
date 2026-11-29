@@ -1,0 +1,874 @@
+{
+  "source_run": "results/recovery_filter_test_20261129/all_models_stall2",
+  "protocol": "Online shadow probabilities from no-intervention closed-loop rollouts; each scored control step inherits its episode eventual-outcome label.",
+  "calibration_error": "Expected calibration error: weighted absolute gap between mean predicted probability and empirical outcome frequency in 10 equal-width bins over [0, 1].",
+  "unit": "control step; observations are clustered by episode, so ECE is descriptive and no confidence interval is reported.",
+  "episodes": 100,
+  "failed_episodes": 37,
+  "models": {
+    "current": {
+      "ece_10": 0.13595643636299973,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 345,
+          "mean_probability": 0.054454900348133856,
+          "outcome_rate": 0.3333333333333333,
+          "ece_contribution": 0.052035186251970685
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 343,
+          "mean_probability": 0.14608654397222112,
+          "outcome_rate": 0.3673469387755102,
+          "ece_contribution": 0.04104505971743005
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 273,
+          "mean_probability": 0.250948313555438,
+          "outcome_rate": 0.38095238095238093,
+          "ece_contribution": 0.019194759545357175
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 201,
+          "mean_probability": 0.3480840562587947,
+          "outcome_rate": 0.4079601990049751,
+          "ece_contribution": 0.006508980363430105
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 133,
+          "mean_probability": 0.4493169948122555,
+          "outcome_rate": 0.48120300751879697,
+          "ece_contribution": 0.0022935855543374873
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 92,
+          "mean_probability": 0.5501453986634379,
+          "outcome_rate": 0.532608695652174,
+          "ece_contribution": 0.000872567159024492
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 70,
+          "mean_probability": 0.645098888874054,
+          "outcome_rate": 0.6,
+          "ece_contribution": 0.0017073673451507734
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 53,
+          "mean_probability": 0.7469815803024004,
+          "outcome_rate": 0.6037735849056604,
+          "ece_contribution": 0.004104934427272699
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 53,
+          "mean_probability": 0.8450360568064563,
+          "outcome_rate": 0.660377358490566,
+          "ece_contribution": 0.005293083294073655
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 286,
+          "mean_probability": 0.9837894671029978,
+          "outcome_rate": 0.965034965034965,
+          "ece_contribution": 0.0029009127049526053
+        }
+      ]
+    },
+    "temporal": {
+      "ece_10": 0.2668554191520902,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 710,
+          "mean_probability": 0.024635378663418205,
+          "outcome_rate": 0.37464788732394366,
+          "ece_contribution": 0.1344017745532575
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 151,
+          "mean_probability": 0.1450969000032406,
+          "outcome_rate": 0.41721854304635764,
+          "ece_contribution": 0.02222302222796683
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 92,
+          "mean_probability": 0.24506857602492624,
+          "outcome_rate": 0.4891304347826087,
+          "ece_contribution": 0.012143694432507726
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 81,
+          "mean_probability": 0.34390034241440853,
+          "outcome_rate": 0.35802469135802467,
+          "ece_contribution": 0.0006187519007208801
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 68,
+          "mean_probability": 0.4496315393377753,
+          "outcome_rate": 0.38235294117647056,
+          "ece_contribution": 0.002474280516478486
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 56,
+          "mean_probability": 0.5497105589934758,
+          "outcome_rate": 0.39285714285714285,
+          "ece_contribution": 0.004750563171246427
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 60,
+          "mean_probability": 0.6492018193006516,
+          "outcome_rate": 0.43333333333333335,
+          "ece_contribution": 0.007004926532200699
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 46,
+          "mean_probability": 0.7541924883490023,
+          "outcome_rate": 0.2826086956521739,
+          "ece_contribution": 0.011732209012468419
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 86,
+          "mean_probability": 0.8604744534159816,
+          "outcome_rate": 0.4069767441860465,
+          "ece_contribution": 0.021092916708369075
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 499,
+          "mean_probability": 0.9884051200383173,
+          "outcome_rate": 0.8016032064128257,
+          "ece_contribution": 0.05041328009687415
+        }
+      ]
+    },
+    "temporal_rich": {
+      "ece_10": 0.2772728083787723,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 854,
+          "mean_probability": 0.01648243048481005,
+          "outcome_rate": 0.351288056206089,
+          "ece_contribution": 0.15463710349701038
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 104,
+          "mean_probability": 0.14365616283164576,
+          "outcome_rate": 0.46153846153846156,
+          "ece_contribution": 0.017879804794758706
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 80,
+          "mean_probability": 0.24703031424432992,
+          "outcome_rate": 0.4875,
+          "ece_contribution": 0.01040431306676777
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 55,
+          "mean_probability": 0.34709504355083814,
+          "outcome_rate": 0.43636363636363634,
+          "ece_contribution": 0.0026553664709053006
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 32,
+          "mean_probability": 0.45483739860355854,
+          "outcome_rate": 0.40625,
+          "ece_contribution": 0.0008408852110945772
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 36,
+          "mean_probability": 0.5432865271965662,
+          "outcome_rate": 0.3888888888888889,
+          "ece_contribution": 0.0030061195127508837
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 40,
+          "mean_probability": 0.6452514678239822,
+          "outcome_rate": 0.5,
+          "ece_contribution": 0.0031422708020331473
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 44,
+          "mean_probability": 0.7532083039933984,
+          "outcome_rate": 0.5227272727272727,
+          "ece_contribution": 0.005484675703466486
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 57,
+          "mean_probability": 0.854018071241546,
+          "outcome_rate": 0.40350877192982454,
+          "ece_contribution": 0.013888063851145552
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 547,
+          "mean_probability": 0.990498987041836,
+          "outcome_rate": 0.7696526508226691,
+          "ece_contribution": 0.06533420546883954
+        }
+      ]
+    },
+    "temporal_large": {
+      "ece_10": 0.28536273044179616,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 1004,
+          "mean_probability": 0.008982147926125549,
+          "outcome_rate": 0.35756972111553786,
+          "ece_contribution": 0.18928173254849648
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 79,
+          "mean_probability": 0.1474125506945803,
+          "outcome_rate": 0.46835443037974683,
+          "ece_contribution": 0.013712497834033615
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 40,
+          "mean_probability": 0.24607125744223596,
+          "outcome_rate": 0.325,
+          "ece_contribution": 0.0017074903744243172
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 21,
+          "mean_probability": 0.35331385901996065,
+          "outcome_rate": 0.47619047619047616,
+          "ece_contribution": 0.001395570016539116
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 31,
+          "mean_probability": 0.4363217767207853,
+          "outcome_rate": 0.4838709677419355,
+          "ece_contribution": 0.0007972011474611443
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 24,
+          "mean_probability": 0.5447559108336767,
+          "outcome_rate": 0.4583333333333333,
+          "ece_contribution": 0.0011217641211510227
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 21,
+          "mean_probability": 0.6656940664563861,
+          "outcome_rate": 0.5714285714285714,
+          "ece_contribution": 0.0010706194675955153
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 35,
+          "mean_probability": 0.7533553072384426,
+          "outcome_rate": 0.45714285714285713,
+          "ece_contribution": 0.0056070501640592164
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 42,
+          "mean_probability": 0.8537533226467314,
+          "outcome_rate": 0.38095238095238093,
+          "ece_contribution": 0.010739664440866804
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 552,
+          "mean_probability": 0.9905959791031437,
+          "outcome_rate": 0.7898550724637681,
+          "ece_contribution": 0.05992914032716892
+        }
+      ]
+    },
+    "logistic_current": {
+      "ece_10": 0.15180118853430802,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 163,
+          "mean_probability": 0.0857069971371282,
+          "outcome_rate": 0.31901840490797545,
+          "ece_contribution": 0.02056774443842515
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 654,
+          "mean_probability": 0.14095726128473923,
+          "outcome_rate": 0.3654434250764526,
+          "ece_contribution": 0.07940181239577097
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 285,
+          "mean_probability": 0.24193216347903537,
+          "outcome_rate": 0.4105263157894737,
+          "ece_contribution": 0.025986659496200604
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 147,
+          "mean_probability": 0.3484417465673823,
+          "outcome_rate": 0.4557823129251701,
+          "ece_contribution": 0.008533836265329801
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 93,
+          "mean_probability": 0.4453229526037811,
+          "outcome_rate": 0.3870967741935484,
+          "ece_contribution": 0.0029286287680647055
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 63,
+          "mean_probability": 0.553195992159465,
+          "outcome_rate": 0.5714285714285714,
+          "ece_contribution": 0.0006212290394557608
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 61,
+          "mean_probability": 0.6536804593977381,
+          "outcome_rate": 0.7213114754098361,
+          "ece_contribution": 0.002231201718084357
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 58,
+          "mean_probability": 0.7505366576128992,
+          "outcome_rate": 0.5689655172413793,
+          "ece_contribution": 0.0056955793085712025
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 57,
+          "mean_probability": 0.8542879129710951,
+          "outcome_rate": 0.7894736842105263,
+          "ece_contribution": 0.0019980589720672895
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 268,
+          "mean_probability": 0.9816924406966167,
+          "outcome_rate": 0.9552238805970149,
+          "ece_contribution": 0.0038364381323381653
+        }
+      ]
+    },
+    "logistic_temporal": {
+      "ece_10": 0.13277728177341114,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 187,
+          "mean_probability": 0.07248246085078003,
+          "outcome_rate": 0.32085561497326204,
+          "ece_contribution": 0.025119404986968165
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 543,
+          "mean_probability": 0.14836311142747574,
+          "outcome_rate": 0.35911602209944754,
+          "ece_contribution": 0.06189228258241249
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 324,
+          "mean_probability": 0.24386452478759083,
+          "outcome_rate": 0.3950617283950617,
+          "ece_contribution": 0.026494263909583867
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 154,
+          "mean_probability": 0.3448652648306512,
+          "outcome_rate": 0.43506493506493504,
+          "ece_contribution": 0.0075125739405514915
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 104,
+          "mean_probability": 0.44839508544940215,
+          "outcome_rate": 0.4519230769230769,
+          "ece_contribution": 0.00019843759505796458
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 82,
+          "mean_probability": 0.5470276075165447,
+          "outcome_rate": 0.5487804878048781,
+          "ece_contribution": 7.773725453939473e-05
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 59,
+          "mean_probability": 0.6488091955750676,
+          "outcome_rate": 0.5254237288135594,
+          "ece_contribution": 0.0039371241422006395
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 65,
+          "mean_probability": 0.7448787395770733,
+          "outcome_rate": 0.6153846153846154,
+          "ece_contribution": 0.004552254230670504
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 56,
+          "mean_probability": 0.8563625259058816,
+          "outcome_rate": 0.8214285714285714,
+          "ece_contribution": 0.0010580321529093403
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 275,
+          "mean_probability": 0.9802841132337397,
+          "outcome_rate": 0.9672727272727273,
+          "ece_contribution": 0.001935170978517253
+        }
+      ]
+    },
+    "random_forest_temporal": {
+      "ece_10": 0.10606984284424853,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 8,
+          "mean_probability": 0.09029303983107609,
+          "outcome_rate": 0.375,
+          "ece_contribution": 0.0012318310878049713
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 271,
+          "mean_probability": 0.16412990998450114,
+          "outcome_rate": 0.34317343173431736,
+          "ece_contribution": 0.026241641100162357
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 685,
+          "mean_probability": 0.2471214836921844,
+          "outcome_rate": 0.35766423357664234,
+          "ece_contribution": 0.04095283054129459
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 319,
+          "mean_probability": 0.3413686743464695,
+          "outcome_rate": 0.4169278996865204,
+          "ece_contribution": 0.013035907454557185
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 118,
+          "mean_probability": 0.4430146440622473,
+          "outcome_rate": 0.5254237288135594,
+          "ece_contribution": 0.005259206057682437
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 68,
+          "mean_probability": 0.5522043227864369,
+          "outcome_rate": 0.5735294117647058,
+          "ece_contribution": 0.0007842650354366065
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 62,
+          "mean_probability": 0.6570564921452383,
+          "outcome_rate": 0.6774193548387096,
+          "ece_contribution": 0.0006828001552164531
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 73,
+          "mean_probability": 0.7468068816609419,
+          "outcome_rate": 0.9041095890410958,
+          "ece_contribution": 0.006210436797593964
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 109,
+          "mean_probability": 0.8541059458443574,
+          "outcome_rate": 0.9908256880733946,
+          "ece_contribution": 0.00805973602107358
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 136,
+          "mean_probability": 0.9361978844908426,
+          "outcome_rate": 0.9852941176470589,
+          "ece_contribution": 0.003611188593426398
+        }
+      ]
+    },
+    "random_forest_rich": {
+      "ece_10": 0.10403296542084459,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 10,
+          "mean_probability": 0.08542376563485703,
+          "outcome_rate": 0.5,
+          "ece_contribution": 0.0022421645990543158
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 244,
+          "mean_probability": 0.16773708476199342,
+          "outcome_rate": 0.3524590163934426,
+          "ece_contribution": 0.02437650152410687
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 643,
+          "mean_probability": 0.2504191333508178,
+          "outcome_rate": 0.35769828926905134,
+          "ece_contribution": 0.037306921176540934
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 380,
+          "mean_probability": 0.34505872711147695,
+          "outcome_rate": 0.4,
+          "ece_contribution": 0.011291337857024753
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 135,
+          "mean_probability": 0.44744875199510253,
+          "outcome_rate": 0.5333333333333333,
+          "ece_contribution": 0.006270642769421935
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 56,
+          "mean_probability": 0.5538598332808966,
+          "outcome_rate": 0.5178571428571429,
+          "ece_contribution": 0.0010904005753002745
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 65,
+          "mean_probability": 0.6497205433020083,
+          "outcome_rate": 0.6923076923076923,
+          "ece_contribution": 0.0014971144864085759
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 87,
+          "mean_probability": 0.7541990754263851,
+          "outcome_rate": 0.9310344827586207,
+          "ece_contribution": 0.00832054106971579
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 131,
+          "mean_probability": 0.8526905406955514,
+          "outcome_rate": 0.9694656488549618,
+          "ece_contribution": 0.008273412205993922
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 98,
+          "mean_probability": 0.936531581512188,
+          "outcome_rate": 1.0,
+          "ece_contribution": 0.00336392915727722
+        }
+      ]
+    },
+    "arma": {
+      "ece_10": 0.13104013037557577,
+      "scored_steps": 1849,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 253,
+          "mean_probability": 0.06490014493920623,
+          "outcome_rate": 0.35968379446640314,
+          "ece_contribution": 0.04033545880496529
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 445,
+          "mean_probability": 0.14852617020616918,
+          "outcome_rate": 0.3595505617977528,
+          "ece_contribution": 0.050787373855194544
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.30000000000000004,
+          "count": 334,
+          "mean_probability": 0.24692770518434976,
+          "outcome_rate": 0.4161676646706587,
+          "ece_contribution": 0.030571198739008754
+        },
+        {
+          "bin": 3,
+          "lower": 0.30000000000000004,
+          "upper": 0.4,
+          "count": 186,
+          "mean_probability": 0.34784902796112727,
+          "outcome_rate": 0.3709677419354839,
+          "ece_contribution": 0.002325625094229491
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 134,
+          "mean_probability": 0.4462307445387441,
+          "outcome_rate": 0.4925373134328358,
+          "ece_contribution": 0.00335591142877679
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "count": 87,
+          "mean_probability": 0.5500981513370803,
+          "outcome_rate": 0.5172413793103449,
+          "ece_contribution": 0.0015459919774613207
+        },
+        {
+          "bin": 6,
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "count": 69,
+          "mean_probability": 0.6511070630349931,
+          "outcome_rate": 0.6086956521739131,
+          "ece_contribution": 0.0015826865059029322
+        },
+        {
+          "bin": 7,
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "count": 63,
+          "mean_probability": 0.753846518570645,
+          "outcome_rate": 0.7619047619047619,
+          "ece_contribution": 0.00027456426719814093
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 62,
+          "mean_probability": 0.8518436083255791,
+          "outcome_rate": 0.8548387096774194,
+          "ece_contribution": 0.00010043065647057538
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 216,
+          "mean_probability": 0.9801042414503042,
+          "outcome_rate": 0.9814814814814815,
+          "ece_contribution": 0.0001608890463679316
+        }
+      ]
+    }
+  }
+}

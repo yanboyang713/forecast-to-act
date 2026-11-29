@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.20)  29 NOV 2026 02:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.20)  29 NOV 2026 09:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -546,21 +546,11 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
-/enc/dvips/base/8r.enc}]
-Underfull \vbox (badness 2452) has occurred while \output is active []
-
- [2]
+/enc/dvips/base/8r.enc}] [2] [3]
 (../results/recovery_filter_test_20261129/all_models_stall2/online_prediction_t
 able.tex)
 (../results/recovery_filter_test_20261129/all_models_stall2/closed_loop_policy_
-table.tex)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [3]
-Underfull \vbox (badness 5245) has occurred while \output is active []
-
- [4]
-[5] (./Forecast_to_Act_Project_Milestone.bbl) [6
+table.tex) [4] [5] [6] (./Forecast_to_Act_Project_Milestone.bbl) [7
 
 ]
 (./Forecast_to_Act_Project_Milestone.aux)
@@ -570,29 +560,33 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `Forecast_to_Act_Project_Milestone.out' has n
 ot changed.
-(rerunfilecheck)             Checksum: 9C827F62EBAAA6EB6B045F7849EDF429;1017.
+(rerunfilecheck)             Checksum: 921194633E6404D1D16ED8ACAC43B110;1308.
  ) 
 Here is how much of TeX's memory you used:
- 13284 strings out of 467525
- 204039 string characters out of 5425860
- 670600 words of memory out of 5000000
- 41822 multiletter control sequences out of 15000+600000
- 651560 words of font info for 181 fonts, out of 8000000 for 9000
+ 13297 strings out of 467525
+ 204113 string characters out of 5425860
+ 668705 words of memory out of 5000000
+ 41820 multiletter control sequences out of 15000+600000
+ 650652 words of font info for 189 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,10n,93p,1114b,464s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,93p,1370b,464s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/font
-s/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
-10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/s
-hare/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texm
-f-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/
-times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Forecast_to_Act_Project_Milestone.pdf (6 pages, 132060 bytes)
+s/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/shar
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mtt10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb
+></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist
+/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/
+utmri8a.pfb>
+Output written on Forecast_to_Act_Project_Milestone.pdf (7 pages, 171032 bytes)
 .
 PDF statistics:
- 148 PDF objects out of 1000 (max. 8388607)
- 118 compressed objects within 2 object streams
- 29 named destinations out of 1000 (max. 500000)
- 35905 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 184 PDF objects out of 1000 (max. 8388607)
+ 145 compressed objects within 2 object streams
+ 32 named destinations out of 1000 (max. 500000)
+ 31825 words of extra memory for PDF output out of 35830 (max. 10000000)
 

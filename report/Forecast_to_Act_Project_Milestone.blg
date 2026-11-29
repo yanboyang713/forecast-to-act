@@ -5,42 +5,42 @@ The style file: corlabbrvnat.bst
 Database file #1: references.bib
 You've used 7 entries,
             2773 wiz_defined-function locations,
-            636 strings with 6198 characters,
-and the built_in function-call counts, 4596 in all, are:
-= -- 395
-> -- 315
+            638 strings with 6654 characters,
+and the built_in function-call counts, 6022 in all, are:
+= -- 501
+> -- 516
 < -- 10
-+ -- 106
-- -- 99
-* -- 386
-:= -- 675
-add.period$ -- 23
++ -- 172
+- -- 165
+* -- 546
+:= -- 898
+add.period$ -- 24
 call.type$ -- 7
-change.case$ -- 53
+change.case$ -- 76
 chr.to.int$ -- 7
 cite$ -- 14
-duplicate$ -- 201
-empty$ -- 335
-format.name$ -- 107
-if$ -- 982
+duplicate$ -- 219
+empty$ -- 365
+format.name$ -- 174
+if$ -- 1266
 int.to.chr$ -- 1
 int.to.str$ -- 1
 missing$ -- 7
-newline$ -- 45
+newline$ -- 46
 num.names$ -- 28
-pop$ -- 116
+pop$ -- 162
 preamble$ -- 1
-purify$ -- 46
+purify$ -- 69
 quote$ -- 0
-skip$ -- 179
+skip$ -- 221
 stack$ -- 0
-substring$ -- 176
-swap$ -- 58
-text.length$ -- 8
+substring$ -- 224
+swap$ -- 72
+text.length$ -- 9
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 77
 warning$ -- 0
-while$ -- 34
+while$ -- 37
 width$ -- 0
-write$ -- 104
+write$ -- 107

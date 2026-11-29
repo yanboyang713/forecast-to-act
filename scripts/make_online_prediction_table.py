@@ -1,45 +1,57 @@
 #!/usr/bin/env python3
-"""Create a LaTeX table from online closed-loop shadow-prediction metrics."""
+"""Build the report's online risk table from measured prediction metrics."""
 import argparse
 import json
 from pathlib import Path
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--metrics', required=True)
-    ap.add_argument('--out', required=True)
-    ap.add_argument('--noise-mm', type=float, help='Fixed observation-noise level for this cohort')
-    ap.add_argument('--seed-base', type=int, help='First matched test seed')
-    args = ap.parse_args()
-    data = json.loads(Path(args.metrics).read_text())
-    labels = {'current': 'MLP current', 'temporal': 'MLP temporal',
-              'temporal_rich': 'MLP rich temporal', 'temporal_large': 'MLP large temporal',
-              'logistic_current': 'Logistic current', 'logistic_temporal': 'Logistic temporal',
-              'random_forest_temporal': 'Random Forest temporal',
-              'random_forest_rich': 'Random Forest rich',
-              'arma': 'ARMA + logistic'}
-    rows = []
-    for mode, label in labels.items():
-        if mode not in data['models']:
-            continue
-        m = data['models'][mode]
-        ci = m.get('auroc_episode_bootstrap_95_ci')
-        auc = '--' if m.get('auroc') is None else f"{m['auroc']:.3f} [{ci[0]:.3f}, {ci[1]:.3f}]"
-        auprc = '--' if m.get('auprc') is None else f"{m['auprc']:.3f}"
-        brier = '--' if m.get('brier') is None else f"{m['brier']:.3f}"
-        rows.append(f"{label} & {m['scored_steps']} & {m['positive_episodes']}/{m['negative_episodes']} & {auc} & {auprc} & {brier} " + chr(92)*2)
-    cohort = ''
-    if args.noise_mm is not None:
-        cohort += f" Fixed observation noise: {args.noise_mm:g} mm."
-    if args.seed_base is not None:
-        cohort += f" Test seeds: {args.seed_base}--{args.seed_base + data['episode_count'] - 1}."
-    text = [r'\begin{table}[t]', r'\centering', r'\small',
-            rf'\caption{{Online shadow-risk diagnostics measured on no-intervention closed-loop ManiSkill test episodes.{cohort} Event labels are the outcome of the same simulator episode; AUROC intervals resample episodes.}}',
-            r'\label{tab:online-risk}', r'\begin{tabular}{lrrrrr}', r'\toprule',
-            r'Model & Steps & Failed/success episodes & AUROC [95\% CI] & AUPRC & Brier \\', r'\midrule',
-            *rows, r'\bottomrule', r'\end{tabular}', r'\end{table}']
-    Path(args.out).write_text('\n'.join(text) + '\n')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--metrics', required=True)
+    parser.add_argument('--calibration', required=True)
+    parser.add_argument('--out', required=True)
+    args = parser.parse_args()
+    metrics = json.loads(Path(args.metrics).read_text())
+    calibration = json.loads(Path(args.calibration).read_text())
+    models = metrics['models']
+    eces = calibration['models']
+    labels = {
+        'current': 'MLP current',
+        'temporal': 'MLP temporal',
+        'temporal_rich': 'MLP rich temporal',
+        'temporal_large': 'MLP large temporal',
+        'logistic_current': 'Logistic current',
+        'logistic_temporal': 'Logistic temporal',
+        'random_forest_temporal': 'Random Forest temporal',
+        'random_forest_rich': 'Random Forest rich',
+        'arma': 'ARMA + logistic',
+    }
+    failed = metrics['failed_episodes']
+    succeeded = metrics['episode_count'] - failed
+    lines = [
+        r'\begin{table*}[t]',
+        r'\centering',
+        r'\small',
+        r'\caption{Online risk diagnostics from 1,849 scored control steps in the no-intervention arm of the 25 mm test cohort (37 failed and 63 successful episodes; 925 failure-labeled and 924 success-labeled steps). AUROC confidence intervals resample episodes; ECE uses 10 equal-width bins at the control-step level and is descriptive. F1 is computed per step at the validation-locked threshold $\tau$.}',
+        r'\label{tab:online-risk}',
+        r'\resizebox{\textwidth}{!}{%',
+        r'\begin{tabular}{lrrrrrrr}',
+        r'\toprule',
+        r'Model & Steps & AUROC [95\% CI] & AUPRC & Brier & ECE$_{10}$ & $\tau$ & Step F1 \\',
+        r'\midrule',
+    ]
+    for key, label in labels.items():
+        row = models[key]
+        ci = row['auroc_episode_bootstrap_95_ci']
+        lines.append(
+            f"{label} & {row['scored_steps']} "
+            f"& {row['auroc']:.3f} [{ci[0]:.3f}, {ci[1]:.3f}] "
+            f"& {row['auprc']:.3f} & {row['brier']:.3f} "
+            f"& {eces[key]['ece_10']:.3f} & {row['selected_threshold']:.2f} "
+            f"& {row['f1']:.3f} " + chr(92) * 2
+        )
+    lines.extend([r'\bottomrule', r'\end{tabular}}', r'\end{table*}'])
+    Path(args.out).write_text('\n'.join(lines) + '\n')
 
 
 if __name__ == '__main__':

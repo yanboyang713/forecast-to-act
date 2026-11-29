@@ -350,7 +350,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 stall_epsilon_m=DEFAULT_STALL_EPSILON_M,
                 min_push_steps=DEFAULT_MIN_PUSH_STEPS,
                 stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
-                retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M):
+                retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M,
+                forced_step=None):
     """Run actual simulator trajectory using upstream controller and pose features.
 
     reapproach: reset controller's geometric approach stage, so it physically
@@ -382,6 +383,11 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         raise ValueError('Stall-gated decisions require reapproach or goal_aware intervention')
     if decision_rule == 'proactive_risk_guard' and intervention != 'goal_aware':
         raise ValueError('Proactive comparison freezes the V1 goal_aware recovery action')
+    if forced_step is not None:
+        if mode is not None or intervention != 'goal_aware' or decision_rule != 'risk_only':
+            raise ValueError('Forced timing requires mode=None, V1 recovery, and risk_only')
+        if not isinstance(forced_step, int) or not window - 1 <= forced_step <= min(SCORING_END, core.MAX_STEPS - 1):
+            raise ValueError('Forced step must be in the predictor scoring window')
     noise = core.sample_noise(seed)
     sensing_rng = np.random.default_rng(seed + 9173)
     corruption_rng = np.random.default_rng(seed + 177131)
@@ -472,6 +478,10 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
             guard_reasons[guard_reason] = guard_reasons.get(guard_reason, 0) + 1
         if decision_rule != 'stall_only':
             action_trigger = risk_trigger and not guard_block
+        if forced_step is not None and t == forced_step:
+            # Experimental intervention: no model, threshold, or guard selection.
+            action_trigger = True
+            guard_reason = 'forced_timing_experiment'
         # Capture diagnostic state that justified the decision *before* any
         # re-approach resets the per-stage counters.
         push_steps_for_decision = push_stage_steps

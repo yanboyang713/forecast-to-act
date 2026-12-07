@@ -1,0 +1,32 @@
+{
+  "selected": {
+    "arma": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.8333333333333334,
+      "validation_cost": 1.8603333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "arma_tau_0.2",
+      "best_active_threshold": 0.2,
+      "validation_active_success_rate": 0.8333333333333334,
+      "validation_active_cost": 1.8936666666666668,
+      "validation_active_interventions": 0.06666666666666667
+    }
+  },
+  "models": [
+    "arma"
+  ],
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 3,
+  "retry_improvement_m": 0.015,
+  "validation_metrics": "results/arma_closed_loop_20261128/validation/decision_metrics.json",
+  "selection_objective": "success",
+  "selection": "validation success; no intervention is eligible"
+}

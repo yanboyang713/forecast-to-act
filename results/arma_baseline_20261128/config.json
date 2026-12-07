@@ -1,0 +1,97 @@
+{
+  "window": 6,
+  "max_steps": 50,
+  "datasets": {
+    "train": "results/train_new.npz",
+    "validation": "results/val_new.npz",
+    "test": "results/test_new.npz"
+  },
+  "episodes": {
+    "train": 400,
+    "validation": 100,
+    "test": 100
+  },
+  "task": "PushCube-v1",
+  "robot": "panda",
+  "sim_backend": "physx_cpu",
+  "control_mode": "pd_ee_delta_pos",
+  "observation_mode": "state_dict",
+  "controller": "geometric approach-and-push; gripper closed",
+  "label": "eventual episode non-success by task timeout; not an H-step event",
+  "temporal_features": {
+    "temporal": "current + slope + population std over last 6 observations",
+    "temporal_rich": "current + net displacement + mean first difference + mean second difference + population std over last 6 observations"
+  },
+  "intervention": "temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle",
+  "prediction_threshold_for_f1": "selected on validation windows per model",
+  "calibration": "10 equal-width probability bins",
+  "models": {
+    "arma": {
+      "family": "arma_logistic",
+      "hidden_layers": null,
+      "arma_orders": {
+        "p": [
+          1,
+          2
+        ],
+        "q": [
+          0,
+          1
+        ]
+      },
+      "feature_mode": "arma"
+    }
+  },
+  "preprocessing": "StandardScaler fit on training windows for each model",
+  "model_selection": "training-only episode-grouped CV selects model hyperparameters; validation windows select each F1 threshold",
+  "hyperparameter_tuning": {
+    "enabled": true,
+    "method": "GridSearchCV with GroupKFold grouped by episode seed; select by training-only AUROC",
+    "folds": 3,
+    "candidate_settings_per_model": {
+      "mlp": 4,
+      "logistic_regression": 4,
+      "random_forest": 4,
+      "arma_logistic": 6
+    },
+    "validation_role": "select F1 decision threshold only after fitting; not used for hyperparameter search",
+    "selected": {
+      "arma": {
+        "best_params": {
+          "arma__p": 1,
+          "arma__q": 1,
+          "classifier__C": 10.0
+        },
+        "best_group_cv_auroc": 0.8626534188094284,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      }
+    }
+  },
+  "random_state": 42,
+  "temporal_window": {
+    "length": 6,
+    "features": [
+      "slope",
+      "population_std",
+      "net_displacement",
+      "mean_first_difference",
+      "mean_second_difference"
+    ],
+    "computed_from_past_observations_only": true
+  },
+  "episode_bootstrap": {
+    "resamples": 500,
+    "seed": 2026,
+    "confidence_interval": "percentile 95%; resample whole episodes"
+  },
+  "versions": {
+    "mani_skill": "3.0.1",
+    "sapien": "3.0.3",
+    "gymnasium": "1.4.0",
+    "torch": "2.15.0+cpu",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5"
+  }
+}

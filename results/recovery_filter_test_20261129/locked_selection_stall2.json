@@ -1,0 +1,77 @@
+{
+  "selected": {
+    "current": {
+      "policy": "current_tau_0.89",
+      "threshold": 0.89,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "temporal": {
+      "policy": "temporal_tau_0.99",
+      "threshold": 0.99,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "temporal_rich": {
+      "policy": "temporal_rich_tau_1",
+      "threshold": 1.0,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "temporal_large": {
+      "policy": "temporal_large_tau_1",
+      "threshold": 1.0,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "logistic_current": {
+      "policy": "logistic_current_tau_0.95",
+      "threshold": 0.95,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "logistic_temporal": {
+      "policy": "logistic_temporal_tau_0.5",
+      "threshold": 0.5,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "random_forest_temporal": {
+      "policy": "random_forest_temporal_tau_0.83",
+      "threshold": 0.83,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "random_forest_rich": {
+      "policy": "random_forest_rich_tau_0.73",
+      "threshold": 0.73,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "arma": {
+      "policy": "arma_tau_0.84",
+      "threshold": 0.84,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    }
+  },
+  "models": [
+    "current",
+    "temporal",
+    "temporal_rich",
+    "temporal_large",
+    "logistic_current",
+    "logistic_temporal",
+    "random_forest_temporal",
+    "random_forest_rich",
+    "arma"
+  ],
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 2,
+  "retry_improvement_m": 0.015,
+  "recovery_estimator": "mean3_until_push",
+  "fixed_observation_noise_mm": 25.0,
+  "validation_sources": {
+    "logistic_temporal": "results/recovery_filter_validation_20261129/filtered; 100 episodes, thresholds 0.50, 0.65, 0.85, 0.95",
+    "other_models": "results/diagnostic_threshold_policy_test_20261128/selected_policies.json; model-specific validation F1 cutoffs"
+  },
+  "selection_note": "Locked before independent test seeds 1005000-1005099. Two stall confirmations were selected on validation; all thresholds were fixed from validation sources recorded below."
+}

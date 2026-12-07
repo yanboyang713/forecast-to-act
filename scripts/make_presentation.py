@@ -149,7 +149,7 @@ def main():
     add_text(s, 1.2, 3.93, 4.8, .48, "7 inputs  →  (32, 16)  →  risk", 16, MUTED)
     add_rect(s, 7.05, 3.15, 5.3, 1.65)
     add_text(s, 7.3, 3.38, 4.8, .35, "Temporal-feature MLP", 20, WHITE, True)
-    add_text(s, 7.3, 3.93, 4.8, .62, "21 inputs: current + trend + variability\n28-feature and larger-network ablations", 15, MUTED)
+    add_text(s, 7.3, 3.93, 4.8, .62, "21 inputs: current + trend + variability\n35-feature rich and larger-network comparisons", 15, MUTED)
     add_text(s, 1.1, 5.35, 11.2, .63, "Label: eventual episode non-success by timeout/termination; not failure in a fixed future horizon H.", 17, GOLD, True)
     add_notes(s, "0:50. Walk through the state features and six-observation window. Explicitly distinguish eventual outcome from a fixed-horizon future event.")
 

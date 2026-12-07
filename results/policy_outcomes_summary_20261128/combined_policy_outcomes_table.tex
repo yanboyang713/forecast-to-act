@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Closed-loop ManiSkill policy outcomes. The eight-model and ARMA rows use separate mixed-noise cohorts and their own matched no-intervention baselines; the fixed-25-mm row is a separate no-predictor challenge baseline. Paired success changes are computed only within each matched cohort. Cost weights are illustrative.}
+\label{tab:closed-loop-policies}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrlrrr}
+\toprule
+Model / policy & Condition / seeds & Selected $\tau$ & Success & Failures & $\Delta$ success [95\% CI] & Interventions/ep. & Mean steps & Mean cost \\
+\midrule
+MLP current & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+MLP temporal & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+MLP rich temporal & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+MLP large temporal & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.44 & 1.299 \\
+Logistic current & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+Logistic temporal & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+Random Forest temporal & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.5 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+Random Forest rich temporal & Mixed noise (0/5/12/25 mm), 992000--992099 & 0.35 & 89/100 & 11 & +0.030 [+0.000, +0.070] & 0.09 & 15.49 & 1.300 \\
+No intervention & Mixed noise (0/5/12/25 mm), 992000--992099 & -- & 86/100 & 14 & -- & 0.00 & 15.70 & 1.557 \\
+ARMA + logistic & Mixed noise (0/5/12/25 mm), 994000--994099 & 0.2 & 88/100 & 12 & +0.010 [+0.000, +0.030] & 0.05 & 14.90 & 1.374 \\
+No intervention & Mixed noise (0/5/12/25 mm), 994000--994099 & -- & 87/100 & 13 & -- & 0.00 & 14.93 & 1.449 \\
+No predictor, no intervention & Fixed 25 mm, 996000--996099 & -- & 70/100 & 30 & -- & 0.00 & 29.64 & 3.296 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

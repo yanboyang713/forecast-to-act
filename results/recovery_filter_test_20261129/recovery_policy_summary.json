@@ -1,0 +1,240 @@
+{
+  "protocol": {
+    "environment": "ManiSkill PushCube-v1 with SAPIEN CPU PhysX",
+    "fixed_observation_noise_mm": 25,
+    "test_seed_range": [
+      1005000,
+      1005099
+    ],
+    "episodes": 100,
+    "decision_rule": "stage_stall_guard",
+    "stall_confirmations": 2,
+    "recovery": "reapproach; mean of latest 3 noisy cube/TCP poses during the reset approach, capped at 25 steps, with existing 8-step cooldown",
+    "thresholds": "validation-locked model-specific thresholds; see locked_selection_stall2.json"
+  },
+  "baseline": {
+    "successes": 63,
+    "failures": 37,
+    "mean_steps": 31.66,
+    "illustrative_cost": 4.0165999999999995
+  },
+  "filtered_model_policies": {
+    "current_tau_0.89": {
+      "successes": 69,
+      "failures": 31,
+      "mean_interventions_per_episode": 0.19,
+      "mean_steps": 30.98,
+      "illustrative_cost": 3.5047999999999995,
+      "rescued": 6,
+      "harmed": 0,
+      "paired_success_difference": 0.06,
+      "paired_success_95_ci": [
+        0.02,
+        0.11
+      ],
+      "paired_cost_difference": -0.5117999999999999,
+      "paired_cost_95_ci": [
+        -1.0076599999999998,
+        -0.11266500000000003
+      ]
+    },
+    "temporal_tau_0.99": {
+      "successes": 69,
+      "failures": 31,
+      "mean_interventions_per_episode": 0.21,
+      "mean_steps": 30.95,
+      "illustrative_cost": 3.5145,
+      "rescued": 6,
+      "harmed": 0,
+      "paired_success_difference": 0.06,
+      "paired_success_95_ci": [
+        0.02,
+        0.11
+      ],
+      "paired_cost_difference": -0.5021,
+      "paired_cost_95_ci": [
+        -0.99225,
+        -0.09628750000000001
+      ]
+    },
+    "temporal_rich_tau_1": {
+      "successes": 68,
+      "failures": 32,
+      "mean_interventions_per_episode": 0.17,
+      "mean_steps": 30.91,
+      "illustrative_cost": 3.5940999999999996,
+      "rescued": 5,
+      "harmed": 0,
+      "paired_success_difference": 0.05,
+      "paired_success_95_ci": [
+        0.01,
+        0.1
+      ],
+      "paired_cost_difference": -0.42249999999999993,
+      "paired_cost_95_ci": [
+        -0.88681,
+        -0.035037500000000055
+      ]
+    },
+    "temporal_large_tau_1": {
+      "successes": 66,
+      "failures": 34,
+      "mean_interventions_per_episode": 0.18,
+      "mean_steps": 31.27,
+      "illustrative_cost": 3.8026999999999997,
+      "rescued": 3,
+      "harmed": 0,
+      "paired_success_difference": 0.03,
+      "paired_success_95_ci": [
+        0.0,
+        0.07
+      ],
+      "paired_cost_difference": -0.2139,
+      "paired_cost_95_ci": [
+        -0.601535,
+        0.07
+      ]
+    },
+    "logistic_current_tau_0.95": {
+      "successes": 68,
+      "failures": 32,
+      "mean_interventions_per_episode": 0.19,
+      "mean_steps": 31.1,
+      "illustrative_cost": 3.606,
+      "rescued": 5,
+      "harmed": 0,
+      "paired_success_difference": 0.05,
+      "paired_success_95_ci": [
+        0.01,
+        0.09
+      ],
+      "paired_cost_difference": -0.41059999999999997,
+      "paired_cost_95_ci": [
+        -0.8133125,
+        -0.026175000000000014
+      ]
+    },
+    "logistic_temporal_tau_0.5": {
+      "successes": 69,
+      "failures": 31,
+      "mean_interventions_per_episode": 0.22,
+      "mean_steps": 30.98,
+      "illustrative_cost": 3.5197999999999996,
+      "rescued": 6,
+      "harmed": 0,
+      "paired_success_difference": 0.06,
+      "paired_success_95_ci": [
+        0.02,
+        0.11
+      ],
+      "paired_cost_difference": -0.4967999999999999,
+      "paired_cost_95_ci": [
+        -0.9965274999999999,
+        -0.1
+      ]
+    },
+    "random_forest_temporal_tau_0.83": {
+      "successes": 69,
+      "failures": 31,
+      "mean_interventions_per_episode": 0.18,
+      "mean_steps": 30.92,
+      "illustrative_cost": 3.4992,
+      "rescued": 6,
+      "harmed": 0,
+      "paired_success_difference": 0.06,
+      "paired_success_95_ci": [
+        0.02,
+        0.11
+      ],
+      "paired_cost_difference": -0.5174,
+      "paired_cost_95_ci": [
+        -1.015755,
+        -0.11016500000000003
+      ]
+    },
+    "random_forest_rich_tau_0.73": {
+      "successes": 69,
+      "failures": 31,
+      "mean_interventions_per_episode": 0.2,
+      "mean_steps": 30.84,
+      "illustrative_cost": 3.5084,
+      "rescued": 6,
+      "harmed": 0,
+      "paired_success_difference": 0.06,
+      "paired_success_95_ci": [
+        0.02,
+        0.11
+      ],
+      "paired_cost_difference": -0.5082,
+      "paired_cost_95_ci": [
+        -0.9911025,
+        -0.1052925
+      ]
+    },
+    "arma_tau_0.84": {
+      "successes": 68,
+      "failures": 32,
+      "mean_interventions_per_episode": 0.16,
+      "mean_steps": 31.21,
+      "illustrative_cost": 3.5921,
+      "rescued": 5,
+      "harmed": 0,
+      "paired_success_difference": 0.05,
+      "paired_success_95_ci": [
+        0.01,
+        0.1
+      ],
+      "paired_cost_difference": -0.42449999999999993,
+      "paired_cost_95_ci": [
+        -0.8995475,
+        -0.04559000000000001
+      ]
+    }
+  },
+  "raw_recovery_logistic_temporal": {
+    "successes": 67,
+    "failures": 33,
+    "mean_interventions_per_episode": 0.22,
+    "rescued": 4,
+    "harmed": 0,
+    "paired_success_difference": 0.04,
+    "paired_success_95_ci": [
+      0.01,
+      0.09
+    ]
+  },
+  "filtered_vs_raw_logistic_temporal": {
+    "paired_success_difference": 0.02,
+    "policies_with_higher_success": 5,
+    "policies_with_lower_success": 3,
+    "ties": 92,
+    "episode_bootstrap_95_ci": [
+      -0.03,
+      0.08
+    ]
+  },
+  "notes": [
+    "All active policy effects are paired by reset seed; trajectories may diverge after intervention.",
+    "Cost weights are illustrative, not deployment-calibrated.",
+    "The logistic temporal threshold was selected on a 100-episode closed-loop validation sweep; the other model cutoffs were selected in the earlier validation F1 search. Cross-model rankings are exploratory because cutoff objectives and validation sample sizes were not identical."
+  ],
+  "independent_logistic_temporal_replication": {
+    "source": "results/recovery_filter_test_20261129/logistic_temporal_replication",
+    "episodes": 100,
+    "seed_base": 1006000,
+    "baseline_successes": 66,
+    "baseline_failures": 34,
+    "policy_successes": 70,
+    "policy_failures": 30,
+    "mean_interventions_per_episode": 0.22,
+    "episodes_with_intervention": 21,
+    "interventions_on_baseline_success_episodes": 0,
+    "rescued": 4,
+    "harmed": 0,
+    "paired_success_difference": 0.04,
+    "paired_success_95_ci": [
+      0.01,
+      0.08
+    ]
+  }
+}

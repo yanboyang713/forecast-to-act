@@ -1,0 +1,173 @@
+/home/yanboyang713/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-w01aae74 because there was an issue with the default path (/home/yanboyang713/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[33;1m2026-11-28 20:51:00,800 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:05,786 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:08,973 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:13,961 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:18,864 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:21,775 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:25,847 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:28,054 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:31,069 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:31,866 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:33,594 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:38,494 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:43,468 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:46,583 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:50,342 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:51:55,265 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:00,204 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:01,791 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:06,789 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:11,689 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:16,534 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:21,263 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:22,814 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:27,614 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:29,877 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:32,008 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:36,307 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:40,444 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:44,219 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:45,236 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+no_intervention {'env_lifecycle': 'fresh_per_rollout', 'episodes': 30, 'successes': 22, 'success_rate': 0.7333333333333333, 'mean_interventions': 0.0, 'mean_suppressed_alerts': 0.0, 'guard_reason_counts': {}, 'mean_steps': 29.533333333333335, 'illustrative_cost': 2.962, 'failure_cost': 10.0, 'intervention_cost': 0.5, 'step_cost': 0.01, 'recovery': 'reapproach', 'risk_variant': 'raw', 'decision_rule': 'stage_stall_guard', 'near_goal_m': 0.08, 'min_progress_m': 0.003, 'stall_epsilon_m': 0.005, 'min_push_steps': 3, 'stall_confirmations': 3, 'retry_improvement_m': 0.015, 'fixed_observation_noise_mm': 25.0}
+[33;1m2026-11-28 20:52:50,126 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:54,826 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:52:58,041 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:02,983 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:07,866 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:10,766 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:14,716 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:16,929 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:19,783 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:20,606 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:22,364 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:27,227 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+[33;1m2026-11-28 20:53:32,114 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+[33;1m2026-11-28 20:53:35,215 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+[33;1m2026-11-28 20:53:38,730 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+[33;1m2026-11-28 20:53:43,160 - mani_skill  - WARNING - Requested to use render device "sapien_cuda", but CUDA device was not found. Falling back to "cpu" device. Rendering might be disabled.[0m
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():
+/home/yanboyang713/projects/forecast-to-act/.venv/lib/python3.12/site-packages/mani_skill/agents/base_agent.py:328: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  if np.isnan(action).any():

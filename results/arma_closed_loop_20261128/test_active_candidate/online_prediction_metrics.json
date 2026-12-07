@@ -1,0 +1,28 @@
+{
+  "source": "results/arma_closed_loop_20261128/test_active_candidate",
+  "protocol": "online shadow predictions logged during no-intervention closed-loop ManiSkill controller rollouts",
+  "label": "eventual episode non-success for the same rollout; not a fixed-horizon event",
+  "episode_count": 100,
+  "failed_episodes": 13,
+  "scored_steps": 724,
+  "thresholds_from_validation_policy_selection": true,
+  "models": {
+    "arma": {
+      "scored_steps": 724,
+      "positive_steps": 325,
+      "negative_steps": 399,
+      "selected_policy": "arma_tau_0.2",
+      "selected_threshold": 0.2,
+      "positive_episodes": 13,
+      "negative_episodes": 87,
+      "auroc": 0.7845999614420667,
+      "auroc_episode_bootstrap_95_ci": [
+        0.6611078526654024,
+        0.8860528263782917
+      ],
+      "auprc": 0.7490474527325612,
+      "brier": 0.2382139694073636,
+      "f1": 0.6580226904376013
+    }
+  }
+}

@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Closed-loop ManiSkill test outcomes for policies selected on validation rollouts by success rate; validation cost and intervention count break ties. Fixed observation noise: 25 mm. Matched test seeds: 998000--998099. Confidence intervals are paired episode bootstraps versus no intervention. Cost weights are illustrative.}
+\label{tab:closed-loop-policies}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrlrrr}
+\toprule
+Model & Selected $\tau$ & Success & Failures & $\Delta$ success [95\% CI] & Interventions/ep. & Mean steps & Mean cost \\
+\midrule
+MLP current & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.12 & 28.83 & 3.448 \\
+MLP temporal & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.12 & 28.83 & 3.448 \\
+MLP rich temporal & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.13 & 28.83 & 3.453 \\
+MLP large temporal & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.12 & 28.83 & 3.448 \\
+Logistic current & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.13 & 28.83 & 3.453 \\
+Logistic temporal & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.13 & 28.83 & 3.453 \\
+Random Forest temporal & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.13 & 28.83 & 3.453 \\
+Random Forest rich temporal & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.13 & 28.83 & 3.453 \\
+ARMA + logistic & 0.2 & 69/100 & 31 & +0.000 [+0.000, +0.000] & 0.13 & 28.83 & 3.453 \\
+No intervention & -- & 69/100 & 31 & -- & 0.00 & 28.83 & 3.388 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

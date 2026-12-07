@@ -18,10 +18,14 @@ import numpy as np
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GridSearchCV, GroupKFold
 from sklearn.metrics import (roc_auc_score, average_precision_score,
                              brier_score_loss, f1_score,
                              precision_recall_curve)
 import joblib
+from arma_model import ARMAWindowFeatures
 
 OBS_NAMES = ["cube_to_goal_x", "cube_to_goal_y", "tcp_to_cube_x", "tcp_to_cube_y", "tcp_to_cube_z", "goal_distance", "tcp_distance"]
 WINDOW = 6
@@ -60,13 +64,13 @@ def input_for_model(history, mode, window=WINDOW):
         return None
     window_data = np.stack(list(history)[-window:])
     now = window_data[-1]
-    if mode == 'current':
+    if mode in ('current', 'logistic_current'):
         return now
-    if mode == 'temporal':
+    if mode in ('temporal', 'logistic_temporal', 'random_forest_temporal'):
         slope = (window_data[-1] - window_data[0]) / (window - 1)
         variability = window_data.std(axis=0)
         return np.concatenate([now, slope, variability])
-    if mode in ('temporal_rich', 'temporal_large'):
+    if mode in ('temporal_rich', 'temporal_large', 'random_forest_rich'):
         # All quantities use only the present and preceding observations.
         # Net displacement captures progress, first differences capture local
         # motion, second differences capture changes in motion, and variability
@@ -77,6 +81,10 @@ def input_for_model(history, mode, window=WINDOW):
         variability = window_data.std(axis=0)
         return np.concatenate([now, window_data[-1] - window_data[0],
                                velocity, acceleration, variability])
+    if mode == 'arma':
+        # Keep the raw past-only sequence so the fitted ARMA feature mapper can
+        # generate one-step forecasts and innovation scales at each decision.
+        return window_data.reshape(-1)
     raise ValueError(mode)
 
 
@@ -315,7 +323,8 @@ def early_warning_summary(records, model, mode, threshold, window=WINDOW):
     }
 
 
-def train(train_file, val_file, test_file, out, window=WINDOW):
+def train(train_file, val_file, test_file, out, window=WINDOW,
+          tune=False, cv_folds=3, model_names=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     sets = [np.load(p, allow_pickle=True)['records'].tolist()
@@ -324,23 +333,88 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
     if ids[0] & ids[1] or ids[0] & ids[2] or ids[1] & ids[2]:
         raise ValueError('Train/validation/test seeds overlap!')
     results = {}
-    model_specs = [('current', (32, 16)), ('temporal', (32, 16)),
-                   ('temporal_rich', (32, 16)),
-                   ('temporal_large', (128, 64, 32))]
-    for mode, hidden_layers in model_specs:
-        trX, trY, _ = dataset(sets[0], mode, window)
+    model_specs = [
+        {'name':'current', 'family':'mlp', 'hidden_layers':(32, 16)},
+        {'name':'temporal', 'family':'mlp', 'hidden_layers':(32, 16)},
+        {'name':'temporal_rich', 'family':'mlp', 'hidden_layers':(32, 16)},
+        {'name':'temporal_large', 'family':'mlp', 'hidden_layers':(128, 64, 32)},
+        {'name':'logistic_current', 'family':'logistic_regression'},
+        {'name':'logistic_temporal', 'family':'logistic_regression'},
+        {'name':'random_forest_temporal', 'family':'random_forest'},
+        {'name':'random_forest_rich', 'family':'random_forest'},
+        {'name':'arma', 'family':'arma_logistic'},
+    ]
+    if model_names is not None:
+        requested = set(model_names)
+        known = {spec['name'] for spec in model_specs}
+        unknown = requested - known
+        if unknown:
+            raise ValueError(f'Unknown model names: {sorted(unknown)}')
+        model_specs = [spec for spec in model_specs if spec['name'] in requested]
+        if not model_specs:
+            raise ValueError('At least one model must be selected')
+    if tune and cv_folds < 2:
+        raise ValueError('Grouped cross-validation needs at least two folds')
+    fitted_specs = {}
+    for spec in model_specs:
+        mode = spec['name']
+        trX, trY, tr_groups = dataset(sets[0], mode, window)
         vaX, vaY, _ = dataset(sets[1], mode, window)
         teX, teY, _ = dataset(sets[2], mode, window)
         if len(np.unique(trY)) < 2:
             raise ValueError('Training labels contain only one class. Adjust perturbation or policy.')
-        model = Pipeline([
-            ('scale', StandardScaler()),
-            # Keep all windows from each trajectory on one side of the
-            # train/validation/test boundary; do not split training windows
-            # internally for early stopping.
-            ('mlp', MLPClassifier(hidden_layer_sizes=hidden_layers, max_iter=500,
-                                  early_stopping=False, random_state=42))])
-        model.fit(trX, trY)
+        if spec['family'] == 'mlp':
+            estimator = MLPClassifier(
+                hidden_layer_sizes=spec['hidden_layers'], max_iter=500,
+                early_stopping=False, random_state=42)
+        elif spec['family'] == 'logistic_regression':
+            estimator = LogisticRegression(max_iter=2000, random_state=42)
+        elif spec['family'] == 'random_forest':
+            estimator = RandomForestClassifier(
+                n_estimators=300, min_samples_leaf=2, n_jobs=-1,
+                random_state=42)
+        elif spec['family'] == 'arma_logistic':
+            estimator = LogisticRegression(max_iter=2000, random_state=42)
+        else:
+            raise ValueError(f"Unknown model family: {spec['family']}")
+        # Scaling is fitted only on training windows. It is needed by logistic
+        # regression and harmless for the tree-based models.
+        if spec['family'] == 'arma_logistic':
+            model = Pipeline([('arma', ARMAWindowFeatures(window=window)),
+                              ('scale', StandardScaler()), ('classifier', estimator)])
+        else:
+            model = Pipeline([('scale', StandardScaler()), ('classifier', estimator)])
+        if tune:
+            if spec['family'] == 'mlp':
+                param_grid = {'classifier__alpha':[1e-5, 1e-4, 1e-3, 1e-2]}
+            elif spec['family'] == 'logistic_regression':
+                param_grid = {'classifier__C':[0.01, 0.1, 1.0, 10.0]}
+            elif spec['family'] == 'arma_logistic':
+                # Require a moving-average term so the selected traditional
+                # baseline is genuinely ARMA rather than collapsing to AR(p).
+                param_grid = {'arma__p':[1, 2], 'arma__q':[1],
+                              'classifier__C':[0.1, 1.0, 10.0]}
+            else:
+                param_grid = {
+                    'classifier__max_depth':[None, 12],
+                    'classifier__min_samples_leaf':[1, 3],
+                }
+            search = GridSearchCV(
+                model, param_grid=param_grid,
+                cv=GroupKFold(n_splits=cv_folds), scoring='roc_auc',
+                n_jobs=1, refit=True, return_train_score=False)
+            search.fit(trX, trY, groups=tr_groups)
+            model = search.best_estimator_
+            fitted_specs[mode] = {
+                'best_params':search.best_params_,
+                'best_group_cv_auroc':float(search.best_score_),
+                'cv_folds':cv_folds,
+                'grouping':'episode seed; windows from an episode stay in one fold',
+                'selection_metric':'AUROC on training-only grouped cross-validation',
+            }
+        else:
+            model.fit(trX, trY)
+            fitted_specs[mode] = {'best_params':'fixed defaults; no hyperparameter search'}
         val_proba = model.predict_proba(vaX)[:, list(model.classes_).index(1)]
         threshold = select_f1_threshold(vaY, val_proba)
         proba = model.predict_proba(teX)[:, list(model.classes_).index(1)]
@@ -351,14 +425,30 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
                          'test_episode_bootstrap_95_ci': episode_bootstrap_ci(
                              sets[2], model, mode, threshold, window=window),
                          'train_windows': len(trY), 'val_windows': len(vaY),
+                         'training_tuning':fitted_specs[mode],
                          'test_episodes': len(sets[2]),
                          'test_failure_episodes': int(sum(not x['success'] for x in sets[2]))}
         joblib.dump(model, out / f'{mode}.joblib')
         print(mode, results[mode])
     (out / 'prediction_metrics.json').write_text(json.dumps(results, indent=2))
-    from importlib.metadata import version
+    from importlib.metadata import PackageNotFoundError, version
+    package_versions = {}
+    for name, package in [
+            ('mani_skill', 'mani-skill'), ('sapien', 'sapien'),
+            ('gymnasium', 'gymnasium'), ('torch', 'torch'),
+            ('scikit_learn', 'scikit-learn'), ('numpy', 'numpy')]:
+        try:
+            package_versions[name] = version(package)
+        except PackageNotFoundError:
+            # Offline training from saved simulator trajectories does not need
+            # the simulator packages installed in the model-fitting environment.
+            package_versions[name] = None
     (out / 'config.json').write_text(json.dumps({
          'window': window, 'max_steps': MAX_STEPS,
+         'datasets': {'train':str(train_file), 'validation':str(val_file),
+                      'test':str(test_file)},
+         'episodes': {'train':len(sets[0]), 'validation':len(sets[1]),
+                      'test':len(sets[2])},
          'task': 'PushCube-v1', 'robot': 'panda',
          'sim_backend': 'physx_cpu', 'control_mode': 'pd_ee_delta_pos',
          'observation_mode': 'state_dict',
@@ -369,18 +459,32 @@ def train(train_file, val_file, test_file, out, window=WINDOW):
          'intervention': 'temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle',
          'prediction_threshold_for_f1': 'selected on validation windows per model',
          'calibration': '10 equal-width probability bins',
-         'model': {'preprocessing':'StandardScaler fit on training windows',
-                   'classifier':'MLPClassifier', 'architectures':{
-                       name:list(layers) for name,layers in model_specs},
-                   'max_iter':500, 'early_stopping':False, 'random_state':42},
+         'models': {spec['name']:{'family':spec['family'],
+                   'hidden_layers':list(spec['hidden_layers'])
+                       if 'hidden_layers' in spec else None,
+                   'arma_orders':{'p':[1,2], 'q':[0,1]} if spec['family'] == 'arma_logistic' else None,
+                   'feature_mode':spec['name']}
+                   for spec in model_specs},
+         'preprocessing':'StandardScaler fit on training windows for each model',
+         'model_selection':('training-only episode-grouped CV selects model hyperparameters; '
+                            'validation windows select each F1 threshold' if tune else
+                            'fixed model settings; validation windows select each F1 threshold'),
+         'hyperparameter_tuning': {
+             'enabled':bool(tune),
+             'method':'GridSearchCV with GroupKFold grouped by episode seed; select by training-only AUROC',
+             'folds':cv_folds if tune else None,
+             'candidate_settings_per_model':({'mlp':4, 'logistic_regression':4,
+                                              'random_forest':4, 'arma_logistic':6}
+                                             if tune else 1),
+             'validation_role':'select F1 decision threshold only after fitting; not used for hyperparameter search',
+             'selected':fitted_specs,
+         },
+         'random_state':42,
          'temporal_window': {'length':window, 'features':['slope','population_std','net_displacement','mean_first_difference','mean_second_difference'],
                              'computed_from_past_observations_only':True},
          'episode_bootstrap': {'resamples':500, 'seed':2026,
                                'confidence_interval':'percentile 95%; resample whole episodes'},
-         'versions': {name: version(pkg) for name, pkg in [
-             ('mani_skill', 'mani-skill'), ('sapien', 'sapien'),
-             ('gymnasium', 'gymnasium'), ('torch', 'torch'),
-             ('scikit_learn', 'scikit-learn'), ('numpy', 'numpy')]}
+         'versions': package_versions
          }, indent=2))
     print('Models and prediction metrics saved to', out)
 
@@ -390,7 +494,13 @@ def evaluate(models_dir, out, episodes, seed_base, thresholds=(0.3, 0.5, 0.7), w
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     env = env_factory()
-    models = {m: joblib.load(Path(models_dir) / f'{m}.joblib') for m in ['current', 'temporal']}
+    model_modes = ['current', 'temporal', 'temporal_rich', 'temporal_large',
+                   'logistic_current', 'logistic_temporal',
+                   'random_forest_temporal', 'random_forest_rich']
+    models = {m: joblib.load(Path(models_dir) / f'{m}.joblib')
+              for m in model_modes if (Path(models_dir) / f'{m}.joblib').exists()}
+    if not models:
+        raise FileNotFoundError(f'No recognized predictor files in {models_dir}')
     results = {}
     try:
         conditions = [('no_intervention', None, None)] + [
@@ -447,6 +557,12 @@ def main():
     t = sub.add_parser('train'); t.add_argument('--train', required=True)
     t.add_argument('--val', required=True); t.add_argument('--test', required=True)
     t.add_argument('--out', required=True); t.add_argument('--window', type=int, default=WINDOW)
+    t.add_argument('--models', nargs='+', choices=['current','temporal','temporal_rich',
+                   'temporal_large','logistic_current','logistic_temporal',
+                   'random_forest_temporal','random_forest_rich','arma'])
+    t.add_argument('--tune', action='store_true',
+                   help='select hyperparameters with episode-grouped CV on training episodes only')
+    t.add_argument('--cv-folds', type=int, default=3)
     e = sub.add_parser('evaluate'); e.add_argument('--models', required=True)
     e.add_argument('--out', required=True); e.add_argument('--episodes', type=int, default=40)
     e.add_argument('--seed-base', type=int, default=400000)
@@ -454,7 +570,9 @@ def main():
     sub.add_parser('smoke')
     args = p.parse_args()
     if args.cmd == 'collect': collect(args.out, args.episodes, args.seed_base)
-    elif args.cmd == 'train': train(args.train, args.val, args.test, args.out, args.window)
+    elif args.cmd == 'train': train(args.train, args.val, args.test, args.out,
+                                    args.window, tune=args.tune, cv_folds=args.cv_folds,
+                                    model_names=args.models)
     elif args.cmd == 'evaluate': evaluate(args.models, args.out, args.episodes, args.seed_base, args.thresholds)
     else: smoke()
 

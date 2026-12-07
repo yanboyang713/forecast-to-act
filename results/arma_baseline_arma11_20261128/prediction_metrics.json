@@ -1,0 +1,120 @@
+{
+  "arma": {
+    "test": {
+      "n_windows": 617,
+      "failure_fraction": 0.3646677471636953,
+      "positive_windows": 225,
+      "negative_windows": 392,
+      "brier": 0.14754910318711995,
+      "ece_10_equal_width": 0.0724841567432148,
+      "f1": 0.6767895878524945,
+      "f1_threshold_from_validation": 0.24156435007804436,
+      "auroc": 0.8507709750566893,
+      "auprc": 0.8124765328488875
+    },
+    "validation": {
+      "n_windows": 687,
+      "failure_fraction": 0.32751091703056767,
+      "positive_windows": 225,
+      "negative_windows": 462,
+      "brier": 0.1880915975988467,
+      "ece_10_equal_width": 0.08586743599099757,
+      "f1": 0.5983263598326359,
+      "f1_threshold_from_validation": 0.24156435007804436,
+      "auroc": 0.7168157768157768,
+      "auprc": 0.621543318459205
+    },
+    "test_early_warning": {
+      "threshold_from_validation_f1": 0.24156435007804436,
+      "failure_episodes": 9,
+      "detected_failure_episodes": 9,
+      "missed_failure_seeds": [],
+      "detected_failure_seeds": [
+        700009,
+        700030,
+        700040,
+        700045,
+        700047,
+        700056,
+        700057,
+        700088,
+        700094
+      ],
+      "detection_fraction": 1.0,
+      "lead_time_to_timeout_steps": [
+        45,
+        45,
+        44,
+        42,
+        44,
+        45,
+        45,
+        41,
+        45
+      ],
+      "lead_time_to_timeout_seconds": [
+        2.25,
+        2.25,
+        2.2,
+        2.1,
+        2.2,
+        2.25,
+        2.25,
+        2.0500000000000003,
+        2.25
+      ],
+      "mean_lead_time_steps": 44.0,
+      "median_lead_time_steps": 45.0,
+      "false_alert_success_episodes": 20,
+      "successful_episodes": 91,
+      "false_alert_episode_rate": 0.21978021978021978,
+      "scored_steps": [
+        5,
+        29
+      ],
+      "failure_event": "non-success at 50-step timeout"
+    },
+    "test_episode_bootstrap_95_ci": {
+      "auroc": {
+        "lower_95": 0.7697147441885291,
+        "upper_95": 0.923642379788101,
+        "valid_resamples": 500
+      },
+      "auprc": {
+        "lower_95": 0.6078413453321807,
+        "upper_95": 0.9083484596726961,
+        "valid_resamples": 500
+      },
+      "brier": {
+        "lower_95": 0.08577511801154669,
+        "upper_95": 0.20934424452195463,
+        "valid_resamples": 500
+      },
+      "f1": {
+        "lower_95": 0.47588745551601425,
+        "upper_95": 0.7875319459656809,
+        "valid_resamples": 500
+      },
+      "ece_10_equal_width": {
+        "lower_95": 0.036852668821564925,
+        "upper_95": 0.17465198239169774,
+        "valid_resamples": 500
+      }
+    },
+    "train_windows": 2810,
+    "val_windows": 687,
+    "training_tuning": {
+      "best_params": {
+        "arma__p": 1,
+        "arma__q": 1,
+        "classifier__C": 10.0
+      },
+      "best_group_cv_auroc": 0.8626534188094284,
+      "cv_folds": 3,
+      "grouping": "episode seed; windows from an episode stay in one fold",
+      "selection_metric": "AUROC on training-only grouped cross-validation"
+    },
+    "test_episodes": 100,
+    "test_failure_episodes": 9
+  }
+}

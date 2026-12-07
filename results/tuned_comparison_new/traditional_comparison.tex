@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Traditional non-neural classifiers on the same held-out ManiSkill trajectories as the MLP comparison: 617 scored windows from 100 test episodes (nine timeout failures). Thresholds were selected on validation windows. AUROC intervals bootstrap whole episodes (500 resamples). False alerts count successful episodes alerted at least once.}
+\label{tab:traditional-predictors}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & AUROC (episode 95\% CI) & AUPRC & F1 & Brier & ECE$_{10}$ & False alerts \\
+\midrule
+Logistic regression, current (7) & 0.852 [0.768, 0.927] & 0.805 & 0.673 & 0.156 & 0.094 & 32/91 \\
+Logistic regression, temporal (21) & 0.866 [0.784, 0.936] & 0.819 & 0.709 & 0.149 & 0.082 & 25/91 \\
+Random Forest, temporal (21) & 0.881 [0.815, 0.937] & 0.837 & 0.711 & 0.136 & 0.082 & 25/91 \\
+Random Forest, rich temporal (35) & 0.880 [0.816, 0.935] & 0.835 & 0.709 & 0.136 & 0.077 & 22/91 \\
+\bottomrule
+\end{tabular}}
+\end{table}

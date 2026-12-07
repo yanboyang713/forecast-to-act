@@ -1,0 +1,36 @@
+{
+  "logistic_temporal_tau_0.5": {
+    "matched_seeds": 100,
+    "rescued": 2,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": -0.1284,
+    "mean_success_rate_difference_vs_none": 0.02,
+    "paired_95_ci_cost_difference": [
+      -0.43832,
+      0.085
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.05
+    ],
+    "n_policy_wins_on_cost": 2,
+    "n_policy_loses_on_cost": 12
+  },
+  "logistic_temporal_tau_0.65": {
+    "matched_seeds": 100,
+    "rescued": 2,
+    "harmed": 0,
+    "mean_cost_difference_vs_none": -0.1284,
+    "mean_success_rate_difference_vs_none": 0.02,
+    "paired_95_ci_cost_difference": [
+      -0.43832,
+      0.085
+    ],
+    "paired_95_ci_success_rate_difference": [
+      0.0,
+      0.05
+    ],
+    "n_policy_wins_on_cost": 2,
+    "n_policy_loses_on_cost": 12
+  }
+}

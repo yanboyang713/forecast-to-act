@@ -1,0 +1,2 @@
+{"policy": "no_intervention", "seed": 1000014, "noise_mm": 25.0, "success": false, "steps": 50, "interventions": 0, "suppressed_alerts": 0, "guard_reasons": {}, "cost": 10.5}
+{"policy": "logistic_temporal_tau_0.85", "seed": 1000014, "noise_mm": 25.0, "success": true, "steps": 27, "interventions": 1, "suppressed_alerts": 2, "guard_reasons": {"progress_or_unconfirmed_stall": 2}, "cost": 0.77}

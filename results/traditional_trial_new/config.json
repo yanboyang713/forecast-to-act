@@ -1,0 +1,110 @@
+{
+  "window": 6,
+  "max_steps": 50,
+  "datasets": {
+    "train": "results/train_new.npz",
+    "validation": "results/val_new.npz",
+    "test": "results/test_new.npz"
+  },
+  "episodes": {
+    "train": 400,
+    "validation": 100,
+    "test": 100
+  },
+  "task": "PushCube-v1",
+  "robot": "panda",
+  "sim_backend": "physx_cpu",
+  "control_mode": "pd_ee_delta_pos",
+  "observation_mode": "state_dict",
+  "controller": "geometric approach-and-push; gripper closed",
+  "label": "eventual episode non-success by task timeout; not an H-step event",
+  "temporal_features": {
+    "temporal": "current + slope + population std over last 6 observations",
+    "temporal_rich": "current + net displacement + mean first difference + mean second difference + population std over last 6 observations"
+  },
+  "intervention": "temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle",
+  "prediction_threshold_for_f1": "selected on validation windows per model",
+  "calibration": "10 equal-width probability bins",
+  "models": {
+    "current": {
+      "family": "mlp",
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "feature_mode": "current"
+    },
+    "temporal": {
+      "family": "mlp",
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "feature_mode": "temporal"
+    },
+    "temporal_rich": {
+      "family": "mlp",
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "feature_mode": "temporal_rich"
+    },
+    "temporal_large": {
+      "family": "mlp",
+      "hidden_layers": [
+        128,
+        64,
+        32
+      ],
+      "feature_mode": "temporal_large"
+    },
+    "logistic_current": {
+      "family": "logistic_regression",
+      "hidden_layers": null,
+      "feature_mode": "logistic_current"
+    },
+    "logistic_temporal": {
+      "family": "logistic_regression",
+      "hidden_layers": null,
+      "feature_mode": "logistic_temporal"
+    },
+    "random_forest_temporal": {
+      "family": "random_forest",
+      "hidden_layers": null,
+      "feature_mode": "random_forest_temporal"
+    },
+    "random_forest_rich": {
+      "family": "random_forest",
+      "hidden_layers": null,
+      "feature_mode": "random_forest_rich"
+    }
+  },
+  "preprocessing": "StandardScaler fit on training windows for each model",
+  "model_selection": "fixed model settings; F1 thresholds selected on validation windows",
+  "random_state": 42,
+  "temporal_window": {
+    "length": 6,
+    "features": [
+      "slope",
+      "population_std",
+      "net_displacement",
+      "mean_first_difference",
+      "mean_second_difference"
+    ],
+    "computed_from_past_observations_only": true
+  },
+  "episode_bootstrap": {
+    "resamples": 500,
+    "seed": 2026,
+    "confidence_interval": "percentile 95%; resample whole episodes"
+  },
+  "versions": {
+    "mani_skill": null,
+    "sapien": null,
+    "gymnasium": null,
+    "torch": null,
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5"
+  }
+}

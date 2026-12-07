@@ -1,0 +1,125 @@
+{
+  "run": "results/recovery_filter_test_20261129/all_models_stall2",
+  "episodes": 100,
+  "baseline_failures": 37,
+  "active_policy_count": 9,
+  "active_policy_intervention_seed_union": 23,
+  "active_policy_intervention_seed_intersection": 14,
+  "pairwise_trigger_set_jaccard_min": 0.7,
+  "pairwise_trigger_set_jaccard_max": 0.9523809523809523,
+  "same_state_shadow_vote_threshold": 0.5,
+  "same_state_shadow_vote_different_action_rate": 0.5002704164413196,
+  "same_state_shadow_votes_by_model": {
+    "current": {
+      "intervene_votes": 554,
+      "observations": 1849
+    },
+    "temporal": {
+      "intervene_votes": 747,
+      "observations": 1849
+    },
+    "temporal_rich": {
+      "intervene_votes": 724,
+      "observations": 1849
+    },
+    "temporal_large": {
+      "intervene_votes": 674,
+      "observations": 1849
+    },
+    "logistic_current": {
+      "intervene_votes": 507,
+      "observations": 1849
+    },
+    "logistic_temporal": {
+      "intervene_votes": 537,
+      "observations": 1849
+    },
+    "random_forest_temporal": {
+      "intervene_votes": 448,
+      "observations": 1849
+    },
+    "random_forest_rich": {
+      "intervene_votes": 437,
+      "observations": 1849
+    },
+    "arma": {
+      "intervene_votes": 497,
+      "observations": 1849
+    }
+  },
+  "policies": {
+    "arma_tau_0.84": {
+      "episodes_with_intervention": 16,
+      "baseline_failure_episodes_intervened": 16,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 18.5,
+      "rescued": 5,
+      "harmed": 0
+    },
+    "current_tau_0.89": {
+      "episodes_with_intervention": 19,
+      "baseline_failure_episodes_intervened": 19,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 19,
+      "rescued": 6,
+      "harmed": 0
+    },
+    "logistic_current_tau_0.95": {
+      "episodes_with_intervention": 19,
+      "baseline_failure_episodes_intervened": 19,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 19,
+      "rescued": 5,
+      "harmed": 0
+    },
+    "logistic_temporal_tau_0.5": {
+      "episodes_with_intervention": 22,
+      "baseline_failure_episodes_intervened": 22,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 18.0,
+      "rescued": 6,
+      "harmed": 0
+    },
+    "random_forest_rich_tau_0.73": {
+      "episodes_with_intervention": 20,
+      "baseline_failure_episodes_intervened": 20,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 18.5,
+      "rescued": 6,
+      "harmed": 0
+    },
+    "random_forest_temporal_tau_0.83": {
+      "episodes_with_intervention": 18,
+      "baseline_failure_episodes_intervened": 18,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 18.5,
+      "rescued": 6,
+      "harmed": 0
+    },
+    "temporal_large_tau_1": {
+      "episodes_with_intervention": 18,
+      "baseline_failure_episodes_intervened": 18,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 18.5,
+      "rescued": 3,
+      "harmed": 0
+    },
+    "temporal_rich_tau_1": {
+      "episodes_with_intervention": 17,
+      "baseline_failure_episodes_intervened": 17,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 17,
+      "rescued": 5,
+      "harmed": 0
+    },
+    "temporal_tau_0.99": {
+      "episodes_with_intervention": 21,
+      "baseline_failure_episodes_intervened": 21,
+      "baseline_success_episodes_intervened": 0,
+      "median_first_intervention_step": 19,
+      "rescued": 6,
+      "harmed": 0
+    }
+  },
+  "interpretation": "Prediction votes can differ while the shared decision guard and recovery action produce highly overlapping executed interventions. Compare model trigger sets with paired outcomes before attributing policy effects to prediction quality."
+}

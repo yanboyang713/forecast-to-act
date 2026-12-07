@@ -1,0 +1,74 @@
+{
+  "selected": {
+    "current": {
+      "policy": "current_tau_0.89",
+      "threshold": 0.89,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "temporal": {
+      "policy": "temporal_tau_0.99",
+      "threshold": 0.99,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "temporal_rich": {
+      "policy": "temporal_rich_tau_1",
+      "threshold": 1.0,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "temporal_large": {
+      "policy": "temporal_large_tau_1",
+      "threshold": 1.0,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "logistic_current": {
+      "policy": "logistic_current_tau_0.95",
+      "threshold": 0.95,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "logistic_temporal": {
+      "policy": "logistic_temporal_tau_0.85",
+      "threshold": 0.85,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "random_forest_temporal": {
+      "policy": "random_forest_temporal_tau_0.83",
+      "threshold": 0.83,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "random_forest_rich": {
+      "policy": "random_forest_rich_tau_0.73",
+      "threshold": 0.73,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    },
+    "arma": {
+      "policy": "arma_tau_0.84",
+      "threshold": 0.84,
+      "threshold_objective": "validation episode-level F1 for eventual episode failure"
+    }
+  },
+  "models": [
+    "current",
+    "temporal",
+    "temporal_rich",
+    "temporal_large",
+    "logistic_current",
+    "logistic_temporal",
+    "random_forest_temporal",
+    "random_forest_rich",
+    "arma"
+  ],
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 3,
+  "retry_improvement_m": 0.015,
+  "fixed_observation_noise_mm": 25.0,
+  "threshold_source": "results/high_noise_all_models_20261128/test_active_candidates/diagnostic_threshold_tuning.json",
+  "selection": "Diagnostic cutoffs selected on validation-only episode-level F1; tested as locked active-policy thresholds on fresh matched seeds.",
+  "note": "Policy threshold is evaluated prospectively; do not tune using test outcomes."
+}

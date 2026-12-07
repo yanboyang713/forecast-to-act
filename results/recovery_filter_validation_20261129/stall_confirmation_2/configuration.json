@@ -1,0 +1,24 @@
+{
+  "models": "results/no_predictor_sigma25_20261128/models",
+  "seed_base": 1000000,
+  "episodes": 30,
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "risk_variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 2,
+  "retry_improvement_m": 0.015,
+  "recovery_estimator": "mean3_until_push",
+  "fixed_observation_noise_mm": 25.0,
+  "trace_seeds": [],
+  "trace_all": false,
+  "calibrators": null,
+  "thresholds": [
+    0.5
+  ],
+  "note": "For validation selection, run `select` on these saved metrics."
+}

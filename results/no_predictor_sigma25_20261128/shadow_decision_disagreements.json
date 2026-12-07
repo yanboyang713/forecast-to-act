@@ -1,0 +1,9 @@
+{
+  "shared_states": 0,
+  "threshold": 0.5,
+  "different_action_rate": null,
+  "episodes_with_disagreement": 0,
+  "eligible_episodes": 0,
+  "by_model": {},
+  "note": "Shadow actions are predictions on the same states, not executed outcomes."
+}

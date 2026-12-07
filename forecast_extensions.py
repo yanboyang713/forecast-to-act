@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Supplementary experiments for yanboyang713/forecast-to-act.
 
-Place beside upstream experiment.py. Does not change the original implementation,
-model files, or historical reported results. Needs numpy, scikit-learn, joblib;
-ManiSkill is required only by the `evaluate` and `test` commands.
+Uses the models and feature extraction in experiment.py without changing
+historical run artifacts. Needs numpy, scikit-learn, joblib; ManiSkill is
+required only by the `evaluate` and `test` commands.
 
 Run `python forecast_extensions.py --help` for commands.
 """
@@ -27,7 +27,9 @@ from goal_aware_recovery_v21 import GoalAwareRecoveryV21
 from goal_aware_recovery_v3 import GoalAwareRecoveryV3
 from proactive_policy import proactive_decision, update_risk_streak
 
-MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large')
+MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large',
+         'logistic_current', 'logistic_temporal',
+         'random_forest_temporal', 'random_forest_rich', 'arma')
 SCORING_END = 29  # Upstream model training uses steps 5..29 inclusive.
 FAIL_COST = 10.0
 INTERVENTION_COST = 0.5
@@ -138,9 +140,14 @@ def load_records(path):
     return np.load(path, allow_pickle=True)['records'].tolist()
 
 
-def load_models(path, requested=MODES):
+def load_models(path, requested=None):
     path = Path(path)
     models = {}
+    if requested is None:
+        # Older saved model sets remain usable after new model families are added.
+        requested = [mode for mode in MODES if (path / f'{mode}.joblib').exists()]
+        if not requested:
+            raise FileNotFoundError(f'No recognized trained models found in {path}')
     for mode in requested:
         f = path / f'{mode}.joblib'
         if not f.exists():
@@ -395,7 +402,10 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     controller = core.PushController()
     recovery_controller = None  # Goal-aware recovery takes control until episode end.
     hist = deque(maxlen=window)
+    recent_poses = deque(maxlen=recovery_windows[recovery_estimator])
     active = 0
+    recovery_steps_remaining = 0
+    recovery_push_steps_remaining = 0
     n_interventions = 0
     decisions = []
     trajectory = []  # Only populated for requested diagnostic seeds.
@@ -412,6 +422,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         cube, goal, tcp = core.poses(obs)
         measurement_error = sensing_rng.normal(0, noise, (2, 3))
         noisy_cube, noisy_tcp = cube + measurement_error[0], tcp + measurement_error[1]
+        recent_poses.append((noisy_cube.copy(), noisy_tcp.copy()))
         hist.append(core.features(noisy_cube, goal, noisy_tcp))
         stage_before = int(controller.stage)
         active_before = int(active)
@@ -499,6 +510,8 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                     push_stage_steps = 0
                     stalled_windows = 0
                 controller.stage = 0
+                if recovery_until_push:
+                    recovery_steps_remaining = 25
                 action = 'reapproach'
             elif intervention == 'goal_aware':
                 # V1 is retained unchanged for experimental comparisons.
@@ -575,6 +588,14 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                            if recovery_controller is not None else None)
         stage_after_action = int(controller.stage)
         obs, _, terminated, truncated, info = env.step(cmd)
+        if recovery_steps_remaining > 0:
+            if stage_after_action == 1:
+                recovery_steps_remaining = 0
+                recovery_push_steps_remaining = recovery_push_steps
+            else:
+                recovery_steps_remaining -= 1
+        elif recovery_push_steps_remaining > 0:
+            recovery_push_steps_remaining -= 1
         steps = t + 1
         success = core.scalar(info.get('success', False))
         if trace:
@@ -649,7 +670,9 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
                       stall_epsilon_m=DEFAULT_STALL_EPSILON_M,
                       min_push_steps=DEFAULT_MIN_PUSH_STEPS,
                       stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
-                      retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M):
+                      retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M,
+                      recovery_estimator='raw',
+                      fixed_noise_mm=None):
     """Use same seeds/noise assignment for every policy; no claims of state-wise
     counterfactual effect once policies diverge in physical state.
     """
@@ -689,6 +712,8 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
                                   min_push_steps=min_push_steps,
                                   stall_confirmations=stall_confirmations,
                                   retry_improvement_m=retry_improvement_m,
+                                  recovery_estimator=recovery_estimator,
+                                  fixed_noise_mm=fixed_noise_mm,
                                   trace=(trace_all or seed in trace_seeds))
             finally:
                 # Never close an environment injected by a caller.
@@ -714,25 +739,45 @@ def evaluate_rollouts(models, episodes, seed_base, thresholds, intervention='rea
                 'decision_rule': decision_rule, 'near_goal_m': near_goal_m,
                 'min_progress_m': min_progress_m, 'stall_epsilon_m': stall_epsilon_m,
                 'min_push_steps': min_push_steps, 'stall_confirmations': stall_confirmations,
-                'retry_improvement_m': retry_improvement_m}
+                'retry_improvement_m': retry_improvement_m,
+                'recovery_estimator': recovery_estimator}
+        summaries[name]['fixed_observation_noise_mm'] = fixed_noise_mm
         print(name, summaries[name], flush=True)
     return summaries, all_records, all_decisions
 
 
-def selection_from_validation(metrics, modes):
+def selection_from_validation(metrics, modes, objective='cost'):
     """Policies chosen on validation rollouts only, with no-intervention allowed."""
+    if objective not in ('cost', 'success'):
+        raise ValueError(f'Unknown selection objective: {objective}')
     baseline = metrics['no_intervention']
     result = {}
     for mode in modes:
         candidates = [('no_intervention', baseline)]
         candidates.extend((key,val) for key,val in metrics.items()
                           if key.startswith(f'{mode}_tau_'))
-        best_key, best = min(candidates, key=lambda x:
-                             (x[1]['illustrative_cost'], -x[1]['success_rate']))
+        if objective == 'success':
+            best_key, best = min(candidates, key=lambda x:
+                                 (-x[1]['success_rate'], x[1]['illustrative_cost'],
+                                  x[1]['mean_interventions']))
+        else:
+            best_key, best = min(candidates, key=lambda x:
+                                 (x[1]['illustrative_cost'], -x[1]['success_rate']))
+        active = [(key, val) for key, val in candidates if key != 'no_intervention']
+        active_key, active_best = min(active, key=lambda x:
+                                      (-x[1]['success_rate'], x[1]['illustrative_cost'],
+                                       x[1]['mean_interventions']))
         result[mode] = {'policy': best_key,
                         'threshold': None if best_key == 'no_intervention'
                         else float(best_key.split('_tau_')[-1]),
-                        'validation_cost': best['illustrative_cost']}
+                        'validation_success_rate': best['success_rate'],
+                        'validation_cost': best['illustrative_cost'],
+                        'selection_objective': objective,
+                        'best_active_policy': active_key,
+                        'best_active_threshold': float(active_key.split('_tau_')[-1]),
+                        'validation_active_success_rate': active_best['success_rate'],
+                        'validation_active_cost': active_best['illustrative_cost'],
+                        'validation_active_interventions': active_best['mean_interventions']}
     return result
 
 
@@ -847,17 +892,43 @@ def main():
     ev.add_argument('--min-push-steps', type=int, default=DEFAULT_MIN_PUSH_STEPS)
     ev.add_argument('--stall-confirmations', type=int, default=DEFAULT_STALL_CONFIRMATIONS)
     ev.add_argument('--retry-improvement-m', type=float, default=DEFAULT_RETRY_IMPROVEMENT_M)
+    ev.add_argument('--recovery-estimator',
+                    choices=['raw', 'mean3', 'mean5', 'mean3_until_push', 'mean5_until_push',
+                             'mean3_until_push_plus5', 'mean3_until_push_plus10'],
+                    default='raw',
+                    help='Past-noisy-pose mean used during recovery; until_push lasts until the controller reaches push stage')
+    ev.add_argument('--noise-mm', type=float,
+                    help='Use a fixed episode observation-noise standard deviation (mm) instead of the seed-sampled mix')
     ev.add_argument('--trace-seeds', type=int, nargs='*', default=[])
     ev.add_argument('--trace-all', action='store_true')
+    bl = subs.add_parser('baseline', help='Run a no-predictor, no-intervention simulator cohort')
+    bl.add_argument('--out', required=True)
+    bl.add_argument('--seed-base', type=int, required=True)
+    bl.add_argument('--episodes', type=int, required=True)
+    bl.add_argument('--noise-mm', type=float, required=True,
+                    help='Fixed episode observation-noise standard deviation (mm)')
+    bl.add_argument('--trace-seeds', type=int, nargs='*', default=[])
+    bl.add_argument('--trace-all', action='store_true')
+    sh = subs.add_parser('shadow', help='Score all models online during no-intervention closed-loop rollouts')
+    sh.add_argument('--models', required=True)
+    sh.add_argument('--out', required=True)
+    sh.add_argument('--seed-base', type=int, required=True)
+    sh.add_argument('--episodes', type=int, required=True)
+    sh.add_argument('--modes', nargs='+', choices=MODES)
+    sh.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach'], default='reapproach')
     se = subs.add_parser('select', help='Select best policy per model on ONLY the validation output')
     se.add_argument('--validation-metrics', required=True)
     se.add_argument('--out', required=True)
+    se.add_argument('--objective', choices=['cost', 'success'], default='cost',
+                    help='Validation selection objective; ties use cost and intervention count.')
     te = subs.add_parser('test', help='Run locked, validation-selected policies on fresh seeds')
     te.add_argument('--models', required=True)
     te.add_argument('--selection', required=True)
     te.add_argument('--out', required=True)
     te.add_argument('--seed-base', type=int, required=True)
     te.add_argument('--episodes', type=int, required=True)
+    te.add_argument('--noise-mm', type=float,
+                    help='Must match the validation-selected observation-noise condition')
     te.add_argument('--calibrators')
     te.add_argument('--trace-seeds', type=int, nargs='*', default=[])
     te.add_argument('--trace-all', action='store_true')
@@ -889,6 +960,8 @@ def main():
             stall_epsilon_m=args.stall_epsilon_m, min_push_steps=args.min_push_steps,
             stall_confirmations=args.stall_confirmations,
             retry_improvement_m=args.retry_improvement_m,
+            recovery_estimator=args.recovery_estimator,
+            fixed_noise_mm=args.noise_mm,
             trace_seeds=args.trace_seeds, trace_all=args.trace_all)
         save_rollouts(args.out, summaries, records, decisions)
         dump_json(Path(args.out)/'configuration.json', {
@@ -901,9 +974,38 @@ def main():
             'min_push_steps':args.min_push_steps,
             'stall_confirmations':args.stall_confirmations,
             'retry_improvement_m':args.retry_improvement_m,
+            'recovery_estimator':args.recovery_estimator,
+            'fixed_observation_noise_mm':args.noise_mm,
             'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'calibrators':args.calibrators, 'thresholds':args.thresholds,
             'note':'For validation selection, run `select` on these saved metrics.'})
+    elif args.command == 'baseline':
+        if args.noise_mm < 0:
+            parser.error('--noise-mm must be nonnegative')
+        summaries, records, decisions = evaluate_rollouts(
+            {}, args.episodes, args.seed_base, [], only_selected={},
+            fixed_noise_mm=args.noise_mm, trace_seeds=args.trace_seeds,
+            trace_all=args.trace_all)
+        save_rollouts(args.out, summaries, records, decisions)
+        dump_json(Path(args.out)/'configuration.json', {
+            'policy':'no predictor; no intervention',
+            'models':[], 'seed_base':args.seed_base, 'episodes':args.episodes,
+            'env_lifecycle':'fresh_per_rollout',
+            'fixed_observation_noise_mm':args.noise_mm,
+            'controller':'geometric approach-and-push, unchanged',
+            'note':'Each episode uses an independent fresh ManiSkill environment and the stated fixed observation-noise condition.'})
+    elif args.command == 'shadow':
+        models = load_models(args.models, args.modes)
+        summaries, records, decisions = evaluate_rollouts(
+            models, args.episodes, args.seed_base, [], intervention=args.intervention,
+            variant='raw', only_selected={mode: None for mode in models})
+        save_rollouts(args.out, summaries, records, decisions)
+        dump_json(Path(args.out)/'configuration.json', {
+            'models':args.models, 'modes':list(models), 'seed_base':args.seed_base,
+            'episodes':args.episodes, 'env_lifecycle':'fresh_per_rollout',
+            'intervention':args.intervention, 'risk_variant':'raw',
+            'policy':'no_intervention',
+            'note':'All risk scores are online shadow predictions emitted during real closed-loop simulator episodes.'})
     elif args.command == 'select':
         metrics = json.loads(Path(args.validation_metrics).read_text())
         available_modes = [m for m in MODES if any(k.startswith(m + '_tau_') for k in metrics)]
@@ -915,7 +1017,7 @@ def main():
                 'Validation metrics do not certify fresh_per_rollout environments. '
                 'The shared-environment runs are not reproducible; rerun validation '
                 'with this updated evaluation harness before selecting policies.')
-        chosen = selection_from_validation(metrics, available_modes)
+        chosen = selection_from_validation(metrics, available_modes, args.objective)
         configs = {(x['recovery'], x['risk_variant'],
                     x.get('decision_rule', 'risk_only'),
                     x.get('near_goal_m', DEFAULT_NEAR_GOAL_M),
@@ -923,12 +1025,15 @@ def main():
                     x.get('stall_epsilon_m', DEFAULT_STALL_EPSILON_M),
                     x.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
                     x.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
-                    x.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M))
+                    x.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+                    x.get('recovery_estimator', 'raw'),
+                    x.get('fixed_observation_noise_mm'))
                    for x in metrics.values()}
         if len(configs) != 1:
             raise ValueError('Expected identical intervention/variant/decision rule and guard parameters')
         (intervention, variant, rule, near_goal_m, min_progress_m, stall_epsilon_m,
-         min_push_steps, stall_confirmations, retry_improvement_m) = next(iter(configs))
+         min_push_steps, stall_confirmations, retry_improvement_m,
+         recovery_estimator, fixed_noise_mm) = next(iter(configs))
         dump_json(args.out, {'selected':chosen,'models':available_modes,
                              'env_lifecycle':'fresh_per_rollout',
                              'intervention':intervention,'variant':variant,
@@ -938,8 +1043,11 @@ def main():
                              'min_push_steps':min_push_steps,
                              'stall_confirmations':stall_confirmations,
                              'retry_improvement_m':retry_improvement_m,
+                             'recovery_estimator':recovery_estimator,
+                             'fixed_observation_noise_mm':fixed_noise_mm,
                              'validation_metrics':args.validation_metrics,
-                             'selection':'lowest validation cost; no intervention is eligible'})
+                             'selection_objective':args.objective,
+                             'selection':f'validation {args.objective}; no intervention is eligible'})
     elif args.command == 'test':
         selection = json.loads(Path(args.selection).read_text())
         if selection.get('env_lifecycle') != 'fresh_per_rollout':
@@ -948,6 +1056,10 @@ def main():
         calibrators = load_calibrators(args.calibrators, models)
         if selection['variant'] == 'calibrated' and not args.calibrators:
             parser.error('Selected calibrated policy requires --calibrators')
+        selected_noise = selection.get('fixed_observation_noise_mm')
+        if args.noise_mm is not None and args.noise_mm != selected_noise:
+            raise ValueError('Test noise must match the fixed observation-noise level selected on validation')
+        fixed_noise_mm = args.noise_mm if args.noise_mm is not None else selected_noise
         # All selected thresholds are fixed by the validation-selection file.
         chosen = {m:v['threshold'] for m,v in selection['selected'].items()}
         summaries, records, decisions = evaluate_rollouts(
@@ -960,6 +1072,8 @@ def main():
             min_push_steps=selection.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
             stall_confirmations=selection.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
             retry_improvement_m=selection.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+            recovery_estimator=selection.get('recovery_estimator', 'raw'),
+            fixed_noise_mm=fixed_noise_mm,
             trace_seeds=args.trace_seeds, trace_all=args.trace_all)
         save_rollouts(args.out, summaries, records, decisions)
         dump_json(Path(args.out)/'locked_test_configuration.json', {
@@ -972,6 +1086,8 @@ def main():
             'min_push_steps':selection.get('min_push_steps', DEFAULT_MIN_PUSH_STEPS),
             'stall_confirmations':selection.get('stall_confirmations', DEFAULT_STALL_CONFIRMATIONS),
             'retry_improvement_m':selection.get('retry_improvement_m', DEFAULT_RETRY_IMPROVEMENT_M),
+            'recovery_estimator':selection.get('recovery_estimator', 'raw'),
+            'fixed_observation_noise_mm':fixed_noise_mm,
             'trace_seeds':args.trace_seeds, 'trace_all':args.trace_all,
             'note':'Do not re-tune thresholds on held-out test metrics.'})
 

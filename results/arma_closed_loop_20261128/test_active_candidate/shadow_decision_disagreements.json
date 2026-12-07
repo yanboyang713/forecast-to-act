@@ -1,0 +1,14 @@
+{
+  "shared_states": 724,
+  "threshold": 0.5,
+  "different_action_rate": 0.0,
+  "episodes_with_disagreement": 0,
+  "eligible_episodes": 100,
+  "by_model": {
+    "arma": {
+      "intervene_votes": 104,
+      "observations": 724
+    }
+  },
+  "note": "Shadow actions are predictions on the same states, not executed outcomes."
+}

@@ -1,0 +1,193 @@
+{
+  "window": 6,
+  "max_steps": 50,
+  "datasets": {
+    "train": "results/train_new.npz",
+    "validation": "results/val_new.npz",
+    "test": "results/test_new.npz"
+  },
+  "episodes": {
+    "train": 400,
+    "validation": 100,
+    "test": 100
+  },
+  "task": "PushCube-v1",
+  "robot": "panda",
+  "sim_backend": "physx_cpu",
+  "control_mode": "pd_ee_delta_pos",
+  "observation_mode": "state_dict",
+  "controller": "geometric approach-and-push; gripper closed",
+  "label": "eventual episode non-success by task timeout; not an H-step event",
+  "temporal_features": {
+    "temporal": "current + slope + population std over last 6 observations",
+    "temporal_rich": "current + net displacement + mean first difference + mean second difference + population std over last 6 observations"
+  },
+  "intervention": "temporarily use exact simulator cube/tcp poses for 8 steps; illustrative sensing oracle",
+  "prediction_threshold_for_f1": "selected on validation windows per model",
+  "calibration": "10 equal-width probability bins",
+  "models": {
+    "current": {
+      "family": "mlp",
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "feature_mode": "current"
+    },
+    "temporal": {
+      "family": "mlp",
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "feature_mode": "temporal"
+    },
+    "temporal_rich": {
+      "family": "mlp",
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "feature_mode": "temporal_rich"
+    },
+    "temporal_large": {
+      "family": "mlp",
+      "hidden_layers": [
+        128,
+        64,
+        32
+      ],
+      "feature_mode": "temporal_large"
+    },
+    "logistic_current": {
+      "family": "logistic_regression",
+      "hidden_layers": null,
+      "feature_mode": "logistic_current"
+    },
+    "logistic_temporal": {
+      "family": "logistic_regression",
+      "hidden_layers": null,
+      "feature_mode": "logistic_temporal"
+    },
+    "random_forest_temporal": {
+      "family": "random_forest",
+      "hidden_layers": null,
+      "feature_mode": "random_forest_temporal"
+    },
+    "random_forest_rich": {
+      "family": "random_forest",
+      "hidden_layers": null,
+      "feature_mode": "random_forest_rich"
+    }
+  },
+  "preprocessing": "StandardScaler fit on training windows for each model",
+  "model_selection": "training-only episode-grouped CV selects model hyperparameters; validation windows select each F1 threshold",
+  "hyperparameter_tuning": {
+    "enabled": true,
+    "method": "GridSearchCV with GroupKFold grouped by episode seed; select by training-only AUROC",
+    "folds": 3,
+    "candidate_settings_per_model": 4,
+    "validation_role": "select F1 decision threshold only after fitting; not used for hyperparameter search",
+    "selected": {
+      "current": {
+        "best_params": {
+          "classifier__alpha": 1e-05
+        },
+        "best_group_cv_auroc": 0.8636301546797597,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "temporal": {
+        "best_params": {
+          "classifier__alpha": 0.001
+        },
+        "best_group_cv_auroc": 0.829492326006562,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "temporal_rich": {
+        "best_params": {
+          "classifier__alpha": 0.001
+        },
+        "best_group_cv_auroc": 0.8278032487094645,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "temporal_large": {
+        "best_params": {
+          "classifier__alpha": 0.0001
+        },
+        "best_group_cv_auroc": 0.8612112027523415,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "logistic_current": {
+        "best_params": {
+          "classifier__C": 10.0
+        },
+        "best_group_cv_auroc": 0.8853350471365534,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "logistic_temporal": {
+        "best_params": {
+          "classifier__C": 10.0
+        },
+        "best_group_cv_auroc": 0.8759753819018696,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "random_forest_temporal": {
+        "best_params": {
+          "classifier__max_depth": 12,
+          "classifier__min_samples_leaf": 3
+        },
+        "best_group_cv_auroc": 0.8878097922046494,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      },
+      "random_forest_rich": {
+        "best_params": {
+          "classifier__max_depth": 12,
+          "classifier__min_samples_leaf": 1
+        },
+        "best_group_cv_auroc": 0.8871595119726102,
+        "cv_folds": 3,
+        "grouping": "episode seed; windows from an episode stay in one fold",
+        "selection_metric": "AUROC on training-only grouped cross-validation"
+      }
+    }
+  },
+  "random_state": 42,
+  "temporal_window": {
+    "length": 6,
+    "features": [
+      "slope",
+      "population_std",
+      "net_displacement",
+      "mean_first_difference",
+      "mean_second_difference"
+    ],
+    "computed_from_past_observations_only": true
+  },
+  "episode_bootstrap": {
+    "resamples": 500,
+    "seed": 2026,
+    "confidence_interval": "percentile 95%; resample whole episodes"
+  },
+  "versions": {
+    "mani_skill": null,
+    "sapien": null,
+    "gymnasium": null,
+    "torch": null,
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5"
+  }
+}

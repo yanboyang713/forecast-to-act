@@ -15,8 +15,8 @@ MODELS = json.loads((OUT / "prediction_metrics.json").read_text())
 COLORS = {"current": "#5B6B7A", "temporal": "#11A9B7",
           "temporal_rich": "#3675BB", "temporal_large": "#D8872B"}
 LABELS = {"current": "Current", "temporal": "Temporal\n21 features",
-          "temporal_rich": "Temporal-rich\n28 features",
-          "temporal_large": "Temporal-large\n28 features"}
+          "temporal_rich": "Temporal-rich\n35 features",
+          "temporal_large": "Temporal-large\n35 features"}
 
 
 def performance():
@@ -104,7 +104,7 @@ def pipeline():
         (0.25, "Noisy pose\nobservation", "7 state features"),
         (2.45, "History window", "L = 6 steps"),
         (4.65, "Temporal features", "trend • variability\nvelocity • acceleration"),
-        (7.0, "Risk MLP", "current-state\nvs. temporal"),
+        (7.0, "Risk classifier", "MLP • logistic\nRandom Forest"),
         (9.15, "Risk score", "validation-tuned\nthreshold"),
     ]
     for x, title, sub in boxes:

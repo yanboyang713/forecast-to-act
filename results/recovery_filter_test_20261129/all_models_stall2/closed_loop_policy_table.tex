@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Closed-loop policy outcomes on the matched 100-seed test cohort. Success differences and percentile intervals are paired by reset seed; trajectories may diverge after intervention. Cost weights are illustrative.}
+\label{tab:closed-loop}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & $\tau$ & Success & Failures & Rescued/harmed & Interventions/ep. & Mean steps & Cost & $\Delta$ success (pp) [95\% CI] \\
+\midrule
+MLP current & 0.89 & 69/100 & 31 & 6/0 & 0.19 & 30.98 & 3.505 & +6 [+2, +11] \\
+MLP temporal & 0.99 & 69/100 & 31 & 6/0 & 0.21 & 30.95 & 3.514 & +6 [+2, +11] \\
+MLP rich temporal & 1.00 & 68/100 & 32 & 5/0 & 0.17 & 30.91 & 3.594 & +5 [+1, +10] \\
+MLP large temporal & 1.00 & 66/100 & 34 & 3/0 & 0.18 & 31.27 & 3.803 & +3 [+0, +7] \\
+Logistic current & 0.95 & 68/100 & 32 & 5/0 & 0.19 & 31.10 & 3.606 & +5 [+1, +9] \\
+Logistic temporal & 0.50 & 69/100 & 31 & 6/0 & 0.22 & 30.98 & 3.520 & +6 [+2, +11] \\
+Random Forest temporal & 0.83 & 69/100 & 31 & 6/0 & 0.18 & 30.92 & 3.499 & +6 [+2, +11] \\
+Random Forest rich & 0.73 & 69/100 & 31 & 6/0 & 0.20 & 30.84 & 3.508 & +6 [+2, +11] \\
+ARMA + logistic & 0.84 & 68/100 & 32 & 5/0 & 0.16 & 31.21 & 3.592 & +5 [+1, +10] \\
+\midrule
+No intervention & -- & 63/100 & 37 & -- & 0.00 & 31.66 & 4.017 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

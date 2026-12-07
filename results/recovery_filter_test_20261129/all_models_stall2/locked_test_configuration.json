@@ -1,0 +1,18 @@
+{
+  "selection": "results/recovery_filter_test_20261129/locked_selection_stall2.json",
+  "seed_base": 1005000,
+  "episodes": 100,
+  "env_lifecycle": "fresh_per_rollout",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 2,
+  "retry_improvement_m": 0.015,
+  "recovery_estimator": "mean3_until_push",
+  "fixed_observation_noise_mm": 25.0,
+  "trace_seeds": [],
+  "trace_all": false,
+  "note": "Do not re-tune thresholds on held-out test metrics."
+}

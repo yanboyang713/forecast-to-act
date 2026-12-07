@@ -1,0 +1,123 @@
+{
+  "selected": {
+    "current": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "current_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1816666666666669,
+      "validation_active_interventions": 0.06666666666666667
+    },
+    "temporal": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "temporal_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1983333333333335,
+      "validation_active_interventions": 0.1
+    },
+    "temporal_rich": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "temporal_rich_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1983333333333335,
+      "validation_active_interventions": 0.1
+    },
+    "temporal_large": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "temporal_large_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1816666666666669,
+      "validation_active_interventions": 0.06666666666666667
+    },
+    "logistic_current": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "logistic_current_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1816666666666669,
+      "validation_active_interventions": 0.06666666666666667
+    },
+    "logistic_temporal": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "logistic_temporal_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1816666666666669,
+      "validation_active_interventions": 0.06666666666666667
+    },
+    "random_forest_temporal": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "random_forest_temporal_tau_0.5",
+      "best_active_threshold": 0.5,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1816666666666669,
+      "validation_active_interventions": 0.06666666666666667
+    },
+    "random_forest_rich": {
+      "policy": "no_intervention",
+      "threshold": null,
+      "validation_success_rate": 0.9,
+      "validation_cost": 1.1483333333333334,
+      "selection_objective": "success",
+      "best_active_policy": "random_forest_rich_tau_0.35",
+      "best_active_threshold": 0.35,
+      "validation_active_success_rate": 0.9,
+      "validation_active_cost": 1.1816666666666669,
+      "validation_active_interventions": 0.06666666666666667
+    }
+  },
+  "models": [
+    "current",
+    "temporal",
+    "temporal_rich",
+    "temporal_large",
+    "logistic_current",
+    "logistic_temporal",
+    "random_forest_temporal",
+    "random_forest_rich"
+  ],
+  "env_lifecycle": "fresh_per_rollout",
+  "intervention": "reapproach",
+  "variant": "raw",
+  "decision_rule": "stage_stall_guard",
+  "near_goal_m": 0.08,
+  "min_progress_m": 0.003,
+  "stall_epsilon_m": 0.005,
+  "min_push_steps": 3,
+  "stall_confirmations": 3,
+  "retry_improvement_m": 0.015,
+  "validation_metrics": "results/closed_loop_intervention_all_20261128/validation/decision_metrics.json",
+  "selection_objective": "success",
+  "selection": "validation success; no intervention is eligible"
+}

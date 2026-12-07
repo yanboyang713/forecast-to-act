@@ -1,0 +1,10 @@
+{
+  "policy": "no predictor; no intervention",
+  "models": [],
+  "seed_base": 996000,
+  "episodes": 100,
+  "env_lifecycle": "fresh_per_rollout",
+  "fixed_observation_noise_mm": 25.0,
+  "controller": "geometric approach-and-push, unchanged",
+  "note": "Each episode uses an independent fresh ManiSkill environment and the stated fixed observation-noise condition."
+}

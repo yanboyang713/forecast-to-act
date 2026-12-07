@@ -1,0 +1,3 @@
+# Full simulator console logs are retained locally but are too large for GitHub.
+/results/high_noise_all_models_20261128/test.log
+/results/high_noise_all_models_20261128/validation.log

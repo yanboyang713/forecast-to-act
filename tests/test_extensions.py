@@ -144,4 +144,129 @@ class Tests(unittest.TestCase):
         self.assertEqual(report['anchors']['5']['eligible_episodes'],2)
         self.assertEqual(report['anchors']['5']['excluded_early_terminated'],1)
 
+
+class GoalAwareRolloutTests(unittest.TestCase):
+    def test_stall_only_ignores_risk_score_and_activates_once(self):
+        class StuckEnv(FakeEnv):
+            def obs(self):
+                return {'extra': {
+                    'obj_pose': np.array([0., 0., .02]),
+                    'goal_pos': np.array([.20, .10, .02]),
+                    'tcp_pose': np.array([-.04, -.02, .08])}}
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 15, {'success': False}
+        r = ext.one_rollout(
+            StuckEnv(), 42, {'temporal': ConstantModel(.01)},
+            mode='temporal', threshold=.8, intervention='goal_aware',
+            decision_rule='stall_only', trace=True)
+        self.assertEqual(r['interventions'], 1)
+        self.assertEqual(
+            sum(x['action'] == 'goal_aware_recovery' for x in r['decisions']), 1)
+        self.assertTrue(any(x['recovery_phase_after'] == 'align'
+                            for x in r['trajectory']))
+        self.assertTrue(any(x['action_trigger'] and not x['risk_trigger']
+                            for x in r['decisions']))
+        # V1 intentionally has no V2 transition field; logging must tolerate it.
+        self.assertTrue(all(step['recovery_transition'] is None
+                            for step in r['trajectory']))
+        self.assertTrue(any(step['recovery_target_xyz_m'] is not None
+                            for step in r['trajectory']))
+
+    def test_goal_aware_v2_rollout_uses_distinct_controller(self):
+        class StuckEnv(FakeEnv):
+            def obs(self):
+                return {'extra': {
+                    'obj_pose': np.array([0., 0., .02]),
+                    'goal_pos': np.array([.20, .10, .02]),
+                    'tcp_pose': np.array([-.04, -.02, .08])}}
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 23, {'success': False}
+        row = ext.one_rollout(
+            StuckEnv(), 42, {'temporal': ConstantModel(.01)},
+            mode='temporal', threshold=.8, intervention='goal_aware_v2',
+            decision_rule='stall_only', trace=True)
+        self.assertEqual(row['interventions'], 1)
+        self.assertTrue(any(d['action'] == 'goal_aware_recovery_v2'
+                            for d in row['decisions']))
+        self.assertTrue(any(step['recovery_transition'] is not None
+                            for step in row['trajectory']))
+        self.assertTrue(any(step['recovery_phase_after'] is not None
+                            for step in row['trajectory']))
+        self.assertTrue(all('recovery_target_error_m_estimated' in step
+                            for step in row['trajectory']))
+        # An aborted V2 maneuver sets last_target=None: logs must encode null
+        # instead of attempting to call .tolist() on None.
+        aborted = [step for step in row['trajectory']
+                   if step['recovery_phase_after'] == 'aborted']
+        self.assertTrue(aborted)
+        self.assertTrue(all(step['recovery_target_xyz_m'] is None
+                            for step in aborted))
+
+    def test_goal_aware_v21_rollout_trace(self):
+        class StuckEnv(FakeEnv):
+            def obs(self):
+                return {'extra': {
+                    'obj_pose': np.array([0., 0., .02]),
+                    'goal_pos': np.array([.20, .10, .02]),
+                    'tcp_pose': np.array([-.04, -.02, .08])}}
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 24, {'success': False}
+
+        row = ext.one_rollout(
+            StuckEnv(), 42, {'temporal': ConstantModel(.01)},
+            mode='temporal', threshold=.8, intervention='goal_aware_v21',
+            decision_rule='stall_only', trace=True)
+        self.assertEqual(row['interventions'], 1)
+        self.assertTrue(any(d['action'] == 'goal_aware_recovery_v21'
+                            for d in row['decisions']))
+        recovery_steps = [x for x in row['trajectory']
+                          if x['recovery_phase_after'] is not None]
+        self.assertTrue(recovery_steps)
+        self.assertTrue(all('recovery_clearance_estimate_m' in x
+                            for x in recovery_steps))
+        self.assertTrue(any(x['recovery_clearance_estimate_m'] is not None
+                            for x in recovery_steps))
+
+    def test_goal_aware_v3_budget_and_trace(self):
+        class StuckEnv(FakeEnv):
+            def obs(self):
+                return {'extra': {
+                    'obj_pose': np.array([0., 0., .02]),
+                    'goal_pos': np.array([.20, .10, .02]),
+                    'tcp_pose': np.array([-.04, -.02, .08])}}
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 24, {'success': False}
+        result = ext.one_rollout(
+            StuckEnv(), 42, {'temporal': ConstantModel(.01)},
+            mode='temporal', threshold=.8, intervention='goal_aware_v3',
+            decision_rule='stall_only', trace=True)
+        self.assertEqual(result['interventions'], 1)
+        self.assertTrue(any(d['action'] == 'goal_aware_recovery_v3'
+                            for d in result['decisions']))
+        recoveries = [x for x in result['trajectory']
+                      if x['recovery_phase_after'] is not None]
+        self.assertTrue(recoveries)
+        self.assertTrue(all(x['recovery_budget_steps'] == core.MAX_STEPS - recoveries[0]['t']
+                            for x in recoveries))
+        self.assertTrue(all('recovery_frozen_behind_xyz_m' in x
+                            for x in recoveries))
+        self.assertTrue(any(x['recovery_clearance_estimate_m'] is not None
+                            for x in recoveries))
+
+    def test_risk_gated_goal_aware_requires_stall(self):
+        class ProgressEnv(FakeEnv):
+            def step(self, cmd):
+                self.t += 1
+                return self.obs(), 0., False, self.t >= 14, {'success': False}
+        r = ext.one_rollout(
+            ProgressEnv(), 42, {'temporal': ConstantModel(.99)},
+            mode='temporal', threshold=.8, intervention='goal_aware',
+            decision_rule='stage_stall_guard', trace=True)
+        self.assertEqual(r['interventions'], 0)
+        self.assertGreater(r['suppressed_alerts'], 0)
+
 if __name__=='__main__': unittest.main()

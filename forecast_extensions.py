@@ -21,6 +21,11 @@ from sklearn.metrics import (average_precision_score, brier_score_loss,
                              roc_auc_score, f1_score)
 
 import experiment as core
+from goal_aware_recovery import GoalAwareRecovery
+from goal_aware_recovery_v2 import GoalAwareRecoveryV2
+from goal_aware_recovery_v21 import GoalAwareRecoveryV21
+from goal_aware_recovery_v3 import GoalAwareRecoveryV3
+from proactive_policy import proactive_decision, update_risk_streak
 
 MODES = ('current', 'temporal', 'temporal_rich', 'temporal_large',
          'logistic_current', 'logistic_temporal',
@@ -32,7 +37,7 @@ STEP_COST = 0.01
 
 # Progress guard is an experimental ablation, not a validated safety mechanism.
 # Hyperparameters must be chosen on validation seeds, not on diagnostic seed 930007.
-DECISION_RULES = ('risk_only', 'progress_guard', 'stage_stall_guard')
+DECISION_RULES = ('risk_only', 'progress_guard', 'stage_stall_guard', 'stall_only', 'proactive_risk_guard')
 DEFAULT_NEAR_GOAL_M = 0.08
 DEFAULT_MIN_PROGRESS_M = 0.003
 # Conservative starting values, for prospective validation (not tuned to seed 930007).
@@ -353,8 +358,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 min_push_steps=DEFAULT_MIN_PUSH_STEPS,
                 stall_confirmations=DEFAULT_STALL_CONFIRMATIONS,
                 retry_improvement_m=DEFAULT_RETRY_IMPROVEMENT_M,
-                recovery_estimator='raw',
-                fixed_noise_mm=None):
+                forced_step=None):
     """Run actual simulator trajectory using upstream controller and pose features.
 
     reapproach: reset controller's geometric approach stage, so it physically
@@ -382,25 +386,21 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
         raise ValueError('near_goal_m must be positive and min_progress_m nonnegative')
     if stall_epsilon_m < 0 or min_push_steps < 1 or stall_confirmations < 1 or retry_improvement_m < 0:
         raise ValueError('Invalid stage/stall guard hyperparameters')
-    if decision_rule == 'stage_stall_guard' and intervention != 'reapproach':
-        raise ValueError('stage_stall_guard only applies to reapproach intervention')
-    if fixed_noise_mm is not None and fixed_noise_mm < 0:
-        raise ValueError('fixed_noise_mm must be nonnegative')
-    recovery_windows = {'raw': 1, 'mean3': 3, 'mean5': 5,
-                        'mean3_until_push': 3, 'mean5_until_push': 5,
-                        'mean3_until_push_plus5': 3,
-                        'mean3_until_push_plus10': 3}
-    recovery_until_push = '_until_push' in recovery_estimator
-    recovery_push_steps = (5 if recovery_estimator.endswith('_plus5') else
-                           10 if recovery_estimator.endswith('_plus10') else 0)
-    if recovery_estimator not in recovery_windows:
-        raise ValueError(f'Unknown recovery estimator: {recovery_estimator}')
-    noise = (core.sample_noise(seed) if fixed_noise_mm is None
-             else float(fixed_noise_mm) / 1000.0)
+    if decision_rule in ('stage_stall_guard', 'stall_only') and intervention not in ('reapproach', 'goal_aware', 'goal_aware_v2', 'goal_aware_v21', 'goal_aware_v3'):
+        raise ValueError('Stall-gated decisions require reapproach or goal_aware intervention')
+    if decision_rule == 'proactive_risk_guard' and intervention != 'goal_aware':
+        raise ValueError('Proactive comparison freezes the V1 goal_aware recovery action')
+    if forced_step is not None:
+        if mode is not None or intervention != 'goal_aware' or decision_rule != 'risk_only':
+            raise ValueError('Forced timing requires mode=None, V1 recovery, and risk_only')
+        if not isinstance(forced_step, int) or not window - 1 <= forced_step <= min(SCORING_END, core.MAX_STEPS - 1):
+            raise ValueError('Forced step must be in the predictor scoring window')
+    noise = core.sample_noise(seed)
     sensing_rng = np.random.default_rng(seed + 9173)
     corruption_rng = np.random.default_rng(seed + 177131)
     obs, _ = env.reset(seed=int(seed))
     controller = core.PushController()
+    recovery_controller = None  # Goal-aware recovery takes control until episode end.
     hist = deque(maxlen=window)
     recent_poses = deque(maxlen=recovery_windows[recovery_estimator])
     active = 0
@@ -413,6 +413,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
     guard_reasons = {}
     push_stage_steps = 0
     stalled_windows = 0
+    risk_streak = 0
     last_reapproach_distance = None
     best_distance_since_reapproach = None
     success = False
@@ -442,7 +443,7 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
             else:
                 best_distance_since_reapproach = min(best_distance_since_reapproach, recent)
         can_score = t >= window - 1 and t <= SCORING_END
-        eligible = can_score and active == 0
+        eligible = can_score and active == 0 and recovery_controller is None
         scores = {}
         if can_score and (log_shadow or mode is not None):
             targets = models if log_shadow else {mode: models[mode]}
@@ -456,8 +457,19 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
             risk = transformed_risk(raw_risk, cal, variant, corruption_rng)
         risk_trigger = bool(mode is not None and eligible and risk is not None
                             and risk >= threshold)
+        if decision_rule == 'proactive_risk_guard':
+            risk_streak = update_risk_streak(risk_streak, risk, threshold)
         guard_block = False
         guard_reason = None
+        if decision_rule == 'stall_only' and mode is not None and eligible:
+            allowed, guard_reason = stage_stall_decision(
+                stage_before, push_stage_steps, stalled_windows,
+                min_push_steps, stall_confirmations, last_reapproach_distance,
+                best_distance_since_reapproach, retry_improvement_m)
+            # Record the risk score but do NOT gate this ablation on its threshold.
+            action_trigger = bool(allowed)
+        else:
+            action_trigger = risk_trigger
         if risk_trigger and decision_rule == 'progress_guard' and progress is not None:
             guard_block = bool(progress['suppress_intervention'])
             guard_reason = 'near_goal_and_progressing' if guard_block else 'allowed'
@@ -467,15 +479,26 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 min_push_steps, stall_confirmations, last_reapproach_distance,
                 best_distance_since_reapproach, retry_improvement_m)
             guard_block = not allowed
+        elif risk_trigger and decision_rule == 'proactive_risk_guard':
+            allowed, guard_reason = proactive_decision(
+                t, core.MAX_STEPS, stage_before, push_stage_steps, stall, progress,
+                risk_streak, near_goal_m, min_progress_m)
+            guard_block = not allowed
         if guard_block:
             suppressed_alerts += 1
             guard_reasons[guard_reason] = guard_reasons.get(guard_reason, 0) + 1
+        if decision_rule != 'stall_only':
+            action_trigger = risk_trigger and not guard_block
+        if forced_step is not None and t == forced_step:
+            # Experimental intervention: no model, threshold, or guard selection.
+            action_trigger = True
+            guard_reason = 'forced_timing_experiment'
         # Capture diagnostic state that justified the decision *before* any
         # re-approach resets the per-stage counters.
         push_steps_for_decision = push_stage_steps
         stalled_windows_for_decision = stalled_windows
         action = 'continue'
-        if risk_trigger and not guard_block:
+        if action_trigger:
             n_interventions += 1
             active = cooldown_steps
             if intervention == 'reapproach':
@@ -490,6 +513,21 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 if recovery_until_push:
                     recovery_steps_remaining = 25
                 action = 'reapproach'
+            elif intervention == 'goal_aware':
+                # V1 is retained unchanged for experimental comparisons.
+                recovery_controller = GoalAwareRecovery()
+                action = 'goal_aware_recovery'
+            elif intervention == 'goal_aware_v2':
+                recovery_controller = GoalAwareRecoveryV2()
+                action = 'goal_aware_recovery_v2'
+            elif intervention == 'goal_aware_v21':
+                recovery_controller = GoalAwareRecoveryV21()
+                action = 'goal_aware_recovery_v21'
+            elif intervention == 'goal_aware_v3':
+                # Trigger-relative budget; no changes to older controllers.
+                recovery_controller = GoalAwareRecoveryV3(
+                    steps_available=core.MAX_STEPS - t)
+                action = 'goal_aware_recovery_v3'
             elif intervention == 'oracle_reapproach':
                 # Diagnostic upper bound: use ground-truth pose inputs while
                 # the same controller re-approaches and pushes again.
@@ -513,22 +551,41 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                               'guard_reason': guard_reason,
                               'last_reapproach_distance_m': last_reapproach_distance,
                               'best_distance_since_reapproach_m': best_distance_since_reapproach,
-                              'risk_trigger': risk_trigger, 'guard_blocked': guard_block,
+                              'risk_trigger': risk_trigger, 'action_trigger': action_trigger,
+                              'proactive_risk_streak': risk_streak if decision_rule == 'proactive_risk_guard' else None,
+                              'guard_blocked': guard_block,
                               'stage_before_decision': stage_before,
                               'counterfactual_votes_at_0_5': {
                                   k: ('intervene' if v >= .5 else 'continue')
                                   for k, v in scores.items()},
                               'action': action, 'stage_after_decision': stage_after_decision})
-        # Recovery pose estimators use only current and past noisy observations.
-        # Oracle uses clean poses solely for a privileged diagnostic reference.
-        if intervention == 'oracle' and active > 0:
-            use_cube, use_tcp = cube, tcp
-        elif (active > 0 or recovery_steps_remaining > 0 or recovery_push_steps_remaining > 0) and recovery_estimator != 'raw':
-            use_cube = np.mean([pose[0] for pose in recent_poses], axis=0)
-            use_tcp = np.mean([pose[1] for pose in recent_poses], axis=0)
+        # Crucial: reapproach uses noisy positions; oracle only in reference arm.
+        use_cube, use_tcp = (cube, tcp) if intervention == 'oracle' and active > 0 else (noisy_cube, noisy_tcp)
+        recovery_phase_before = recovery_controller.phase if recovery_controller else None
+        if recovery_controller is not None:
+            # Uses NOISY observations even though simulator truth is logged for debugging.
+            cmd = recovery_controller.act(noisy_cube, goal, noisy_tcp).reshape(1, -1)
         else:
-            use_cube, use_tcp = noisy_cube, noisy_tcp
-        cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
+            cmd = controller.act(use_cube, goal, use_tcp).reshape(1, -1)
+        recovery_phase_after = recovery_controller.phase if recovery_controller else None
+        recovery_transition = (getattr(recovery_controller, 'last_transition', None)
+                               if recovery_controller is not None else None)
+        recovery_retries = (getattr(recovery_controller, 'retry_count', 0)
+                            if recovery_controller is not None else 0)
+        recovery_abort_reason = (getattr(recovery_controller, 'abort_reason', None)
+                                 if recovery_controller is not None else None)
+        recovery_target_error = (getattr(recovery_controller, 'last_target_error_m', None)
+                                 if recovery_controller is not None else None)
+        recovery_clearance = (getattr(recovery_controller, 'last_clearance_estimate_m', None)
+                              if recovery_controller is not None else None)
+        recovery_budget = (getattr(recovery_controller, 'steps_available', None)
+                           if recovery_controller is not None else None)
+        recovery_step_count = (getattr(recovery_controller, 'total_steps', None)
+                               if recovery_controller is not None else None)
+        frozen_behind = (getattr(recovery_controller, 'frozen_behind_xyz_m', None)
+                          if recovery_controller is not None else None)
+        recovery_target = (getattr(recovery_controller, 'last_target', None)
+                           if recovery_controller is not None else None)
         stage_after_action = int(controller.stage)
         obs, _, terminated, truncated, info = env.step(cmd)
         if recovery_steps_remaining > 0:
@@ -565,7 +622,21 @@ def one_rollout(env, seed, models, mode=None, threshold=.5,
                 'stalled_windows': stalled_windows_for_decision,
                 'last_reapproach_distance_m': last_reapproach_distance,
                 'best_distance_since_reapproach_m': best_distance_since_reapproach,
-                'risk_trigger': risk_trigger, 'guard_blocked': guard_block,
+                'risk_trigger': risk_trigger, 'action_trigger': action_trigger,
+                'guard_blocked': guard_block,
+                'recovery_phase_before': recovery_phase_before,
+                'recovery_phase_after': recovery_phase_after,
+                'recovery_transition': recovery_transition,
+                'recovery_retries': recovery_retries,
+                'recovery_abort_reason': recovery_abort_reason,
+                'recovery_target_error_m_estimated': recovery_target_error,
+                'recovery_clearance_estimate_m': recovery_clearance,
+                'recovery_budget_steps': recovery_budget,
+                'recovery_steps_elapsed': recovery_step_count,
+                'recovery_frozen_behind_xyz_m': (frozen_behind.tolist()
+                                                 if frozen_behind is not None else None),
+                'recovery_target_xyz_m': (recovery_target.tolist()
+                                          if recovery_target is not None else None),
                 'guard_reason': guard_reason,
                 'raw_risk': raw_risk, 'decision_risk': risk,
                 'eligible': bool(eligible), 'action': action,
@@ -810,8 +881,8 @@ def main():
     ev.add_argument('--seed-base', type=int, required=True)
     ev.add_argument('--episodes', type=int, required=True)
     ev.add_argument('--thresholds', type=float, nargs='+', default=[.2,.35,.5,.65])
-    ev.add_argument('--modes', nargs='+', choices=MODES)
-    ev.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach'], default='reapproach')
+    ev.add_argument('--modes', nargs='+', choices=MODES, default=list(MODES))
+    ev.add_argument('--intervention', choices=['oracle','reapproach','oracle_reapproach','goal_aware','goal_aware_v2','goal_aware_v21','goal_aware_v3'], default='reapproach')
     ev.add_argument('--variant', choices=['raw','calibrated','bias_up','bias_down','noise'], default='raw')
     ev.add_argument('--calibrators')
     ev.add_argument('--decision-rule', choices=DECISION_RULES, default='risk_only')

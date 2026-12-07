@@ -1,0 +1,1269 @@
+{
+  "no_intervention": {
+    "episodes": 200,
+    "successes": 181,
+    "success_rate": 0.905,
+    "interventions": 0,
+    "rescued": 0,
+    "harmed": 0,
+    "mean_steps": 14.525,
+    "mean_cost": 1.09525,
+    "trigger_counts": {}
+  },
+  "fixed_time": {
+    "7": {
+      "episodes": 200,
+      "successes": 185,
+      "success_rate": 0.925,
+      "interventions": 135,
+      "rescued": 13,
+      "harmed": 9,
+      "mean_steps": 15.62,
+      "mean_cost": 1.2437,
+      "trigger_counts": {
+        "7": 135
+      }
+    },
+    "10": {
+      "episodes": 200,
+      "successes": 186,
+      "success_rate": 0.93,
+      "interventions": 65,
+      "rescued": 13,
+      "harmed": 8,
+      "mean_steps": 14.98,
+      "mean_cost": 1.0123,
+      "trigger_counts": {
+        "10": 65
+      }
+    },
+    "13": {
+      "episodes": 200,
+      "successes": 188,
+      "success_rate": 0.94,
+      "interventions": 49,
+      "rescued": 10,
+      "harmed": 3,
+      "mean_steps": 14.275,
+      "mean_cost": 0.8652500000000001,
+      "trigger_counts": {
+        "13": 49
+      }
+    },
+    "16": {
+      "episodes": 200,
+      "successes": 189,
+      "success_rate": 0.945,
+      "interventions": 40,
+      "rescued": 10,
+      "harmed": 2,
+      "mean_steps": 14.29,
+      "mean_cost": 0.7928999999999999,
+      "trigger_counts": {
+        "16": 40
+      }
+    },
+    "19": {
+      "episodes": 200,
+      "successes": 189,
+      "success_rate": 0.945,
+      "interventions": 35,
+      "rescued": 8,
+      "harmed": 0,
+      "mean_steps": 14.445,
+      "mean_cost": 0.7819499999999999,
+      "trigger_counts": {
+        "19": 35
+      }
+    },
+    "22": {
+      "episodes": 200,
+      "successes": 186,
+      "success_rate": 0.93,
+      "interventions": 33,
+      "rescued": 8,
+      "harmed": 3,
+      "mean_steps": 14.555,
+      "mean_cost": 0.92805,
+      "trigger_counts": {
+        "22": 33
+      }
+    },
+    "25": {
+      "episodes": 200,
+      "successes": 188,
+      "success_rate": 0.94,
+      "interventions": 28,
+      "rescued": 10,
+      "harmed": 3,
+      "mean_steps": 14.535,
+      "mean_cost": 0.81535,
+      "trigger_counts": {
+        "25": 28
+      }
+    },
+    "28": {
+      "episodes": 200,
+      "successes": 187,
+      "success_rate": 0.935,
+      "interventions": 27,
+      "rescued": 11,
+      "harmed": 5,
+      "mean_steps": 14.635,
+      "mean_cost": 0.8638499999999999,
+      "trigger_counts": {
+        "28": 27
+      }
+    }
+  },
+  "models": {
+    "time": {
+      "ridge": {
+        "validation_pair_mae": 3.594460087864166,
+        "validation_pair_rmse": 5.232867630773292,
+        "thresholds": {
+          "-1.0": {
+            "episodes": 200,
+            "successes": 185,
+            "success_rate": 0.925,
+            "interventions": 135,
+            "rescued": 13,
+            "harmed": 9,
+            "mean_steps": 15.62,
+            "mean_cost": 1.2437,
+            "trigger_counts": {
+              "7": 135
+            }
+          },
+          "-0.5": {
+            "episodes": 200,
+            "successes": 185,
+            "success_rate": 0.925,
+            "interventions": 135,
+            "rescued": 13,
+            "harmed": 9,
+            "mean_steps": 15.62,
+            "mean_cost": 1.2437,
+            "trigger_counts": {
+              "7": 135
+            }
+          },
+          "0.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 65,
+            "rescued": 13,
+            "harmed": 8,
+            "mean_steps": 14.98,
+            "mean_cost": 1.0123,
+            "trigger_counts": {
+              "10": 65
+            }
+          },
+          "0.25": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 65,
+            "rescued": 13,
+            "harmed": 8,
+            "mean_steps": 14.98,
+            "mean_cost": 1.0123,
+            "trigger_counts": {
+              "10": 65
+            }
+          },
+          "0.5": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 49,
+            "rescued": 10,
+            "harmed": 3,
+            "mean_steps": 14.275,
+            "mean_cost": 0.8652500000000001,
+            "trigger_counts": {
+              "13": 49
+            }
+          },
+          "1.0": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 49,
+            "rescued": 10,
+            "harmed": 3,
+            "mean_steps": 14.275,
+            "mean_cost": 0.8652500000000001,
+            "trigger_counts": {
+              "13": 49
+            }
+          },
+          "1.5": {
+            "episodes": 200,
+            "successes": 189,
+            "success_rate": 0.945,
+            "interventions": 40,
+            "rescued": 10,
+            "harmed": 2,
+            "mean_steps": 14.29,
+            "mean_cost": 0.7928999999999999,
+            "trigger_counts": {
+              "16": 40
+            }
+          },
+          "2.0": {
+            "episodes": 200,
+            "successes": 189,
+            "success_rate": 0.945,
+            "interventions": 35,
+            "rescued": 8,
+            "harmed": 0,
+            "mean_steps": 14.445,
+            "mean_cost": 0.7819499999999999,
+            "trigger_counts": {
+              "19": 35
+            }
+          },
+          "3.0": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 28,
+            "rescued": 10,
+            "harmed": 3,
+            "mean_steps": 14.535,
+            "mean_cost": 0.81535,
+            "trigger_counts": {
+              "25": 28
+            }
+          },
+          "4.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          },
+          "5.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          },
+          "6.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          },
+          "8.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          },
+          "10.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          }
+        }
+      }
+    },
+    "current": {
+      "ridge": {
+        "validation_pair_mae": 3.477499434088257,
+        "validation_pair_rmse": 5.1401338937980094,
+        "thresholds": {
+          "-1.0": {
+            "episodes": 200,
+            "successes": 184,
+            "success_rate": 0.92,
+            "interventions": 132,
+            "rescued": 13,
+            "harmed": 10,
+            "mean_steps": 15.33,
+            "mean_cost": 1.2832999999999999,
+            "trigger_counts": {
+              "10": 24,
+              "13": 4,
+              "7": 104
+            }
+          },
+          "-0.5": {
+            "episodes": 200,
+            "successes": 187,
+            "success_rate": 0.935,
+            "interventions": 127,
+            "rescued": 12,
+            "harmed": 6,
+            "mean_steps": 15.18,
+            "mean_cost": 1.1193,
+            "trigger_counts": {
+              "10": 36,
+              "13": 10,
+              "7": 81
+            }
+          },
+          "0.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 102,
+            "rescued": 11,
+            "harmed": 6,
+            "mean_steps": 15.13,
+            "mean_cost": 1.1063,
+            "trigger_counts": {
+              "10": 32,
+              "13": 16,
+              "16": 2,
+              "19": 2,
+              "7": 50
+            }
+          },
+          "0.25": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 72,
+            "rescued": 11,
+            "harmed": 4,
+            "mean_steps": 14.78,
+            "mean_cost": 0.9278,
+            "trigger_counts": {
+              "10": 27,
+              "13": 18,
+              "16": 4,
+              "19": 3,
+              "7": 20
+            }
+          },
+          "0.5": {
+            "episodes": 200,
+            "successes": 190,
+            "success_rate": 0.95,
+            "interventions": 61,
+            "rescued": 12,
+            "harmed": 3,
+            "mean_steps": 14.26,
+            "mean_cost": 0.7951,
+            "trigger_counts": {
+              "10": 21,
+              "13": 18,
+              "16": 6,
+              "19": 6,
+              "7": 10
+            }
+          },
+          "1.0": {
+            "episodes": 200,
+            "successes": 190,
+            "success_rate": 0.95,
+            "interventions": 47,
+            "rescued": 11,
+            "harmed": 2,
+            "mean_steps": 14.085,
+            "mean_cost": 0.7583500000000001,
+            "trigger_counts": {
+              "10": 11,
+              "13": 16,
+              "16": 4,
+              "19": 8,
+              "22": 2,
+              "25": 2,
+              "7": 4
+            }
+          },
+          "1.5": {
+            "episodes": 200,
+            "successes": 192,
+            "success_rate": 0.96,
+            "interventions": 39,
+            "rescued": 11,
+            "harmed": 0,
+            "mean_steps": 13.865,
+            "mean_cost": 0.63615,
+            "trigger_counts": {
+              "10": 7,
+              "13": 14,
+              "16": 3,
+              "19": 5,
+              "22": 2,
+              "25": 5,
+              "28": 1,
+              "7": 2
+            }
+          },
+          "2.0": {
+            "episodes": 200,
+            "successes": 191,
+            "success_rate": 0.955,
+            "interventions": 28,
+            "rescued": 10,
+            "harmed": 0,
+            "mean_steps": 14.085,
+            "mean_cost": 0.6608499999999999,
+            "trigger_counts": {
+              "10": 4,
+              "13": 6,
+              "16": 5,
+              "19": 2,
+              "22": 2,
+              "25": 6,
+              "28": 1,
+              "7": 2
+            }
+          },
+          "3.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 16,
+            "rescued": 5,
+            "harmed": 0,
+            "mean_steps": 14.4,
+            "mean_cost": 0.884,
+            "trigger_counts": {
+              "10": 2,
+              "13": 4,
+              "16": 3,
+              "19": 2,
+              "22": 1,
+              "25": 2,
+              "28": 1,
+              "7": 1
+            }
+          },
+          "4.0": {
+            "episodes": 200,
+            "successes": 183,
+            "success_rate": 0.915,
+            "interventions": 9,
+            "rescued": 2,
+            "harmed": 0,
+            "mean_steps": 14.38,
+            "mean_cost": 1.0163000000000002,
+            "trigger_counts": {
+              "10": 1,
+              "13": 2,
+              "16": 3,
+              "19": 1,
+              "25": 1,
+              "28": 1
+            }
+          },
+          "5.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 5,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.425,
+            "mean_cost": 1.05675,
+            "trigger_counts": {
+              "10": 1,
+              "13": 1,
+              "16": 1,
+              "19": 1,
+              "22": 1
+            }
+          },
+          "6.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 3,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.425,
+            "mean_cost": 1.0517500000000002,
+            "trigger_counts": {
+              "10": 1,
+              "13": 1,
+              "22": 1
+            }
+          },
+          "8.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 2,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.425,
+            "mean_cost": 1.04925,
+            "trigger_counts": {
+              "10": 1,
+              "22": 1
+            }
+          },
+          "10.0": {
+            "episodes": 200,
+            "successes": 183,
+            "success_rate": 0.915,
+            "interventions": 2,
+            "rescued": 2,
+            "harmed": 0,
+            "mean_steps": 14.415,
+            "mean_cost": 0.9991500000000001,
+            "trigger_counts": {
+              "13": 1,
+              "25": 1
+            }
+          }
+        }
+      },
+      "hist_gbr": {
+        "validation_pair_mae": 3.371387970483367,
+        "validation_pair_rmse": 5.13404078960011,
+        "thresholds": {
+          "-1.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 130,
+            "rescued": 12,
+            "harmed": 7,
+            "mean_steps": 15.44,
+            "mean_cost": 1.1794,
+            "trigger_counts": {
+              "10": 13,
+              "13": 1,
+              "7": 116
+            }
+          },
+          "-0.5": {
+            "episodes": 200,
+            "successes": 183,
+            "success_rate": 0.915,
+            "interventions": 105,
+            "rescued": 12,
+            "harmed": 10,
+            "mean_steps": 15.265,
+            "mean_cost": 1.26515,
+            "trigger_counts": {
+              "10": 21,
+              "13": 5,
+              "7": 79
+            }
+          },
+          "0.0": {
+            "episodes": 200,
+            "successes": 185,
+            "success_rate": 0.925,
+            "interventions": 57,
+            "rescued": 11,
+            "harmed": 7,
+            "mean_steps": 14.62,
+            "mean_cost": 1.0387,
+            "trigger_counts": {
+              "10": 17,
+              "13": 5,
+              "16": 1,
+              "19": 2,
+              "7": 32
+            }
+          },
+          "0.25": {
+            "episodes": 200,
+            "successes": 184,
+            "success_rate": 0.92,
+            "interventions": 55,
+            "rescued": 10,
+            "harmed": 7,
+            "mean_steps": 14.76,
+            "mean_cost": 1.0851,
+            "trigger_counts": {
+              "10": 17,
+              "13": 7,
+              "16": 1,
+              "19": 2,
+              "7": 28
+            }
+          },
+          "0.5": {
+            "episodes": 200,
+            "successes": 185,
+            "success_rate": 0.925,
+            "interventions": 53,
+            "rescued": 9,
+            "harmed": 5,
+            "mean_steps": 14.725,
+            "mean_cost": 1.02975,
+            "trigger_counts": {
+              "10": 18,
+              "13": 9,
+              "16": 1,
+              "19": 3,
+              "7": 22
+            }
+          },
+          "1.0": {
+            "episodes": 200,
+            "successes": 189,
+            "success_rate": 0.945,
+            "interventions": 46,
+            "rescued": 10,
+            "harmed": 2,
+            "mean_steps": 14.33,
+            "mean_cost": 0.8083000000000001,
+            "trigger_counts": {
+              "10": 13,
+              "13": 12,
+              "16": 3,
+              "19": 1,
+              "25": 2,
+              "7": 15
+            }
+          },
+          "1.5": {
+            "episodes": 200,
+            "successes": 190,
+            "success_rate": 0.95,
+            "interventions": 39,
+            "rescued": 11,
+            "harmed": 2,
+            "mean_steps": 14.59,
+            "mean_cost": 0.7434000000000001,
+            "trigger_counts": {
+              "10": 9,
+              "13": 9,
+              "16": 5,
+              "19": 2,
+              "22": 1,
+              "25": 6,
+              "7": 7
+            }
+          },
+          "2.0": {
+            "episodes": 200,
+            "successes": 192,
+            "success_rate": 0.96,
+            "interventions": 28,
+            "rescued": 12,
+            "harmed": 1,
+            "mean_steps": 14.18,
+            "mean_cost": 0.6118000000000001,
+            "trigger_counts": {
+              "10": 6,
+              "13": 7,
+              "16": 4,
+              "19": 1,
+              "22": 1,
+              "25": 4,
+              "28": 2,
+              "7": 3
+            }
+          },
+          "3.0": {
+            "episodes": 200,
+            "successes": 190,
+            "success_rate": 0.95,
+            "interventions": 18,
+            "rescued": 9,
+            "harmed": 0,
+            "mean_steps": 14.005,
+            "mean_cost": 0.68505,
+            "trigger_counts": {
+              "10": 3,
+              "13": 4,
+              "16": 4,
+              "19": 1,
+              "25": 2,
+              "28": 3,
+              "7": 1
+            }
+          },
+          "4.0": {
+            "episodes": 200,
+            "successes": 187,
+            "success_rate": 0.935,
+            "interventions": 12,
+            "rescued": 6,
+            "harmed": 0,
+            "mean_steps": 14.175,
+            "mean_cost": 0.8217500000000001,
+            "trigger_counts": {
+              "10": 3,
+              "13": 1,
+              "16": 3,
+              "25": 1,
+              "28": 3,
+              "7": 1
+            }
+          },
+          "5.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 11,
+            "rescued": 5,
+            "harmed": 0,
+            "mean_steps": 14.18,
+            "mean_cost": 0.8693000000000001,
+            "trigger_counts": {
+              "10": 3,
+              "13": 1,
+              "16": 3,
+              "25": 1,
+              "28": 2,
+              "7": 1
+            }
+          },
+          "6.0": {
+            "episodes": 200,
+            "successes": 183,
+            "success_rate": 0.915,
+            "interventions": 8,
+            "rescued": 2,
+            "harmed": 0,
+            "mean_steps": 14.285,
+            "mean_cost": 1.01285,
+            "trigger_counts": {
+              "10": 3,
+              "16": 3,
+              "19": 1,
+              "7": 1
+            }
+          },
+          "8.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          },
+          "10.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          }
+        }
+      }
+    },
+    "temporal": {
+      "ridge": {
+        "validation_pair_mae": 3.469634458608827,
+        "validation_pair_rmse": 5.121603446880814,
+        "thresholds": {
+          "-1.0": {
+            "episodes": 200,
+            "successes": 185,
+            "success_rate": 0.925,
+            "interventions": 127,
+            "rescued": 12,
+            "harmed": 8,
+            "mean_steps": 15.655,
+            "mean_cost": 1.22405,
+            "trigger_counts": {
+              "10": 22,
+              "13": 6,
+              "7": 99
+            }
+          },
+          "-0.5": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 110,
+            "rescued": 11,
+            "harmed": 6,
+            "mean_steps": 15.335,
+            "mean_cost": 1.1283500000000002,
+            "trigger_counts": {
+              "10": 28,
+              "13": 9,
+              "16": 1,
+              "7": 72
+            }
+          },
+          "0.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 90,
+            "rescued": 11,
+            "harmed": 6,
+            "mean_steps": 15.34,
+            "mean_cost": 1.0784,
+            "trigger_counts": {
+              "10": 33,
+              "13": 18,
+              "16": 1,
+              "7": 38
+            }
+          },
+          "0.25": {
+            "episodes": 200,
+            "successes": 187,
+            "success_rate": 0.935,
+            "interventions": 76,
+            "rescued": 11,
+            "harmed": 5,
+            "mean_steps": 15.03,
+            "mean_cost": 0.9903,
+            "trigger_counts": {
+              "10": 26,
+              "13": 20,
+              "16": 4,
+              "19": 3,
+              "7": 23
+            }
+          },
+          "0.5": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 65,
+            "rescued": 11,
+            "harmed": 4,
+            "mean_steps": 14.865,
+            "mean_cost": 0.9111500000000001,
+            "trigger_counts": {
+              "10": 25,
+              "13": 17,
+              "16": 5,
+              "19": 3,
+              "25": 1,
+              "28": 1,
+              "7": 13
+            }
+          },
+          "1.0": {
+            "episodes": 200,
+            "successes": 191,
+            "success_rate": 0.955,
+            "interventions": 48,
+            "rescued": 11,
+            "harmed": 1,
+            "mean_steps": 14.095,
+            "mean_cost": 0.71095,
+            "trigger_counts": {
+              "10": 14,
+              "13": 15,
+              "16": 4,
+              "19": 6,
+              "22": 1,
+              "25": 1,
+              "28": 1,
+              "7": 6
+            }
+          },
+          "1.5": {
+            "episodes": 200,
+            "successes": 194,
+            "success_rate": 0.97,
+            "interventions": 37,
+            "rescued": 13,
+            "harmed": 0,
+            "mean_steps": 13.92,
+            "mean_cost": 0.5317000000000001,
+            "trigger_counts": {
+              "10": 8,
+              "13": 10,
+              "16": 4,
+              "19": 4,
+              "22": 2,
+              "25": 6,
+              "28": 1,
+              "7": 2
+            }
+          },
+          "2.0": {
+            "episodes": 200,
+            "successes": 191,
+            "success_rate": 0.955,
+            "interventions": 30,
+            "rescued": 11,
+            "harmed": 1,
+            "mean_steps": 14.225,
+            "mean_cost": 0.6672500000000001,
+            "trigger_counts": {
+              "10": 6,
+              "13": 9,
+              "16": 4,
+              "19": 2,
+              "22": 2,
+              "25": 5,
+              "28": 1,
+              "7": 1
+            }
+          },
+          "3.0": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 18,
+            "rescued": 7,
+            "harmed": 0,
+            "mean_steps": 14.27,
+            "mean_cost": 0.7877000000000001,
+            "trigger_counts": {
+              "10": 2,
+              "13": 4,
+              "16": 4,
+              "19": 1,
+              "22": 1,
+              "25": 3,
+              "28": 2,
+              "7": 1
+            }
+          },
+          "4.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 11,
+            "rescued": 5,
+            "harmed": 0,
+            "mean_steps": 14.16,
+            "mean_cost": 0.8691,
+            "trigger_counts": {
+              "10": 2,
+              "13": 3,
+              "16": 3,
+              "19": 1,
+              "28": 2
+            }
+          },
+          "5.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 6,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.425,
+            "mean_cost": 1.05925,
+            "trigger_counts": {
+              "10": 1,
+              "13": 2,
+              "16": 2,
+              "19": 1
+            }
+          },
+          "6.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 3,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.425,
+            "mean_cost": 1.0517500000000002,
+            "trigger_counts": {
+              "10": 1,
+              "13": 2
+            }
+          },
+          "8.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 2,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.425,
+            "mean_cost": 1.04925,
+            "trigger_counts": {
+              "10": 1,
+              "22": 1
+            }
+          },
+          "10.0": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 1,
+            "rescued": 1,
+            "harmed": 0,
+            "mean_steps": 14.44,
+            "mean_cost": 1.0469000000000002,
+            "trigger_counts": {
+              "13": 1
+            }
+          }
+        }
+      },
+      "hist_gbr": {
+        "validation_pair_mae": 3.4141458147635815,
+        "validation_pair_rmse": 5.1350475588266615,
+        "thresholds": {
+          "-1.0": {
+            "episodes": 200,
+            "successes": 185,
+            "success_rate": 0.925,
+            "interventions": 128,
+            "rescued": 13,
+            "harmed": 9,
+            "mean_steps": 15.24,
+            "mean_cost": 1.2224000000000002,
+            "trigger_counts": {
+              "10": 8,
+              "13": 3,
+              "7": 117
+            }
+          },
+          "-0.5": {
+            "episodes": 200,
+            "successes": 182,
+            "success_rate": 0.91,
+            "interventions": 79,
+            "rescued": 10,
+            "harmed": 9,
+            "mean_steps": 15.47,
+            "mean_cost": 1.2522,
+            "trigger_counts": {
+              "10": 15,
+              "13": 4,
+              "7": 60
+            }
+          },
+          "0.0": {
+            "episodes": 200,
+            "successes": 184,
+            "success_rate": 0.92,
+            "interventions": 66,
+            "rescued": 10,
+            "harmed": 7,
+            "mean_steps": 15.405,
+            "mean_cost": 1.11905,
+            "trigger_counts": {
+              "10": 21,
+              "13": 2,
+              "16": 4,
+              "25": 1,
+              "7": 38
+            }
+          },
+          "0.25": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 64,
+            "rescued": 11,
+            "harmed": 6,
+            "mean_steps": 15.125,
+            "mean_cost": 1.01125,
+            "trigger_counts": {
+              "10": 21,
+              "13": 5,
+              "16": 4,
+              "19": 1,
+              "25": 1,
+              "7": 32
+            }
+          },
+          "0.5": {
+            "episodes": 200,
+            "successes": 187,
+            "success_rate": 0.935,
+            "interventions": 58,
+            "rescued": 11,
+            "harmed": 5,
+            "mean_steps": 14.955,
+            "mean_cost": 0.94455,
+            "trigger_counts": {
+              "10": 16,
+              "13": 7,
+              "16": 3,
+              "19": 3,
+              "25": 1,
+              "7": 28
+            }
+          },
+          "1.0": {
+            "episodes": 200,
+            "successes": 190,
+            "success_rate": 0.95,
+            "interventions": 51,
+            "rescued": 12,
+            "harmed": 3,
+            "mean_steps": 14.74,
+            "mean_cost": 0.7749000000000001,
+            "trigger_counts": {
+              "10": 14,
+              "13": 7,
+              "16": 4,
+              "19": 5,
+              "25": 4,
+              "28": 1,
+              "7": 16
+            }
+          },
+          "1.5": {
+            "episodes": 200,
+            "successes": 189,
+            "success_rate": 0.945,
+            "interventions": 40,
+            "rescued": 10,
+            "harmed": 2,
+            "mean_steps": 14.36,
+            "mean_cost": 0.7936,
+            "trigger_counts": {
+              "10": 9,
+              "13": 4,
+              "16": 6,
+              "19": 6,
+              "22": 1,
+              "25": 3,
+              "28": 2,
+              "7": 9
+            }
+          },
+          "2.0": {
+            "episodes": 200,
+            "successes": 189,
+            "success_rate": 0.945,
+            "interventions": 27,
+            "rescued": 8,
+            "harmed": 0,
+            "mean_steps": 14.25,
+            "mean_cost": 0.76,
+            "trigger_counts": {
+              "10": 7,
+              "13": 4,
+              "16": 3,
+              "19": 3,
+              "25": 4,
+              "28": 2,
+              "7": 4
+            }
+          },
+          "3.0": {
+            "episodes": 200,
+            "successes": 188,
+            "success_rate": 0.94,
+            "interventions": 14,
+            "rescued": 7,
+            "harmed": 0,
+            "mean_steps": 14.09,
+            "mean_cost": 0.7759,
+            "trigger_counts": {
+              "10": 4,
+              "13": 1,
+              "16": 3,
+              "25": 1,
+              "28": 3,
+              "7": 2
+            }
+          },
+          "4.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 11,
+            "rescued": 5,
+            "harmed": 0,
+            "mean_steps": 14.18,
+            "mean_cost": 0.8693000000000001,
+            "trigger_counts": {
+              "10": 3,
+              "13": 1,
+              "16": 3,
+              "25": 1,
+              "28": 2,
+              "7": 1
+            }
+          },
+          "5.0": {
+            "episodes": 200,
+            "successes": 186,
+            "success_rate": 0.93,
+            "interventions": 10,
+            "rescued": 5,
+            "harmed": 0,
+            "mean_steps": 14.145,
+            "mean_cost": 0.86645,
+            "trigger_counts": {
+              "10": 2,
+              "13": 1,
+              "16": 3,
+              "19": 1,
+              "28": 2,
+              "7": 1
+            }
+          },
+          "6.0": {
+            "episodes": 200,
+            "successes": 184,
+            "success_rate": 0.92,
+            "interventions": 8,
+            "rescued": 3,
+            "harmed": 0,
+            "mean_steps": 14.295,
+            "mean_cost": 0.9629499999999999,
+            "trigger_counts": {
+              "10": 1,
+              "16": 4,
+              "19": 1,
+              "28": 1,
+              "7": 1
+            }
+          },
+          "8.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          },
+          "10.0": {
+            "episodes": 200,
+            "successes": 181,
+            "success_rate": 0.905,
+            "interventions": 0,
+            "rescued": 0,
+            "harmed": 0,
+            "mean_steps": 14.525,
+            "mean_cost": 1.09525,
+            "trigger_counts": {}
+          }
+        }
+      }
+    }
+  }
+}

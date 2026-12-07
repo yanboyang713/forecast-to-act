@@ -1,0 +1,19 @@
+{
+  "seed_base": 980000,
+  "episodes": 500,
+  "times": [
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+  ],
+  "models": null,
+  "recovery": "goal_aware",
+  "env_lifecycle": "fresh_per_rollout",
+  "prefix_atol": 1e-06,
+  "skip_unreached": true
+}

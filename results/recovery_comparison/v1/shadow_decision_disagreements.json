@@ -1,0 +1,14 @@
+{
+  "shared_states": 1356,
+  "threshold": 0.5,
+  "different_action_rate": 0.0,
+  "episodes_with_disagreement": 0,
+  "eligible_episodes": 200,
+  "by_model": {
+    "temporal": {
+      "intervene_votes": 304,
+      "observations": 1356
+    }
+  },
+  "note": "Shadow actions are predictions on the same states, not executed outcomes."
+}

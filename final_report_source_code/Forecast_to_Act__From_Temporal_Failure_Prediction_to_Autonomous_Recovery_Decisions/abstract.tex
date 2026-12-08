@@ -1,13 +1,9 @@
 \begin{abstract}
-
 \ifboyangversion
-
 % ========================================
 % Boyang's Version
 % ========================================
-
 Runtime failure prediction is valuable in robotic manipulation when it supports recovery decisions that improve task execution. We present Forecast-to-Act, a framework that connects online failure prediction with autonomous recovery in ManiSkill PushCube under noisy pose observations. We investigate three aspects: temporal failure prediction, risk-triggered recovery, and recovery-benefit estimation. Matched current-state and temporal multilayer perceptrons achieve comparable failure discrimination on 100 held-out episodes (AUROC 0.846 and 0.842). In a separate closed-loop study under fixed 25-mm observation noise, we evaluate nine predictors spanning neural networks, classical machine learning, and statistical time-series methods. Five risk-triggered, stall-gated re-approach policies improve success from 63\% to 69\% without harming baseline successes, while an independent replication of the locked temporal logistic policy improves success from 66\% to 70\%. To investigate intervention timing, we evaluate goal-aware recovery at eight candidate steps across 1,900 mixed-noise episode seeds. Of 182 baseline failures, 178 are recoverable at some tested time, although interventions can also disrupt successful executions. We train regressors to estimate the cost reduction of immediate recovery relative to no recovery. On 500 held-out seeds, matched replay yields success rates of 90.4\% without recovery, 94.8\% with validation-selected fixed-time recovery, 94.4\% with current-state benefit prediction, and 94.2\% with temporal benefit prediction. Although temporal benefit prediction performs best on validation, its advantage does not persist on the held-out test cohort. These findings highlight the importance of evaluating recovery efficacy, intervention timing, and strong decision-making baselines alongside predictive performance.
-
 \else
 
 % ========================================

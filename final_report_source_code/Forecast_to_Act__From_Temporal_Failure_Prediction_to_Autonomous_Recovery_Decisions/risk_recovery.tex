@@ -19,7 +19,16 @@ $D_t=\|d_{t,xy}^{cg}\|_2$, we define
     \label{eq:progress}
 \end{equation}
 
-Recovery additionally requires active pushing ($s_t=1$), at least three pushing steps, and two consecutive stalled windows ($\Delta D_t\leq5$~mm). The six-observation window is evaluated at each control step, so consecutive confirmations use overlapping windows. An eight-step cooldown and a minimum observed improvement of 15~mm before repeat recovery restrict retries. The median reduces sensitivity to individual noisy observations.
+Recovery additionally requires active pushing ($s_t=1$)
+and two consecutive stalled windows ($\Delta D_t\leq5$~mm).
+The stall counter remains zero during the first two pushing
+steps and begins accumulating from the third, permitting
+recovery no earlier than the fourth pushing step.
+The six-observation window is evaluated at each control step,
+so consecutive confirmations use overlapping windows.
+An eight-step cooldown and a minimum observed improvement
+of 15~mm before repeat recovery restrict retries.
+The median reduces sensitivity to individual noisy observations.
 
 Upon intervention, the controller resets to the approach stage ($s_t\leftarrow0$) and uses the moving averages $\bar c_t=\frac13\sum_{j=0}^{2}\tilde c_{t-j}$ and $\bar p_t=\frac13\sum_{j=0}^{2}\tilde p_{t-j}$ until pushing resumes or a 25-step re-approach cap is reached. Filtering reduces measurement fluctuations without requiring privileged poses. Earlier ground-truth pose substitution constitutes a sensing ablation rather than physical recovery. RQ2 evaluates the combined policy through direct closed-loop experiments under fixed 25-mm observation noise, with a raw-pose comparator. An earlier mixed-noise ablation compares risk-only and guarded re-approach.
 

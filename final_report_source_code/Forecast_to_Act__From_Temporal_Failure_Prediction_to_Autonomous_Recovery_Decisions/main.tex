@@ -1,5 +1,21 @@
 \documentclass{article}
 \usepackage[preprint]{corl_2024}
+% PDF metadata
+\hypersetup{
+    pdftitle={
+        Forecast-to-Act: From Temporal Failure Prediction
+        to Autonomous Recovery Decisions
+    },
+    pdfauthor={Boyang Yan, Austin Song},
+    pdfsubject={Temporal Failure Prediction and Autonomous Recovery},
+    pdfkeywords={
+        Failure Prediction,
+        Autonomous Recovery,
+        Intervention Timing,
+        Risk-Aware Robotic Manipulation,
+        Recovery-Benefit Estimation
+    }
+}
 \usepackage{amsmath,amssymb,booktabs,graphicx,float,microtype}
 \usepackage{array,tabularx}
 \usepackage{enumitem}
@@ -21,7 +37,6 @@
 \maketitle
 
 \input{abstract}
-
 \keywords{Autonomous Recovery, Failure Prediction, Risk-Aware Manipulation}
 
 \input{introduction}
@@ -74,13 +89,7 @@ the two-stage decision gate, and filtered re-approach recovery.
     \centering
     \includegraphics[width=\linewidth]
     {figures/fig_architecture.pdf}
-    \caption{Closed-loop architecture of the risk-triggered
-    Forecast-to-Act policy. Noisy geometric observations are
-    processed by an online failure predictor using current-state
-    or causal temporal features. A two-stage decision gate combines
-    predicted failure risk with observed execution progress to
-    determine whether to continue nominal control or initiate
-    filtered re-approach recovery.}
+    \caption{Closed-loop architecture of the risk-triggered Forecast-to-Act policy. Noisy geometric observations are processed by an online failure predictor using current-state or causal temporal features. A two-stage decision gate combines predicted failure risk with observed execution progress to select nominal control or filtered re-approach. Pose filtering remains active during re-approach and throughout the eight-step cooldown.}
     \label{fig:architecture}
 \end{figure}
 

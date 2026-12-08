@@ -5,15 +5,8 @@
 % ========================================
 % Boyang's Version
 % ========================================
-RQ1 uses 400 training, 100 validation, and 100 test
-episodes under mixed observation noise. RQ2 evaluates
-filtered re-approach under fixed 25-mm noise using
-100 validation, 100 test, and 100 independent
-replication episodes. RQ3 uses 1,900 mixed-noise seeds:
-200 for development, 1,000 for training, 200 for
-validation, and 500 for testing. Detailed seed ranges
-and eligible intervention counts are provided in
-Appendix~\ref{app:evaluation_cohorts}.
+RQ1 uses 400 training, 100 validation, and 100 test episodes under mixed observation noise.
+RQ2 evaluates filtered re-approach under fixed 25-mm noise using 30 episode-F1 cutoff-validation episodes, 100 policy-validation episodes, 100 test episodes, and 100 independent replication episodes. An additional 100-episode mixed-noise cohort is used for the earlier decision-guard ablation. RQ3 uses 1,900 mixed-noise seeds: 200 for development, 1,000 for training, 200 for validation, and 500 for testing. Detailed seed ranges and eligible intervention counts are provided in Appendix~\ref{app:evaluation_cohorts}.
 
 We evaluate prediction using AUROC and AUPRC for
 discrimination, F1 at validation-selected cutoffs,

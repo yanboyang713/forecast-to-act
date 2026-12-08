@@ -119,6 +119,43 @@ Eq.~\ref{eq:benefit}.
     \label{fig:matched}
 \end{figure}
 
+\subsection{Predictor Configurations}
+\label{app:predictor_configurations}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \caption{Online failure predictors, input representations,
+    feature dimensions, and model architectures.}
+    \label{tab:method_summary}
+
+    \begin{tabular}{@{}llrl@{}}
+        \toprule
+        Predictor & Representation & Dim. & Architecture \\
+        \midrule
+        Current MLP
+            & Current & 7 & MLP (32,16) \\
+        Temporal MLP
+            & Temporal & 21 & MLP (32,16) \\
+        Rich MLP
+            & Rich temporal & 35 & MLP (32,16) \\
+        Large MLP
+            & Rich temporal & 35 & MLP (128,64,32) \\
+        Logistic current
+            & Current & 7 & Logistic regression \\
+        Logistic temporal
+            & Temporal & 21 & Logistic regression \\
+        RF temporal
+            & Temporal & 21 & Random Forest \\
+        RF rich
+            & Rich temporal & 35 & Random Forest \\
+        ARMA + logistic
+            & Forecast + scale & 14 & ARMA(1,1) + Logistic \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
 \input{supplementaryExperimentalResults}
 
 \input{ai}

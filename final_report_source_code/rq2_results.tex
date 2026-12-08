@@ -1,0 +1,118 @@
+\subsection{Direct Closed-Loop Recovery under Fixed High Noise (RQ2)}
+\label{sec:rq2_results}
+
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+We evaluate nine predictors across four model families using
+filtered re-approach under fixed 25-mm observation noise,
+which increases failure prevalence relative to the mixed-noise
+setting. The 100-episode validation cohort selects two stall
+confirmations and a temporal logistic threshold of 0.50,
+improving success from 75\% to 80\% with 0.14 interventions
+per episode. The remaining thresholds are selected using
+episode-level F1 on an earlier 30-episode validation cohort
+containing eight failures. Model rankings are therefore
+exploratory because tuning objectives and validation cohort
+sizes differ. All thresholds are frozen before testing.
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+We next evaluate the nine predictor families with filtered re-approach at a fixed 25 mm noise level. This intentionally difficult regime has a higher failure prevalence than the mixed-noise setting. The validation cohort of 100 seeds selects two stall confirmations and logistic-temporal threshold 0.50: success increases from 75/100 without recovery to 80/100 with the policy, at 0.14 interventions per episode. Other cutoffs come from an earlier 30-episode validation cohort with eight failures using episode-level F1. Consequently the ranking of active models is exploratory: the logistic policy had a different tuning objective and more validation data. No test outcomes were used for cutoff selection. On the primary test, the unchanged nominal controller succeeds in 63/100 episodes.
+
+Online shadow scoring logs risk predictions on actual no-recovery trajectories without changing actions. On 1,849 scored steps (37 failed and 63 successful episodes), AUROC ranges from 0.686 (temporal MLP) to 0.720 (large MLP and temporal Random Forest); the current MLP achieves 0.710. The episode-bootstrap intervals overlap. Rich Random Forest achieves Brier 0.211 and ECE 0.104, compared with 0.297 and 0.267 for the temporal MLP. These metrics are descriptive of correlated steps. The large MLP ties for the highest AUROC but rescues only three failures, versus six for the current MLP, illustrating that the shared gate and recovery mediate the effect of predictor scores.
+
+\fi
+
+% ========================================
+% Shared Results Table
+% ========================================
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Direct closed-loop recovery on 100 matched
+    fixed-noise test episodes. Rescue and harm counts are
+    relative to the same 63/100 nominal baseline.
+    Interventions are reported as means per episode.
+    Thresholds are frozen before testing; model rankings
+    are exploratory.}
+    \label{tab:closed_loop_results}
+    \label{tab:closed}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Policy & $\tau$ & Successes & Rescue/Harm & Interv./ep. \\
+        \midrule
+        No recovery       & --   & 63          & 0/0 & 0.00 \\
+        \midrule
+        Current MLP       & .89  & \textbf{69} & 6/0 & .19 \\
+        Temporal MLP      & .99  & \textbf{69} & 6/0 & .21 \\
+        Rich MLP          & 1.00 & 68          & 5/0 & .17 \\
+        Large MLP         & 1.00 & 66          & 3/0 & .18 \\
+        Logistic current  & .95  & 68          & 5/0 & .19 \\
+        Logistic temporal & .50  & \textbf{69} & 6/0 & .22 \\
+        RF temporal       & .83  & \textbf{69} & 6/0 & .18 \\
+        RF rich           & .73  & \textbf{69} & 6/0 & .20 \\
+        ARMA + logistic   & .84  & 68          & 5/0 & .16 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Interpretation
+% ========================================
+Table~\ref{tab:closed_loop_results} shows that all nine
+recovery policies improve upon the nominal success rate
+of 63\%. Five policies achieve 69\% success, each rescuing
+six failures without harming nominal successes
+(paired improvement: $+6$ percentage points; reported
+95\% episode-bootstrap interval: $[+2,+11]$).
+Across all nine policies, ten distinct failures are rescued,
+of which two are rescued by every policy.
+On an independent replication cohort, the locked temporal
+logistic policy improves success from 66\% to 70\%, with
+four rescues, zero harms, and 0.22 interventions per episode
+(reported 95\% interval: $[+1,+8]$ percentage points).
+These results support the combined recovery policy but do
+not establish temporal superiority or guarantee harmless
+intervention.
+
+Shadow scoring records risk predictions on nominal trajectories
+without modifying control actions. Across 1,849 scored steps
+from 37 failed and 63 successful episodes, AUROC ranges from
+0.686 (temporal MLP) to 0.720 (large MLP and temporal Random
+Forest), with overlapping episode-bootstrap intervals.
+Despite achieving a joint-highest AUROC, the large MLP
+rescues only three failures, compared with six for the
+current-state MLP (AUROC 0.710).
+The rich Random Forest achieves lower Brier score and ECE
+(0.211 and 0.104) than the temporal MLP (0.297 and 0.267).
+These results illustrate that predictive performance alone
+does not determine recovery effectiveness.
+
+The raw-pose temporal logistic comparator achieves 67\%
+success versus 69\% with filtering, although the incremental
+improvement remains uncertain (reported 95\% interval:
+$[-3,+8]$ percentage points).
+An earlier 100-seed mixed-noise ablation (900000--900099)
+achieves identical 92\% success rates under no recovery,
+risk-only recovery, and guarded re-approach, while the
+stage/stall guard reduces interventions from 39 to 3.
+These findings motivate evaluating prediction, decision
+gating, and recovery jointly.
+
+\else
+
+% ========================================
+% Austin's Interpretation
+% ========================================
+Five policies rescue six failures each without harm (paired improvement +6 points, reported episode-bootstrap 95\% interval +2 to +11). The other policies rescue three to five failures; across nine policies ten distinct failures are rescued and two are rescued by all. The locked logistic-temporal policy improves 66/100 to 70/100 on fresh replication seeds (four rescues, zero harms, 0.22 actions/episode; +4 points, reported 95\% interval +1 to +8). These are positive effects for the combined policy, not evidence of temporal superiority or a guarantee of safety. 
+
+The raw-pose logistic-temporal comparator succeeds in 67/100 versus 69/100 with filtering; the incremental +2 points have a reported interval $[-3,+8]$, so filtering alone is uncertain. An earlier 100-seed mixed-noise guard ablation (900000--900099) found identical 92/100 successes under no recovery, risk-only and guarded re-approach, but the guard reduced interventions from 39 to 3. Suppressing triggers does not ensure the maneuver rescues failures.
+\fi

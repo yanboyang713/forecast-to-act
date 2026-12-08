@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage[preprint]{corl_2024}
+\usepackage{amsmath,amssymb,booktabs,graphicx,float,microtype}
+\usepackage{array,tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\setlength{\emergencystretch}{2em}
+\graphicspath{{figures/}}
+
+% Version selection
+\newif\ifboyangversion
+
+\boyangversiontrue    % Use Boyang's version
+% \boyangversionfalse % Use Austin's version
+
+\title{Forecast-to-Act: From Temporal Failure Prediction to Autonomous Recovery Decisions}
+\author{Boyang Yan\\ University of Virginia\\ \texttt{rhe9cf@virginia.edu} \And Austin Song\\ University of Virginia\\ \texttt{rtx2nb@virginia.edu}}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\input{abstract}
+
+\keywords{Autonomous Recovery, Failure Prediction, Risk-Aware Manipulation}
+
+\input{introduction}
+\input{relatedWork}
+\input{methods}
+\input{experiments}
+\input{discussion}
+\input{conclusion}
+
+\newpage
+
+\section*{Author Contributions}
+
+\textbf{Boyang Yan:} Led the problem formulation, simulation
+pipeline development, and failure prediction studies.
+Implemented and evaluated MLP, logistic regression,
+Random Forest, and ARMA-based predictors, including temporal
+feature engineering, episode-grouped cross-validation,
+and calibration analysis. Conducted filtered re-approach
+experiments, independent replication, result visualization,
+and manuscript writing.
+
+\textbf{Austin Song:} Designed and implemented the stage/stall
+decision guard and goal-aware recovery controller. Conducted
+guard ablations, matched intervention timing experiments,
+and recovery-benefit modeling. Contributed to simulator
+rollout isolation, threshold selection, experimental analysis,
+and manuscript writing.
+
+Both authors contributed to experimental design, result
+interpretation, project presentations, and revision of
+the final manuscript.
+
+%\clearpage
+\bibliography{references}
+%\clearpage
+\appendix
+\section{Supplementary Methodology}
+\label{app:supplementary_methods}
+
+\subsection{Forecast-to-Act Architecture}
+\label{app:architecture}
+
+Figure~\ref{fig:architecture} illustrates the closed-loop
+architecture of the risk-triggered Forecast-to-Act policy,
+including causal feature extraction, online failure prediction,
+the two-stage decision gate, and filtered re-approach recovery.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/fig_architecture.pdf}
+    \caption{Closed-loop architecture of the risk-triggered
+    Forecast-to-Act policy. Noisy geometric observations are
+    processed by an online failure predictor using current-state
+    or causal temporal features. A two-stage decision gate combines
+    predicted failure risk with observed execution progress to
+    determine whether to continue nominal control or initiate
+    filtered re-approach recovery.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Matched Intervention Design}
+\label{app:matched_design}
+
+Figure~\ref{fig:matched} illustrates the matched intervention
+design used to evaluate goal-aware recovery at different
+candidate control steps.
+For each episode seed, the nominal rollout and forced
+recovery rollouts share initialization and observation-noise
+streams. Comparing their measured episode costs provides
+the recovery-benefit targets defined in
+Eq.~\ref{eq:benefit}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{matched_design.pdf}
+    \caption{Matched intervention design for goal-aware
+    recovery. Each forced rollout follows the nominal
+    controller until its designated intervention step,
+    after which control switches to the goal-aware recovery
+    controller. Comparing episode costs $C_0$ and $C_t$
+    provides the observed recovery benefit at step $t$.
+    The timelines are illustrative; actual termination
+    times may vary.}
+    \label{fig:matched}
+\end{figure}
+
+\input{supplementaryExperimentalResults}
+
+\input{ai}
+
+
+\section{Reproduction and Result Provenance}
+The main branch documents the fixed-noise study in \path{docs/results.md} and \path{results/recovery_filter_test_20261129/}. The separate goal-aware study uses \texttt{goal\_aware\_recovery.py}, \texttt{forecast\_extensions.py}, \texttt{forced\_timing.py}, \texttt{forced\_timing\_isolated.py}, and \texttt{recovery\_benefit.py} on \texttt{feature/proactive-forecast}. The original prediction metrics are in \texttt{results/temporal\_trial\_new/}. The recovery-benefit commands below record the experiment setup; the saved runs, rather than newly generated values, supply the tables in this report.
+\begin{small}\begin{verbatim}
+# Repeat for train, validation, and test with the seed ranges in the cohort table.
+python forced_timing_isolated.py --out results/benefit/train \
+    --episodes 1000 --seed-base 960000 --batch-size 5 \
+    --skip-unreached --times 7 10 13 16 19 22 25 28
+python recovery_benefit.py train --train results/benefit/train \
+    --validation results/benefit/validation --out results/benefit/models
+python recovery_benefit.py replay-test --dataset results/benefit/test \
+    --models results/benefit/models --out results/benefit/test_evaluation
+\end{verbatim}\end{small}
+The saved timing summaries and paired replay output contain episode counts and intervention statistics. The final configurations must remain unchanged when reproducing the reported held-out comparison. A new training or policy-selection experiment requires a separate test cohort.
+
+\ifboyangversion
+\subsection{Recovery-Benefit Training and Selection Details}
+\label{sec:methods_supplement}
+Ridge regression uses standardized inputs and $\alpha=10$. Histogram gradient boosting uses 100 iterations, at most 7 leaves, at least 30 samples per leaf, learning rate 0.06, and L2 regularization 5. The validation threshold grid is $\{-1,-0.5,0,0.25,0.5,1,1.5,2,3,4,5,6,8,10\}$. All model and policy choices are frozen before the held-out test.
+\fi
+\end{document}

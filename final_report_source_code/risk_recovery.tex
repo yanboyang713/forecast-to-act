@@ -1,0 +1,33 @@
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+\subsection{Risk-Triggered Filtered Re-Approach}
+\label{sec:risk_recovery}
+To suppress unnecessary interventions, we employ a two-stage decision gate that combines predicted failure risk with observed execution progress (Fig.~\ref{fig:architecture} in
+Appendix~\ref{app:architecture}). Recovery is considered when $\hat r_t\geq\tau_m$, where $\tau_m$ is a validation-selected threshold for predictor $m$.
+For the noisy planar cube--goal distance
+$D_t=\|d_{t,xy}^{cg}\|_2$, we define
+
+\begin{equation}
+    \Delta D_t =
+    \operatorname{median}(D_{t-5:t-3})
+    -
+    \operatorname{median}(D_{t-2:t}).
+    \label{eq:progress}
+\end{equation}
+
+Recovery additionally requires active pushing ($s_t=1$), at least three pushing steps, and two consecutive stalled windows ($\Delta D_t\leq5$~mm). The six-observation window is evaluated at each control step, so consecutive confirmations use overlapping windows. An eight-step cooldown and a minimum observed improvement of 15~mm before repeat recovery restrict retries. The median reduces sensitivity to individual noisy observations.
+
+Upon intervention, the controller resets to the approach stage ($s_t\leftarrow0$) and uses the moving averages $\bar c_t=\frac13\sum_{j=0}^{2}\tilde c_{t-j}$ and $\bar p_t=\frac13\sum_{j=0}^{2}\tilde p_{t-j}$ until pushing resumes or a 25-step re-approach cap is reached. Filtering reduces measurement fluctuations without requiring privileged poses. Earlier ground-truth pose substitution constitutes a sensing ablation rather than physical recovery. RQ2 evaluates the combined policy through direct closed-loop experiments under fixed 25-mm observation noise, with a raw-pose comparator. An earlier mixed-noise ablation compares risk-only and guarded re-approach.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+\subsection{Risk-triggered re-approach}
+A threshold policy considers intervention when $\hat p_t\geq\tau$. A stage/stall guard restricts recovery to active pushing after at least three push steps and two consecutive stalled-window confirmations (5 mm progress tolerance); repeat re-approach requires at least 15 mm observed improvement. In the fixed-25-mm study, recovery resets the nominal controller to its approach stage and averages the latest three noisy cube/TCP samples until pushing resumes or a 25-step cap. This non-privileged re-approach reduces measurement fluctuations during realignment. Earlier oracle-sensing pilots temporarily replaced noisy positions with exact poses; those are sensing ablations, not physical recovery. The high-noise test evaluates the combined threshold, guard, and filtered maneuver, with a raw-pose comparator to assess the filter.
+\fi

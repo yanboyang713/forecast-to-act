@@ -1,0 +1,44 @@
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+\subsection{Recovery-Benefit Estimation and Decision Rule}
+\label{sec:benefit_learning}
+
+We prioritize task completion while penalizing interventions and execution time using illustrative episode cost
+\begin{equation}
+ C=10\mathbf{1}_{\{\mathrm{failure}\}}+0.5N_{\mathrm{recovery}}+0.01N_{\mathrm{steps}}.
+ \label{eq:cost}
+\end{equation}
+For each eligible seed--time pair, observed benefit is
+\begin{equation}
+ B_{i,t}=C_i^{\mathrm{none}}-C_i^{\mathrm{recover}(t)}.
+ \label{eq:benefit}
+\end{equation}
+Positive benefit favors immediate recovery over never recovering, not over waiting with the option to recover later. Inputs comprise one-hot time (8D), time plus stage and $x_t$ (16D), or time plus stage and $z_t$ (30D). We fit ridge regression to all three and histogram gradient boosting to the latter two, limiting capacity given the number of independent failures. Details appear in Appendix~\ref{sec:methods_supplement}.
+
+A policy switches at the first eligible time with $\hat B_{i,t}\geq\tau_B$, otherwise retaining nominal execution. Validation minimizes mean episode cost, breaking ties by higher success and then fewer interventions; the fixed-time rule selects among the eight times and no recovery under the same objective. No recovery is also eligible during learned-policy selection. All choices are frozen before test. Matched replay uses the measured simulator outcome at the first qualifying time, or the nominal outcome if none qualifies. Unlike RQ2, the final learned benefit policies have not been tested through direct integrated closed-loop execution.
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+\subsection{Recovery-benefit learning and decision rule}
+We use the illustrative cost
+\begin{equation}
+ C=10\,\mathbf 1_{\{\mathrm{failure}\}}+0.5N_{\mathrm{recovery}}+0.01N_{\mathrm{steps}},\label{eq:cost}
+\end{equation}
+where failure is weighted most heavily, with smaller penalties for recovery and time. For each eligible pair the regression target is
+\begin{equation}
+ B_{i,t}=C_i^{\mathrm{none}}-C_i^{\mathrm{recover\ at\ }t}.\label{eq:benefit}
+\end{equation}
+A positive target indicates that immediate recovery reduces total cost versus never recovering. For example, failure at 50 steps costs 10.50; success after 30 steps and one recovery costs 0.80, yielding a benefit of 9.70. The weights are illustrative, not operational costs.
+
+The time-only model uses an eight-dimensional one-hot encoding of the decision step. Current and temporal models additionally receive controller stage and $x_t$ or $z_t$ (16 and 30 inputs). Stage identifies approach versus pushing. We fit ridge regression ($\alpha=10$, standardized inputs) to all three input sets and histogram gradient boosting to current and temporal inputs (100 iterations, at most 7 leaves, minimum 30 samples per leaf, learning rate 0.06, L2 regularization 5). Lightweight regressors limit capacity given the number of independent failed episodes.
+
+A policy recovers at the first eligible step with $\hat B_{i,t}\geq\tau$, otherwise continuing. The 14 validation thresholds are $-1,-0.5,0,0.25,0.5,1,1.5,2,3,4,5,6,8,10$. Selection minimizes mean episode cost, breaking ties by higher success then fewer interventions; no recovery is eligible. The fixed-time rule selects among the eight times and no recovery using the same objective. All selections are frozen before test.
+
+\paragraph{Matched replay.} The measured outcome corresponding to the first qualifying time is used; if no time qualifies, the baseline outcome is used. This evaluates a well-defined single-switch policy since it follows the nominal trajectory until the switch. Outcomes are actual simulated alternatives, not predictions of success. Direct integrated execution of the final learned policies remains untested; the earlier risk-triggered policies are executed in closed loop.
+
+\fi

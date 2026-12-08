@@ -1,3 +1,32 @@
 # Full simulator console logs are retained locally but are too large for GitHub.
 /results/high_noise_all_models_20261128/test.log
 /results/high_noise_all_models_20261128/validation.log
+
+# Python environments, caches, and compiled extensions.
+.venv/
+venv/
+env/
+ENV/
+site-packages/
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.dll
+.tox/
+.nox/
+
+# Local dependency installs and build outputs.
+node_modules/
+build/
+dist/
+
+# Trained model checkpoints and serialized model artifacts.
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.safetensors
+*.onnx

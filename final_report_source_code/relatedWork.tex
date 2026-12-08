@@ -1,0 +1,69 @@
+\section{Related Work}
+\label{sec:related_work}
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+\paragraph{Risk-aware prediction and planning.}
+Risk-aware prediction and planning aim to improve robotic decision-making under uncertainty. Risk-Aware Prediction for Robust Planning (RAP) learns a risk-biased distribution over future trajectories, emphasizing adverse outcomes to improve the efficiency of risk estimation~\citep{nishimura2023rap}. Risk-aware model predictive path integral (MPPI) control incorporates conditional value-at-risk (CVaR) into trajectory optimization~\citep{yin2023risk}. Both approaches establish a connection between predicted adverse outcomes and downstream decisions. Forecast-to-Act shares this motivation but considers a different formulation: rather than optimizing future trajectories or continuous control actions, we estimate eventual episode failure under a nominal controller and evaluate discrete decisions to invoke prescribed recovery controllers.
+
+\paragraph{Runtime failure detection and temporal monitoring.}
+Runtime failure detection provides a mechanism for identifying potentially unsuccessful executions before task termination. Failure Prediction at Runtime for Generative Robot Policies (FIPER) combines embedding-space out-of-distribution detection with uncertainty in generated action chunks, calibrated using successful rollouts~\citep{romer2025fiper}. FAIL-Detect employs conformalized sequential out-of-distribution detection, while Choi and Kim investigate temporal changes in robot states and object-relative distances to identify manipulation deviations~\citep{xu2025faildetect,choi2026distance}. Introspective visuomotor control further connects policy uncertainty to corrective actions by searching for states with lower uncertainty~\citep{hung2021introspective}. Unlike approaches based primarily on novelty, uncertainty, or temporal deviations, our predictors learn from supervised eventual episode outcomes using instantaneous relative geometry and causal temporal summaries. We explicitly investigate whether temporal information improves failure discrimination and calibration, and whether predictive performance translates into improved closed-loop task outcomes.
+
+\paragraph{Autonomous intervention and recovery.}
+Identifying execution risk does not necessarily determine when or how a robot should intervene. Previous studies investigate proactive supervisor intervention in autonomous reinforcement learning~\citep{xie2022when}, budget-aware human assistance through novelty and risk gating~\citep{hoque2022thriftydagger}, and uncertainty-aware help-seeking in language-model-based robot
+planning~\citep{ren2023robots}. Luo et al.\ combine anomaly classification with contextual recovery policies to address external disturbances in robotic manipulation ~\citep{luo2021recovery}. In contrast to systems that request external assistance or learn contextual recovery policies, our fixed-noise study investigates autonomous intervention through a prescribed, non-privileged filtered re-approach controller. A shared decision guard restricts interventions to appropriate execution conditions, allowing us to examine the relationship between predictor performance, intervention frequency, and recovery effectiveness.
+
+\paragraph{Recovery benefit and intervention timing.}
+Recent studies increasingly emphasize the consequences of intervention rather than failure detection alone. RESCUE restores simulator and policy checkpoints to evaluate
+continuation and recovery counterfactuals, demonstrating that recoverability depends on the state--intervention
+pair~\citep{ahmedt2026rescue}. RoboIntervene combines
+intervention annotations with successful corrections to
+learn when and how to intervene in vision-language-action
+and world-action policies~\citep{zhang2026robointervene}.
+Our recovery-timing study investigates a related question
+through matched-seed simulator rollouts, estimating the
+cost reduction of immediate recovery relative to nominal
+execution without recovery. Unlike checkpoint-based
+counterfactual evaluation, our methodology does not
+establish exact per-state counterfactual action values.
+We additionally compare learned recovery-benefit triggers
+against a validation-selected elapsed-time baseline to
+assess whether state-dependent predictions justify their
+additional complexity.
+
+\paragraph{Experimental positioning.}
+ManiSkill3 provides a physics-based simulation platform
+for controlled robotic manipulation
+experiments~\citep{tao2025maniskill3}.
+We use low-dimensional geometric observations and matched
+neural architectures to examine the contribution of temporal
+information while limiting architectural confounding.
+Rather than introducing a fundamentally new prediction or
+control algorithm, our work contributes a systematic
+empirical investigation of failure prediction, recovery
+efficacy, and intervention timing. The risk-triggered and
+recovery-benefit studies use different controllers and
+experimental conditions and therefore do not constitute
+a direct comparison. Together, these studies examine the
+distinction between predicting failure and determining
+whether intervention is beneficial.
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+\paragraph{Risk-aware prediction and planning (RAP)}
+Risk-Aware Prediction for Robust Planning (RAP) learns a risk-biased distribution over future trajectories, emphasizing adverse outcomes so a planner can estimate risk more efficiently~\citep{nishimura2023rap}. Risk-aware model predictive path integral (MPPI) control takes a complementary approach, incorporating conditional value-at-risk (CVaR) into its trajectory-optimization objective~\citep{yin2023risk}. Both methods connect predictions of adverse outcomes to downstream decisions, as does Forecast-to-Act. Our target and decision differ: we estimate eventual episode non-success under a fixed nominal controller, then evaluate discrete switches to a prescribed re-approach. We do not learn a trajectory distribution, optimize continuous actions, or optimize a tail-risk objective.
+
+\paragraph{Intervention, recovery, and action value.}
+Prior work considers when to request help and how to recover. Xie et al. study when autonomous reinforcement-learning agents should request supervisor intervention~\citep{xie2022when}; ThriftyDAgger gates human queries using novelty and risk under a query budget~\citep{hoque2022thriftydagger}; and Ren et al. align language-model planner uncertainty with help-seeking~\citep{ren2023robots}. Luo et al. combine anomaly classification with contextual recovery policies for manipulation under external disturbances~\citep{luo2021recovery}. These systems establish intervention and recovery as decision problems; our fixed-noise policy instead invokes one scripted re-approach using the same noisy observations as the nominal controller. Two recent preprints address intervention value more directly. RESCUE restores simulator and policy checkpoints to compare continuation and recovery counterfactuals, showing that recoverability depends on the state--intervention pair~\citep{ahmedt2026rescue}. RoboIntervene pairs intervention annotations with successful corrections and learns when and how to intervene for vision-language-action and world-action policies~\citep{zhang2026robointervene}. Our study compares a risk-triggered recovery policy with no recovery and, in a separate mixed-noise cohort, learned recovery-benefit triggers with an elapsed-time rule. These cohorts use different controllers and conditions, so they are not a head-to-head comparison; our matched-seed rollouts also do not provide per-state counterfactual action values as in RESCUE.
+
+\paragraph{Runtime failure detection and temporal monitoring.}
+Failure Prediction at Runtime for Generative Robot Policies (FIPER) combines out-of-distribution observations in a policy's embedding space with uncertainty in generated action chunks, calibrated from successful rollouts~\citep{romer2025fiper}. FAIL-Detect also uses conformalized sequential out-of-distribution detection, while Choi and Kim model temporal changes in robot states and object-relative distances to identify manipulation deviations~\citep{xu2025faildetect,choi2026distance}. Hung et al.'s introspective visuomotor controller uses policy uncertainty to flag risky executions and searches for actions that lead to lower-uncertainty states~\citep{hung2021introspective}. These systems share our use of execution-time evidence to assess risk, but differ in signals and targets: FIPER and FAIL-Detect use novelty or policy uncertainty rather than failure-labeled trajectories, and Choi and Kim focus on detecting temporal state deviations. Our predictors use supervised eventual-outcome labels from one fixed geometric controller and compare current relative geometry with causal summaries of that geometry. We then evaluate recovery separately, since a detector's quality alone does not show whether acting on its warning improves task completion.
+
+\paragraph{Simulation and temporal ablations.}
+ManiSkill3 provides seeded physics-based manipulation tasks for controlled evaluation~\citep{tao2025maniskill3}. We use low-dimensional relative geometry rather than images to isolate the contribution of observation history, and compare MLPs with matched hidden-layer sizes but different temporal inputs. In the separate recovery-timing study, the elapsed-time trigger is a substantive baseline: state-dependent benefit prediction must improve on it to justify its added model. Across these studies, our contribution is a task-specific empirical comparison of risk scores, recovery efficacy, and timing in closed-loop outcomes; we do not claim that these decision problems or components are new to robotics.
+\fi

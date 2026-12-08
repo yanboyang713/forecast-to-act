@@ -1,0 +1,37 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+Forecast-to-Act investigates the relationship between
+temporal failure prediction and autonomous recovery
+decisions in robotic manipulation. Our experiments
+show that temporal features provide no consistent
+advantage in failure prediction, while risk-triggered
+filtered re-approach improves closed-loop task success
+from 63\% to 69\% under fixed high noise.
+In the mixed-noise timing study, 178 of 182 nominal
+failures are recoverable at some tested intervention
+time, although recovery can also disrupt successful
+executions. Learned recovery-benefit policies improve
+upon nominal execution but do not outperform a
+validation-selected fixed-time baseline on held-out
+episodes. These findings highlight the importance of
+evaluating the consequences of intervention rather than
+predictive accuracy alone, motivating future recovery
+frameworks that explicitly model the trade-off between
+immediate intervention and waiting.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+Forecast-to-Act investigates whether temporal execution information improves autonomous robot recovery decisions. In our closed-loop high-noise experiment, several guarded re-approach policies rescue failures, including a replicated temporal logistic policy. In the mixed-noise timing study, 178 of 182 nominal failures are recoverable at some tested time, but recovery can also harm successes. Directly learning recovery benefit improves over no recovery, yet the temporal model's validation advantage does not generalize to the held-out cohort and a simple validation-selected elapsed-time rule remains competitive. These findings emphasize evaluating the consequences of a forecast, not just its predictive score, and motivate explicit modeling of the option to wait.
+
+\fi

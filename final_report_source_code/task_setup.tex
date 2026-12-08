@@ -1,0 +1,27 @@
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+\subsection{Task Setup, Observations, and Nominal Controller}
+\label{sec:task_setup}
+
+We use ManiSkill 3.0.1 \texttt{PushCube-v1}, SAPIEN 3.0.3 CPU PhysX, a Panda manipulator, state-dictionary observations, and \texttt{pd\_ee\_delta\_pos} control (100~Hz physics, 20~Hz control). Episodes end on simulator-reported success, termination/truncation, or after 50 control steps (2.5~s). Let $c_t$, $p_t$, and $g$ denote cube, tool-center-point (TCP), and goal positions. Observations are $\tilde c_t=c_t+\epsilon_t^c$ and $\tilde p_t=p_t+\epsilon_t^p$, with independent errors $\epsilon_t^c,\epsilon_t^p\sim\mathcal N(0,\sigma^2I_3)$ at each step. The goal is uncorrupted. Mixed-noise experiments assign $\sigma\in\{0,5,12,25\}$~mm per episode; the fixed-noise study uses 25~mm. Noise models imperfect position estimates, affecting physical execution only through control actions.
+
+The nominal controller $\pi_0$ approaches a waypoint 55~mm behind the estimated cube along negative $x$ and 15~mm above it ($s_t=0$). Within an estimated TCP-to-waypoint distance of 25~mm, it switches to pushing toward the goal's $x$ coordinate ($s_t=1$). Translation is the target displacement scaled by 10 and clipped to the action range; the gripper stays closed. This scripted geometric baseline, rather than an expert policy, allows recovery to be studied independently of end-to-end policy learning.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+\subsection{Task, observations, and nominal controller}
+We use ManiSkill 3.0.1 \texttt{PushCube-v1}, SAPIEN 3.0.3 CPU PhysX, a Panda manipulator, state-dictionary observations, and \texttt{pd\_ee\_delta\_pos} control. The controller operates at 20 Hz with physics at 100 Hz. An episode ends upon simulator-reported success, termination/truncation, or the 50-control-step limit (2.5 s of nominal simulated control time). We use the simulator's success condition, rather than cube proximity alone, to label outcomes.
+
+Let $c_t$, $p_t$, and $g$ denote the cube, tool-center-point (TCP), and goal positions. Independent zero-mean Gaussian errors are added to the cube and TCP estimates at each step, $\tilde c_t=c_t+\epsilon^c_t$, $\tilde p_t=p_t+\epsilon^p_t$, where each error has covariance $\sigma^2 I_3$. The goal is uncorrupted. In the mixed-noise experiments, the noise standard deviation is assigned per episode from $\{0,5,12,25\}$ mm; the challenge study fixes it at 25 mm. These errors model imperfect position estimates rather than a complete camera perception system. The simulated cube is not physically displaced by the noise, although actions calculated from noisy observations can change its subsequent position.
+
+The nominal controller approaches a point 55 mm behind the estimated cube along negative $x$ and 15 mm above it (stage 0). At 25 mm estimated TCP-to-waypoint distance it enters stage 1, pushing toward the goal's $x$ coordinate. The translation command is the clipped target displacement times a gain of 10, with the gripper closed. The fixed approach geometry is a reproducible baseline rather than an expert policy. Its misalignment motivates a corrective controller.
+
+\fi

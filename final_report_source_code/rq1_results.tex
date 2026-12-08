@@ -1,0 +1,109 @@
+\subsection{Failure Prediction: Matched MLPs (RQ1)}
+\label{sec:rq1_results}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+We investigate whether temporal information improves failure
+prediction relative to instantaneous geometry. The training,
+validation, and test cohorts contain 35, 9, and 9 failed
+episodes, respectively. Of the 617 held-out scored windows,
+225 (36.5\%) are failure-labeled, although only 9\% of test
+episodes fail. This difference reflects the longer execution
+trajectories of unsuccessful episodes.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+The first experiment uses the 400/100/100 split from
+Table~\ref{tab:splits}. There are 35 training failures and
+nine failures in each validation and test cohort. The held-out
+617 scored windows contain 225 failure-labeled windows
+(36.5\%) despite only 9\% of episodes failing. This difference
+reflects the longer trajectories of failures and motivates
+evaluating episodes as well as windows.
+
+\fi
+
+% ========================================
+% Shared Results Table
+% ========================================
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Matched MLP prediction results on 100 held-out
+    mixed-noise episodes (617 scored windows).
+    AUROC intervals are 95\% whole-episode bootstrap intervals
+    (500 resamples). F1 cutoffs are selected on validation.
+    Lower Brier and ECE are better.}
+    \label{tab:prediction_results}
+    \label{tab:mlp}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Metric & Current MLP & Temporal MLP \\
+        \midrule
+        AUROC & \textbf{0.846} & 0.842 \\
+        95\% interval & [0.775, 0.908] & [0.775, 0.898] \\
+        AUPRC & \textbf{0.806} & 0.798 \\
+        F1 & 0.670 & \textbf{0.676} \\
+        Brier & \textbf{0.153} & 0.186 \\
+        ECE & \textbf{0.099} & 0.166 \\
+        Validation F1 cutoff & 0.1414 & 0.0265 \\
+        Failed episodes alerted & 9/9 & 9/9 \\
+        Successful episodes alerted & 31/91 & 30/91 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Interpretation
+% ========================================
+
+Table~\ref{tab:prediction_results} shows similar observed
+discrimination and overlapping AUROC confidence intervals.
+Temporal features yield slightly higher F1 but worse
+probabilistic accuracy and calibration. Both models alert
+on all nine failed episodes and approximately one-third
+of successful episodes.
+
+An earlier 200/60/60 oracle-sensing pilot suggested a
+temporal AUROC advantage (0.826 versus 0.774), but included
+only five failed test episodes and is superseded by the
+larger matched-MLP evaluation.
+
+Overall, the evaluated temporal features provide no
+consistent improvement in discrimination or calibration.
+Moreover, failure alerts alone do not establish whether
+recovery is beneficial, motivating RQ2.
+
+\else
+
+% ========================================
+% Austin's Interpretation
+% ========================================
+
+The early 200/60/60 oracle-sensing pilot had suggested
+an AUROC advantage for temporal features
+(0.826 versus 0.774); it had only five failed test
+episodes and is superseded by the larger matched-MLP
+study for our primary prediction comparison.
+
+The two models have similar discrimination and overlapping
+uncertainty intervals. Temporal features give slightly
+higher F1 but worse Brier/ECE. Both alert on all nine
+failures and about a third of successes. This does not
+establish that temporal features are generally unhelpful;
+it shows that these features do not reliably improve
+discrimination or calibration, and high risk alone cannot
+distinguish helpful from harmful recovery.
+
+\fi

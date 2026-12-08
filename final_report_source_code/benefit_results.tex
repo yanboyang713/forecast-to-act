@@ -1,0 +1,164 @@
+\subsection{Recovery-Benefit Models on Held-Out Episodes}
+\label{sec:benefit_results}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+Recovery-benefit regressors are fitted on 1,000 training
+seeds (2,125 eligible pairs), selected on 200 validation
+seeds (412 pairs), and evaluated on 500 independent test
+seeds (1,016 pairs). All partitions are disjoint by seed,
+and model configurations are frozen before testing.
+The selected thresholds are 2.0 for time-only ridge,
+2.0 for current-state gradient boosting, and 1.5 for
+temporal ridge. Both the validation-selected fixed-time
+rule and the learned time-only rule trigger recovery
+at step 19 if nominal execution remains active, making
+them equivalent on the decision grid.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+We train the regressors on the 1,000-seed benefit training
+cohort (2,125 eligible pairs), select on 200 validation
+seeds (412 eligible pairs), and evaluate the frozen
+configurations on 500 independent test seeds
+(1,016 eligible pairs).
+This study uses a fixed train--validation--test split
+by seed, not rotating cross-validation folds.
+No development or test observations are included in
+the regression fit.
+The selected time-only ridge threshold is 2.0;
+the current-state gradient-boosted model threshold
+is 2.0; and the temporal ridge threshold is 1.5.
+The fixed-time rule chooses step 19 by validation cost.
+The learned time-only rule also first crosses its
+selected threshold at step 19, so these two rules
+are identical on this decision grid.
+
+\fi
+
+% ========================================
+% Shared Results Table
+% ========================================
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption{Recovery-benefit policy selection and matched
+    replay evaluation on 200 validation and 500 held-out
+    test episodes. Costs are mean illustrative episode
+    costs. Rescue, harm, and action counts refer to test
+    episodes. Fixed/time-only represents two equivalent
+    selected policies.}
+    \label{tab:benefit}
+    \label{tab:benefit_results}
+
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        & \multicolumn{2}{c}{Validation ($n=200$)}
+        & \multicolumn{4}{c}{Test ($n=500$)} \\
+        \cmidrule(lr){2-3}
+        \cmidrule(l){4-7}
+        Policy & Success & Cost & Success & Cost
+        & R/H & Actions \\
+        \midrule
+        No recovery
+            & 90.5\% & 1.0953
+            & 90.4\% & 1.1034 & 0/0 & 0 \\
+        Fixed/time-only
+            & 94.5\% & .7820
+            & \textbf{94.8\%} & \textbf{.7465}
+            & 31/9 & 84 \\
+        Current benefit
+            & 96.0\% & .6118
+            & 94.4\% & .7696 & 26/6 & 72 \\
+        Temporal benefit
+            & \textbf{97.0\%} & \textbf{.5317}
+            & 94.2\% & .8159 & 28/9 & 95 \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize R/H: rescue/harm counts.}
+\end{table}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Interpretation
+% ========================================
+
+Table~\ref{tab:benefit_results} shows that temporal
+benefit prediction achieves the highest validation
+success and lowest cost, rescuing 13 of 19 failures
+without harm, compared with 12 rescues and one harm
+for current-state prediction. However, its advantage
+does not persist on the held-out test cohort.
+The fixed-time policy achieves the highest observed
+success (94.8\%) and lowest cost (0.7465), while the
+current-state benefit policy requires the fewest
+interventions among the recovery policies.
+
+Relative to no recovery, temporal benefit prediction
+improves success by 3.8 percentage points and reduces
+mean cost by 26.1\%, but does not outperform fixed-time
+recovery. Current-state and temporal benefit policies
+differ by only one net success out of 500 episodes,
+and their different selected regression families
+preclude a clean feature-only comparison.
+
+The temporal policy triggers 57 of its 95 interventions
+by step 13. In hindsight, recovery at step 28 achieves
+480/500 successes (96.0\%), but this post-hoc result
+cannot replace the validation-selected step-19 policy.
+The hindsight oracle achieves 499/500 successes,
+providing a retrospective upper benchmark rather than
+a deployable policy. Detailed execution statistics
+are provided in Appendix~\ref{app:benefit_details}.
+
+These results are obtained through matched replay rather
+than direct integrated closed-loop execution.
+Without paired uncertainty intervals, the observed
+differences do not establish statistical superiority.
+
+\else
+
+% ========================================
+% Austin's Interpretation
+% ========================================
+
+Temporal benefit rescues 13/19 validation failures
+with zero harms, versus 12 rescues and one harm
+for current state. However, the locked temporal policy
+does not retain its advantage on test.
+Fixed-time achieves the highest observed success
+and lowest cost (Table~\ref{tab:benefit});
+current state uses fewer actions.
+Temporal reduces cost by 26.1\% and improves success
+by 3.8 points versus no recovery, not versus fixed time.
+Current and temporal differ by only one net success
+out of 500; different selected regression families
+preclude a clean feature-only comparison.
+
+Detailed held-out replay outcomes are provided in
+Table~\ref{tab:detail} in
+Appendix~\ref{app:benefit_details}.
+
+Temporal triggers 57 of its 95 actions by step 13.
+In hindsight step 28 attains 480/500 successes
+(96.0\%), but cannot replace the validation-selected
+step 19. The oracle achieves 499/500; this is a
+retrospective benchmark, not a deployable policy.
+We lack paired intervals for the final replay
+comparisons, so observed differences do not
+establish statistical superiority.
+
+\fi

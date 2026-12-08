@@ -1,0 +1,59 @@
+\subsection{Data Partitions and Evaluation Metrics}
+\label{sec:evaluation_setup}
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+RQ1 uses 400 training, 100 validation, and 100 test
+episodes under mixed observation noise. RQ2 evaluates
+filtered re-approach under fixed 25-mm noise using
+100 validation, 100 test, and 100 independent
+replication episodes. RQ3 uses 1,900 mixed-noise seeds:
+200 for development, 1,000 for training, 200 for
+validation, and 500 for testing. Detailed seed ranges
+and eligible intervention counts are provided in
+Appendix~\ref{app:evaluation_cohorts}.
+
+We evaluate prediction using AUROC and AUPRC for
+discrimination, F1 at validation-selected cutoffs,
+Brier score for probabilistic accuracy, and ten-bin
+equal-width expected calibration error (ECE) for
+calibration. Because observations within an episode
+share outcome labels and are correlated, AUROC
+confidence intervals are estimated by bootstrapping
+entire episodes.
+
+Recovery performance is evaluated using task success,
+intervention count, execution steps, and episode cost
+(Eq.~\ref{eq:cost}). A rescue converts a nominal failure
+into success, whereas a harm converts a nominal success
+into failure. The paired success improvement is
+$(N_{\mathrm{rescued}}-N_{\mathrm{harmed}})/n$,
+where $n$ is the number of evaluated episodes.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+\subsection{Data partitions and metrics}
+\begin{table}[H]
+\centering\small
+\caption{Main evaluation cohorts. Ranges identify episode seeds, not individual windows. The mixed-noise timing splits contain disjoint seeds. The high-noise policy test and replication use different cohorts and a different intervention from the timing study.}
+\label{tab:splits}
+\begin{tabular}{@{}llrr@{}}\toprule
+Study / split & Seed range & Episodes & Eligible pairs \\\midrule
+MLP training & 500000--500399 & 400 & -- \\
+MLP validation & 600000--600099 & 100 & -- \\
+MLP prediction test & 700000--700099 & 100 & -- \\
+Filtered policy validation & 1001000--1001099 & 100 & -- \\
+Filtered policy test & 1005000--1005099 & 100 & -- \\
+Filtered policy replication & 1006000--1006099 & 100 & -- \\
+Timing development & 950100--950299 & 200 & 380 \\
+Benefit training & 960000--960999 & 1,000 & 2,125 \\
+Benefit validation & 970000--970199 & 200 & 412 \\
+Benefit test & 980000--980499 & 500 & 1,016 \\\bottomrule\end{tabular}
+\end{table}
+We report AUROC/AUPRC for discrimination, F1 at validation-selected cutoffs, Brier score and ten-bin equal-width ECE for calibration. Windows within an episode are correlated and share labels, so AUROC bootstrap intervals resample episodes. Decision metrics include success, recovery count, steps and illustrative cost (Eq.~\ref{eq:cost}). A rescue converts a baseline failure to success; a harm converts baseline success to failure. Paired success difference is $(N_{\mathrm{rescued}}-N_{\mathrm{harmed}})/n$.
+\fi

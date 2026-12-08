@@ -1,0 +1,53 @@
+\subsection{Discussion and Limitations}
+\label{sec:discussion}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+Our experiments distinguish failure discrimination,
+recovery efficacy, and intervention selection.
+Although risk-triggered recovery improves task completion
+under fixed high noise, neither recovery study establishes
+a consistent temporal advantage. Instantaneous geometry
+may already provide informative failure indicators,
+while temporal summaries may capture measurement noise
+as well as meaningful motion trends. Earlier termination
+of successful episodes also makes elapsed time a strong
+predictive signal. These are plausible explanations
+rather than established causal findings.
+
+The recovery-benefit target compares immediate intervention
+with \emph{never} intervening, rather than waiting while
+preserving future recovery opportunities. An optimal
+stopping formulation could explicitly compare the expected
+cost of immediate recovery with that of waiting and
+following a future policy.
+
+Our findings are limited to one simulated manipulation
+task, scripted controllers, synthetic pose noise, and
+illustrative episode costs. Eventual-failure labels do not
+establish fixed-horizon warning capability, and the final
+benefit policies require integrated closed-loop validation
+and paired uncertainty estimates. Future work should
+investigate cost sensitivity, matched model architectures
+and intervention budgets, goal-aware control from episode
+initialization, and generalization to additional tasks
+and physical robots.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+The cost metric also helps distinguish policies with similar success rates. On the test cohort, fixed-time recovery has a mean failure penalty of 0.520, a recovery penalty of 0.084, and a step penalty of 0.14246. The corresponding current-state penalties are 0.560, 0.072, and 0.13762. Thus the current-state policy saves some recovery effort and execution time but loses more on failure penalty. Alternative costs could change the ranking; a sensitivity analysis would need to distinguish rescoring the same locked actions from retraining and reselecting policies for the new objective.
+
+The experiments separate failure discrimination, recovery capability, and intervention selection. Several high-noise policies improve success, including the current MLP; the mixed-noise study reveals substantial recovery potential and timing-dependent harm. Neither establishes a temporal advantage. Instantaneous geometry may already be informative, while slopes and variability may capture measurement noise. Successful episodes usually terminate early, making elapsed time a strong signal. These are plausible explanations, not isolated causal findings.
+
+The regression target values immediate recovery against \emph{never} recovering, but waiting preserves the option to recover later. An optimal stopping formulation could compare expected immediate recovery cost with the cost of waiting and following a future policy. Training-only out-of-fold future-policy estimates would avoid substituting a hindsight best action for a realizable decision. This remains future work and requires a fresh test cohort.
+
+Our evidence is limited to one simulated task, scripted controllers, synthetic pose noise and illustrative costs. Neither controller is tested on hardware. Eventual-failure labels and the scoring window do not establish a fixed-horizon warning. Final benefit policies need integrated closed-loop confirmation and paired uncertainty estimates. Further experiments should test cost sensitivity, matched architectures and action budgets, a goal-aware-from-start baseline, and broader tasks and disturbances. The from-start baseline would separate the value of switching from using a better controller throughout.
+
+\fi

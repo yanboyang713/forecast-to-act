@@ -1,0 +1,30 @@
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+\subsection{Goal-Aware Recovery and Matched Intervention Timing}
+\label{sec:goal_aware_recovery}
+
+To study timing independently, the mixed-noise study uses goal-aware recovery (V1), which aligns along $u_t=(g_{xy}-\tilde c_{t,xy})/ \|g_{xy}-\tilde c_{t,xy}\|_2$ when the denominator is nonzero. It retracts vertically, aligns 65~mm behind the cube along $-u_t$, descends to 15~mm above the cube, and pushes 20~mm beyond the goal. Lift height is 85~mm, waypoint tolerance is 25~mm, and retract/align/engage limits are 4/7/7 steps; phases advance at tolerance or timeout. V1 uses only noisy observations and remains active after the single allowed switch.
+
+For each seed $i$, a nominal rollout and forced recoveries at $t\in\mathcal T=\{7,10,13,16,19,22,25,28\}$ share initialization and observation-noise streams in fresh
+environments, as illustrated in Fig.~\ref{fig:matched} in Appendix~\ref{app:matched_design}. Only times when nominal execution remains active are eligible. We check recorded true and estimated poses, goal, stage, and pre-switch commands ($10^{-6}$ tolerance for poses and commands). Exact poses are diagnostic only; matching observed prefixes does not establish identical hidden physics states. This design measures timing-dependent recovery outcomes without training on unreachable times.
+
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+\subsection{Goal-aware recovery and paired timing experiments}
+The timing study uses a different recovery controller (V1). Let $u_t=(g_{xy}-\tilde c_{t,xy})/\|g_{xy}-\tilde c_{t,xy}\|$ when the norm is nonzero. The robot retracts vertically, aligns above a waypoint 65 mm behind the cube along $-u_t$, descends to a contact height 15 mm above the cube, and pushes toward a point 20 mm beyond the goal. Lift height is 85 mm, waypoint tolerance 25 mm, and the retract/align/engage limits are 4/7/7 steps. Phases advance at tolerance or timeout, so positioning is not guaranteed. The controller uses only noisy observations and remains active until termination. At most one switch is allowed.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{matched_design.pdf}
+\caption{Matched intervention design (schematic). Every forced rollout follows the same nominal policy until its designated decision step. Comparing episode costs gives the observed benefit of recovery at that step. The timelines are illustrative; actual termination times vary.}
+\label{fig:matched}
+\end{figure}
+
+For each seed $i$, we run the nominal trajectory and separately force recovery at each $t\in\mathcal T=\{7,10,13,16,19,22,25,28\}$ (Fig.~\ref{fig:matched}). The seeded initialization and observation-noise stream are shared; each executed rollout uses a fresh environment. A pair is eligible only if baseline execution is still active. We check recorded true and estimated poses, goal, stage, and pre-switch commands (tolerance $10^{-6}$ for poses and commands). This verifies observed prefixes, not hidden physics state. Exact poses are diagnostics only. Optimized collection tests the earliest unreachable time as a no-op and then infers later unreachable outcomes; these are not training pairs. A process-isolated runner checkpoints completed seeds to recover from native simulator crashes.
+\fi

@@ -1,0 +1,10 @@
+\section{Methods}
+\label{sec:methods}
+
+Forecast-to-Act introduces a decision layer that connects runtime failure prediction with autonomous recovery, rather than learning an end-to-end manipulation policy. The framework monitors task execution and determines whether to continue nominal control or initiate recovery. Our methodology comprises three components corresponding to the research questions: online failure prediction (RQ1), risk-triggered filtered re-approach (RQ2), and recovery-benefit estimation through matched intervention experiments (RQ3).
+
+\input{task_setup}
+\input{failure_prediction}
+\input{risk_recovery}
+\input{goal_aware_recovery}
+\input{benefit_learning}

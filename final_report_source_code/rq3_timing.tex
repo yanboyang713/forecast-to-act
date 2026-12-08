@@ -1,0 +1,145 @@
+\subsection{Proactive Goal-Aware Recovery and Timing (RQ3)}
+\label{sec:rq3_timing}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+
+On 200 development seeds (950100--950299), we compare
+reactive stall-only recovery with proactive risk-triggered
+V1 policies that can intervene before confirmed pushing
+stalls. At a risk threshold of 0.5, the current-state and
+temporal proactive policies achieve 96\% and 95\% success,
+respectively, compared with 95\% for stall-only recovery
+and 93\% without recovery. The current-state policy rescues
+six failures without harm, whereas the temporal policy
+rescues seven but harms three. The stall-only policy
+rescues four failures with four recovery actions.
+The temporal policy performs more interventions
+(24 versus 13), demonstrating that equal risk thresholds
+do not imply equal intervention budgets.
+These exploratory development results show that rescuing
+more failures does not necessarily improve overall success.
+
+Across 1,900 mixed-noise episode seeds, 178 of 182 nominal
+failures (97.8\%) are recoverable at one or more tested
+intervention times. The remaining four failures are
+unrecovered at the tested times, but are not necessarily
+unrecoverable. All recorded prefix checks passed, and the
+3,933 eligible seed--time pairs are correlated within
+episodes. Detailed results are provided in
+Appendix~\ref{app:recoverability}.
+This hindsight analysis establishes recovery potential
+rather than deployable policy performance.
+
+\else
+% ========================================
+% Austin's Version
+% ========================================
+
+On the 200-seed development cohort (950100--950299),
+we compare a reactive stall-only V1 recovery policy with
+proactive risk-triggered V1 policies that can intervene
+before confirmed pushing stalls. At threshold 0.5,
+the current-state proactive policy rescues six failures
+and harms none, while the temporal policy rescues seven
+but harms three. The stall-only policy rescues four
+with four recovery actions. The respective success rates
+are 96\%, 95\%, and 95\%, versus 93\% without recovery.
+These are exploratory development results, not an
+independent test of the final benefit models.
+They show why maximizing the number of detected failures
+or rescues alone is insufficient: interventions can create
+additional failures. The temporal policy also intervenes
+24 times versus 13 for current state, so equal score
+thresholds are not equal intervention budgets.
+
+A failure is recoverable if at least one tested switch
+succeeds. Of 182 baseline failures, 178 (97.8\%) meet
+this criterion (Table~\ref{tab:recoverability} in
+Appendix~\ref{app:recoverability}).
+The other four are unrecovered at the tested times,
+not proven impossible to recover.
+The result is hindsight, not learned policy performance.
+All recorded prefix checks passed; the 3,933 eligible
+pairs are correlated within 1,900 seeds.
+
+\fi
+
+% ========================================
+% Shared Timing Figure
+% ========================================
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{timing_tradeoff.pdf}
+    \caption{Forced recovery timing outcomes on 500 held-out
+    mixed-noise episodes. Left: rescue and harm counts at
+    each independently evaluated intervention step.
+    Right: eventual failure prevalence among active nominal
+    episodes. The eligible population decreases over time.
+    These descriptive results illustrate timing sensitivity,
+    rather than policies selected using test data.}
+    \label{fig:timing}
+    \label{fig:timing_results}
+\end{figure}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Interpretation
+% ========================================
+
+Figure~\ref{fig:timing_results} illustrates the importance
+of intervention timing. At step 7, 343 nominal episodes
+remain active, including 48 eventual failures; recovery
+rescues 35 failures but harms 25 successes.
+At step 28, only 62 episodes remain active, including
+the same 48 failures; recovery rescues 30 failures
+and harms two successes.
+
+As successful executions terminate earlier, failure
+prevalence among active episodes increases from 14.0\%
+to 77.4\%. This changing population partly explains
+the lower harm count at later intervention times,
+rather than necessarily indicating lower conditional
+risk for individual successful trajectories.
+A fixed-time rule can exploit this selection effect
+without learning task geometry.
+Across the test cohort, 56 nominal successes are harmed
+at one or more tested intervention times.
+
+These findings motivate estimating recovery benefit
+rather than relying solely on predicted failure risk.
+An illustrative timing-sensitive episode is provided in
+Appendix~\ref{app:recoverability}.
+
+\else
+
+% ========================================
+% Austin's Interpretation
+% ========================================
+
+Figure~\ref{fig:timing} shows why intervention time matters.
+At step 7, 343 episodes are still active, including all
+48 baseline failures; recovering at that step rescues
+35 failures but harms 25 successes.
+At step 28, 62 episodes remain, including the same
+48 failures; 30 failures are rescued and two successes
+are harmed. The number of active nominal successes
+decreases, so the prevalence of eventual failure rises
+from 14.0\% to 77.4\%.
+The lower late harm count is partly a result of this
+changing eligible population, not necessarily a lower
+conditional risk for every successful trajectory.
+A fixed-time rule can exploit this selection effect
+without learning geometry.
+Across the test cohort, 56 baseline successes are
+harmed at one or more measured times.
+
+An illustrative development episode demonstrating
+timing sensitivity is provided in
+Appendix~\ref{app:recoverability}.
+\fi

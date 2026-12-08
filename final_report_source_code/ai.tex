@@ -1,0 +1,52 @@
+\section{Generative AI Use}
+In accordance with course policy, we disclose all uses of generative AI tools during this project:
+\begin{itemize}
+  \item \textbf{Tools used:} OpenAI ChatGPT / Codex and Google Gemini (via Antigravity CLI) assisted with software engineering, experiment scripting, figure formatting, and manuscript editing.
+  \item \textbf{Literature scoping and formulation:} Generative AI helped survey related work on risk-aware planning, conformal runtime monitoring, and proactive assistance. All citations were verified against official CoRL/PMLR, RSS, ICRA, NeurIPS, ICML, and journal records.
+  \item \textbf{Code, diagnostics, and visualization:} AI coding assistants helped unify the runner script (\texttt{run\_experiment.sh}), implement unit tests, episode-grouped cross-validation, $10$-bin ECE scripts, trigger-overlap diagnostics, and Matplotlib/FFmpeg plotting scripts, and resolve SAPIEN Vulkan Lavapipe setup issues.
+  \item \textbf{Manuscript polishing:} Generative AI assisted in structuring and copy-editing this CoRL-format report and generating LaTeX tables and figures directly from saved run artifacts.
+  \item \textbf{Scientific integrity:} Generative AI \emph{never} fabricated or substituted experimental numbers. Every reported task outcome, risk score, interval, table, and plot derives from actual ManiSkill~3.0.1 / SAPIEN~3.0.3 physics rollouts saved under \texttt{results/} (excluding \texttt{smoke} plumbing checks). No physical hardware was used; the authors take full responsibility for all code, data, citations, and conclusions.
+\end{itemize}
+
+\paragraph{Report-related prompt record.}
+\begin{enumerate}
+  \item Please conduct a comprehensive literature review on temporal failure prediction, risk-aware decision-making, and autonomous recovery in robotic manipulation.
+  \item Please identify relevant research papers published at leading robotics and machine learning conferences, including CoRL, RSS, ICRA, IROS, NeurIPS, and ICML.
+  \item Please investigate existing methods for runtime failure prediction in robotic manipulation. Compare current-state prediction with temporal prediction and discuss their respective advantages and limitations.
+  \item Please review traditional statistical and deep learning methods for time-series failure prediction, including ARMA, logistic regression, Random Forests, MLPs, LSTMs, and other relevant approaches.
+  \item Please investigate the relationship between failure prediction accuracy and closed-loop task performance. Does a more accurate failure predictor necessarily lead to better recovery outcomes?
+  \item Please review existing research on autonomous recovery, proactive intervention, intervention timing, and recovery-benefit estimation in robotic systems.
+  \item Please compare our Forecast-to-Act framework with existing research. Identify the research gap, distinguish our contributions from previous work, and avoid overstating the novelty of our approach.
+  \item Please investigate whether recovery decisions can be formulated as an optimal stopping problem, considering the trade-off between immediate intervention and waiting for additional observations.
+  \item Please verify all references against their original publications. Ensure that author names, publication years, conference names, DOI information, and BibTeX entries are accurate. Do not fabricate references.
+  \item Please write and polish the Related Work section in an academic style consistent with a CoRL research paper. Organize the literature thematically, critically compare existing approaches, and clearly explain how our research differs from previous studies.
+  \item Please review the entire project codebase, identify redundant implementations, and improve the repository structure to enhance maintainability and reproducibility.
+  \item Please carefully merge the baseline and extended experimental pipelines into a unified framework without compromising the correctness of the existing experiments.
+  \item Please implement a unified experiment runner that supports multiple failure predictors, recovery policies, observation noise levels, random seeds, and hyperparameter configurations.
+  \item Please develop unit tests to verify feature extraction, temporal window construction, failure labeling, intervention logic, and evaluation metrics.
+  \item Please ensure that all reported experimental results are obtained from actual ManiSkill simulator rollouts rather than synthetic or fabricated test data.
+  \item Please implement episode-grouped cross-validation to prevent data leakage between training and validation datasets.
+  \item Please implement evaluation metrics, including AUROC, AUPRC, F1 score, Brier score, and 10-bin Expected Calibration Error (ECE).
+  \item Please implement detailed diagnostic logging for failure predictions, intervention timing, controller stages, recovery actions, and final episode outcomes.
+  \item Please investigate why different failure predictors produce identical closed-loop outcomes despite having different predictive performance.
+  \item Please analyze trigger overlap, false positives, false negatives, rescued failures, and harmed baseline successes to identify the factors affecting recovery effectiveness.
+  \item Please optimize the intervention thresholds and stall-detection parameters using validation data rather than a fixed threshold of 0.50.
+  \item Please implement matched-seed experiments to ensure fair comparisons between the no-recovery baseline and different recovery policies.
+  \item Please investigate and resolve simulator compatibility, runtime stability, and rendering issues involving ManiSkill, SAPIEN, Vulkan, and Lavapipe.
+  \item Please generate publication-quality figures using Matplotlib to visualize prediction performance, intervention timing, recovery effectiveness, and closed-loop experimental outcomes.
+  \item Please verify the reproducibility of all experimental results and document the software environment, dependencies, experimental configurations, execution commands, and result file locations.
+  \item Please investigate unsuccessful experiments, identify potential implementation errors, and propose scientifically justified improvements without manipulating experimental conditions to obtain favorable results.
+  \item Please act as a university professor specializing in robotics and machine learning. Based on our current experimental results, write and polish the final report as an academic research paper.
+  \item Please polish the abstract to clearly communicate the research motivation, methodology, principal experimental findings, and scientific contributions.
+  \item Please refine the introduction to clearly identify the research problem, research gap, research questions, and contributions.
+  \item Please improve the methodology section by providing precise mathematical formulations, consistent notation, and clear explanations of the failure prediction and autonomous recovery framework.
+  \item Please revise the experimental section to clearly describe the experimental settings, baseline methods, data partitions, hyperparameter selection, and evaluation metrics.
+  \item Please improve the figure and table captions so that readers can understand the experimental settings and principal findings without repeatedly referring to the main text.
+  \item Please compare the goal-aware recovery controller with filtered re-approach and incorporate the comparison into the final report, while acknowledging their different experimental conditions.
+  \item Please critically analyze why temporal failure prediction does not consistently outperform current-state prediction and why improved predictive performance does not necessarily translate into improved recovery outcomes.
+  \item Please strengthen the discussion section by distinguishing experimentally supported findings from hypotheses and potential explanations.
+  \item Please expand the limitations and future work sections, addressing experimental generalizability, statistical uncertainty, simulator limitations, and potential methodological improvements.
+  \item Please polish the conclusion to accurately summarize the research findings without overstating the effectiveness or novelty of the proposed methods.
+  \item Please review the entire manuscript for grammatical errors, redundant content, inconsistent terminology, ambiguous statements, and logical inconsistencies.
+  \item Please act as a critical CoRL reviewer and evaluate the manuscript in terms of novelty, technical soundness, experimental rigor, reproducibility, clarity, and significance.
+\end{enumerate}

@@ -1,0 +1,51 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\ifboyangversion
+
+% ========================================
+% Boyang's Version
+% ========================================
+Autonomous robots operating in uncertain environments must not only execute intended actions but also recognize emerging failures and determine when corrective actions are necessary. In robotic manipulation, inaccurate pose estimates can lead to misalignment and inadequate contact, even when the robot continues issuing commands. Although runtime failure prediction can identify at-risk executions, translating a prediction into an effective recovery decision remains challenging. A recovery action may correct a developing failure, but it may also interrupt an otherwise successful execution.
+
+Temporal observations offer a potential means of addressing this challenge. Recent execution history can capture motion trends, progress toward a goal, and fluctuations in relative geometry. Two executions with similar instantaneous geometry may exhibit different temporal behaviors: one may be progressing normally, while the other may be experiencing a sustained stall. However, whether temporal information improves failure prediction, and whether better predictions translate into more effective recovery decisions, remains an empirical question.
+
+We present \textit{Forecast-to-Act}, a framework that connects runtime failure prediction with autonomous recovery decisions. Rather than learning an end-to-end manipulation policy, we study a decision layer that monitors execution, estimates failure risk or recovery benefit, and switches between prescribed controllers. Using ManiSkill PushCube under controlled pose-observation noise, we address three research questions:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{RQ1 (Temporal failure prediction):}
+    Does temporal information improve discrimination or calibration of eventual episode-failure predictions relative to instantaneous geometric observations?
+    \item \textbf{RQ2 (Risk-triggered recovery):}
+    Can risk-triggered recovery improve closed-loop task completion, and how do the decision guard and recovery mechanism affect that improvement?
+    \item \textbf{RQ3 (Learning recovery benefit):}
+    Can a model using current or temporal observations select recovery times that improve on a simple elapsed-time rule?
+\end{itemize}
+
+We investigate these questions through three related but distinct experimental studies. First, matched current-state and temporal MLPs achieve similar failure discrimination on 100 held-out episodes, with AUROC values of 0.846 and 0.842, respectively. Second, under fixed 25-mm observation noise, we evaluate nine predictors spanning four model families within a shared
+risk-triggered recovery framework. Filtered re-approach improves success from 63/100 to 69/100 on the primary cohort and from 66/100 to 70/100 on an independent replication.
+
+Third, we investigate intervention timing using a goal-aware recovery controller across 1,900 mixed-noise episode seeds. In hindsight, 178 of 182 baseline failures are recoverable at
+some tested time, although recovery can also harm successful executions. On 500 held-out seeds, matched replay shows that current-state and temporal recovery-benefit prediction improve
+upon nominal execution but do not outperform a validation-selected fixed-time rule. The two recovery studies use different controllers and experimental conditions and therefore do not constitute a head-to-head comparison.
+
+Our principal contribution is a systematic empirical investigation of the relationship between failure prediction, recovery efficacy, and intervention timing. The findings highlight the distinction between predicting an unsuccessful outcome and determining whether a corrective action is beneficial, motivating recovery frameworks that explicitly account for the consequences of intervention.
+
+Code and experiment artifacts are available in the \href{https://github.com/yanboyang713/forecast-to-act} {Forecast-to-Act repository}
+\else
+
+% ========================================
+% Austin's Version
+% ========================================
+
+Manipulation errors can accumulate: inaccurate pose estimates can cause misalignment and inadequate contact, even when the robot continues issuing commands. A recovery motion may correct these errors but can also interrupt an otherwise successful execution. Recent history may distinguish stalled executions from progressing ones that have identical current geometry. We investigate whether this information improves failure prediction and, more importantly, recovery decisions. Rather than learning an end-to-end manipulation policy, we study a decision layer that switches between prescribed controllers.
+
+We address three research questions:
+\begin{itemize}[noitemsep]
+  \item \textbf{RQ1 (Temporal failure prediction):} Does temporal information improve discrimination or calibration of eventual episode-failure predictions relative to instantaneous geometric observations?
+  \item \textbf{RQ2 (Risk-triggered recovery):} Can risk-triggered recovery improve closed-loop task completion, and how do the decision guard and recovery mechanism affect that improvement?
+  \item \textbf{RQ3 (Learning recovery benefit):} Can a model using current or temporal observations select recovery times that improve on a simple elapsed-time rule?
+\end{itemize}
+
+We evaluate these questions in three related but distinct ManiSkill PushCube studies. First, matched current-state and temporal MLPs have similar AUROC on 100 held-out episodes (0.846 and 0.842). Second, in fixed-25-mm observation noise, filtered risk-triggered re-approach improves success from 63/100 to 69/100 on the primary cohort and from 66/100 to 70/100 on an independent replication. Third, a mixed-noise timing study tests goal-aware recovery at eight candidate times across separate development and test cohorts. In hindsight, 178 of 182 baseline failures were recoverable at a tested time, although recovery could also harm successful runs. On 500 held-out seeds, the elapsed-time policy succeeds in 474/500 episodes, compared with 472/500 for current-state benefit prediction and 471/500 for temporal benefit prediction. The timing policies do not outperform the simple elapsed-time baseline on this cohort. The studies use different controllers and conditions, so they are not a head-to-head comparison. Code and experiment artifacts are available in the \href{https://github.com/yanboyang713/forecast-to-act}{Forecast-to-Act repository}.
+
+\fi
